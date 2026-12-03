@@ -376,6 +376,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bkwarn{background:#fff4d6;border:3px solid #f6ad1e;border-radius:16px;padding:10px 14px;margin:6px 0;font-weight:700}
 .bksum{background:#eef0fb;border-radius:16px;padding:10px 14px;margin:8px 0}
 #bkTxt{width:100%;min-height:90px;background:#fff;color:#16204f;font-family:inherit;border-radius:14px;border:3px solid #e3e6f5;padding:8px;font-size:14px}
+
+.cfb{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;width:100%;text-align:left}
+.cfr{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.cfc{flex:none;min-height:40px;padding:0 12px;border-radius:999px;background:#eef0fb;color:var(--dark);font-size:15px;font-weight:800;border:3px solid var(--c,#e3e6f5);white-space:nowrap}
+.cfc.on{background:var(--c,#16204f);color:#fff;border-color:var(--c,#16204f)}.cfc small{opacity:.7;margin-left:4px}
+.cfs{margin-left:auto;background:#fff}
+#tcf .cfc{background:#ffffff22;color:#fff}#tcf .cfc.on{background:#fff;color:#16204f}#tcf .cfc.on[style]{background:var(--c);color:#fff}#tcf .cfs{background:#fff;color:#16204f}
+.cfnone{grid-column:1/-1;padding:16px;font-weight:700;opacity:.7}
 </style>
 </head>
 <body>
@@ -1327,9 +1335,11 @@ function huntBuild(kind,l){const own=ownedIds(),adv=!!ADV;const L=adv?Math.min(l
  let movers=adv?0:HLV.mov[I];
  const hid=ids.map((id,k)=>{const[x,y]=spots[k],pi=covs[k%covs.length],b=propBox(pi),sc=ps/120;const X0=x-ps/2+b.x*sc,Y0=y-ps/2+b.y*sc,W=b.width*sc,H=b.height*sc;
   const rel=L>=2&&Math.random()<.22?'next':'behind';let cs=Math.max(54,Math.min(csL,W*.9,H/(1-vis)*.95));let cx,cy,side=Math.random()<.5?-1:1,pk=0;
-  if(rel==='behind'){cx=X0+W/2+(Math.random()-.5)*Math.max(0,W-cs)*.6;cy=Y0-cs*vis+cs/2;if(movers>0&&H>=cs+4){pk=(cs*vis+6)/(cs/120);movers--}}
-  else{cs=Math.max(54,Math.min(cs,H));const v2=vis*.7;cx=side>0?X0+W+cs*v2-cs/2:X0-cs*v2+cs/2;cy=Y0+H-cs/2}
-  return{id,x,y,ps,pi,cx,cy,cs,rel,pk,sd:side,f:Math.random()<.5?1:0,side:cx<500?'left':'right',col:colName(TYPES[MON[id].t].pal[MON[id].pal][0]),num:nums?nums[k]:null,tgt:tg.includes(id)}});
+  let hz;if(rel==='behind'){const vt=.15+Math.max(vis,18/cs);cx=X0+W/2+(Math.random()-.5)*Math.max(0,W-cs)*.6;cy=Y0-cs*vt+cs/2;const d=cs*(vt-.15)-14;if(movers>0&&H>=cs*.8&&d>6){pk=d/(cs/120);movers--}
+   hz=[cx-cs*.42-8,cy-cs/2+cs*.08-10,cs*.84+16,Y0-(cy-cs/2+cs*.08-10)+16]}
+  else{cs=Math.max(54,Math.min(cs,H));const v2=.12+Math.max(vis*.7,18/cs);cx=side>0?X0+W+cs*v2-cs/2:X0-cs*v2+cs/2;cy=Y0+H-cs/2;
+   const ex=side>0?cx+cs*.42+10:cx-cs*.42-10,ix=side>0?X0+W-12:X0+12;hz=[Math.min(ex,ix),cy-cs*.42-10,Math.abs(ex-ix),cs*.92+10]}
+  return{id,x,y,ps,pi,cx,cy,cs,rel,pk,hz,sd:side,f:Math.random()<.5?1:0,side:cx<500?'left':'right',col:colName(TYPES[MON[id].t].pal[MON[id].pal][0]),num:nums?nums[k]:null,tgt:tg.includes(id)}});
  const H=huntS();const chest=!adv&&(H.total+1)%5===0;
  const used=new Set([...hid,...empS.map(s=>({x:s[0],y:s[1]}))].map(h=>h.x+','+h.y));const free=shuffle(HSPOT.filter(s=>!used.has(s[0]+','+s[1])));const deco=[];
  empS.forEach((s,k)=>deco.push({pi:covs[(ids.length+k)%covs.length],x:s[0],y:s[1],s:ps,empty:1}));
@@ -1376,7 +1386,7 @@ function huntRound(kind){return l=>{const B=huntBuild(kind,l);const R0={kind,txt
  R0.sayPT=()=>{const c=B.cl[R0.ai|0];if(!c)return;if(c.pt)sayPT(c.say);else say(c.say,true)};
  R0.mount=(el,api)=>huntMount(el,api,B,R0);return R0}}
 function huntMount(el,api,B,R0){const H=huntS(),me=R0;let ai=0,coins=0,anyHelp=false,t0=Date.now(),tiv=0;const st=B.cl.map(()=>({w:0,h:false,ok:false}));let tmr=0;
- el.innerHTML=`<div class="panel hpanel"><div class="hrow"><div id="msg"></div>${B.speed?'<div class="htime" id="hTime"></div>':''}</div><div class="hwrap"><svg class="hst" viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg">${(SCN[B.bg]||SCN[0]).s}<g id="hL">${B.hid.map((h,i)=>critG(h,i)+propG(h.pi,h.x,h.y,h.ps,`data-p="${i}"`)).join('')}${B.deco.map((d,i)=>propG(d.pi,d.x,d.y,d.s,`data-d="${i}"`)).join('')}</g><g id="hNum">${B.hid.map((h,i)=>h.num!=null&&!h.pk?numG(h,i):'').join('')}</g><g id="hTop"></g><g id="hSp"></g></svg></div><div class="hcl" id="hcl"></div></div>`;
+ el.innerHTML=`<div class="panel hpanel"><div class="hrow"><div id="msg"></div>${B.speed?'<div class="htime" id="hTime"></div>':''}</div><div class="hwrap"><svg class="hst" viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg">${(SCN[B.bg]||SCN[0]).s}<g id="hL">${B.hid.map((h,i)=>critG(h,i)+propG(h.pi,h.x,h.y,h.ps,`data-p="${i}"`)).join('')}${B.deco.map((d,i)=>propG(d.pi,d.x,d.y,d.s,`data-d="${i}"`)).join('')}</g><g id="hNum">${B.hid.map((h,i)=>h.hz?`<rect class="hk hhz" data-h="${i}" data-nb="1" x="${h.hz[0].toFixed(0)}" y="${h.hz[1].toFixed(0)}" width="${Math.max(20,h.hz[2]).toFixed(0)}" height="${Math.max(20,h.hz[3]).toFixed(0)}" fill="#fff" fill-opacity="0"/>`:'').join('')}${B.hid.map((h,i)=>h.num!=null&&!h.pk?numG(h,i):'').join('')}</g><g id="hTop"></g><g id="hSp"></g></svg></div><div class="hcl" id="hcl"></div></div>`;
  const svg=el.querySelector('.hst'),hL=svg.querySelector('#hL'),top=svg.querySelector('#hTop');
  const alive=()=>R===me&&document.body.contains(svg);
  const spk=c=>{if(c.pt)sayPT(c.say);else say(c.say,true)};
@@ -1398,7 +1408,7 @@ function huntMount(el,api,B,R0){const H=huntS(),me=R0;let ai=0,coins=0,anyHelp=f
   api.win()};
  const found=(i,h,g)=>{clearTimeout(tmr);const c=B.cl[i],s=st[i];s.ok=true;const first=s.w===0&&!s.h;if(!first)anyHelp=true;coins+=first?2:s.w<=2?1:0;const mv=g.querySelector('.hmv');if(mv){const a=mv.querySelector('animateTransform');if(a)a.remove();mv.removeAttribute('transform')}if(first&&B.kind!=='hh')addLP(1);tagStat(c,first);
   try{const cr=care(h.id),k=dkey();if(cr.hd!==k&&cr.h<HMAX){cr.h++;cr.hd=k}}catch(e){}
-  {const nb=svg.querySelector(`[data-nb][data-h="${B.hid.indexOf(h)}"]`);if(nb)nb.remove()}top.appendChild(g);g.classList.add('hop');svg.querySelector('#hSp').innerHTML='';SFX.good();confetti(12);say(`Hi! I'm ${MON[h.id].name}!`,true);
+  svg.querySelectorAll(`[data-nb][data-h="${B.hid.indexOf(h)}"]`).forEach(x=>x.remove());top.appendChild(g);g.classList.add('hop');svg.querySelector('#hSp').innerHTML='';SFX.good();confetti(12);say(`Hi! I'm ${MON[h.id].name}!`,true);
   const k=nextAi();if(k<0){save();drawCl();setTimeout(()=>{if(alive())finish()},1300);return}ai=k;R0.ai=k;drawCl();setTimeout(()=>{if(alive())spk(B.cl[ai])},1300);arm()};
  svg.addEventListener('click',e=>{if(!alive())return;ac();let g=e.target.closest('.hk,.hpr');if(!g)return;if(g.dataset.nb){g=svg.querySelector(`.hk[data-h="${g.dataset.h}"]:not([data-nb])`)}
   if(g.classList.contains('hk')){const hi=+g.dataset.h,h=B.hid[hi];const ci=B.cl.findIndex((c,i)=>c.t.id===h.id&&!st[i].ok);
@@ -1409,7 +1419,7 @@ function huntMount(el,api,B,R0){const H=huntS(),me=R0;let ai=0,coins=0,anyHelp=f
   if(g.dataset.p!=null&&+g.dataset.p===B.coinAt&&!B.coinTaken){B.coinTaken=1;S.coins+=1;drawCoins(true);SFX.coin();toast('A hidden coin! +1')}
   if(g.dataset.d!=null&&B.deco[+g.dataset.d].chest&&!B.chestOpen){B.chestOpen=1;const nx=[0,1,2,3,4,5].map(k=>TRB+k).find(k=>!H.tp.includes(k));SFX.fanfare();confetti(50);
    if(nx!=null){H.tp.push(nx);toast(`Treasure! New sticker: ${PROPS[nx][0]}`);say(`Treasure! You found a ${PROPS[nx][0]} sticker!`,true)}else{S.coins+=15;drawCoins(true);toast('Treasure! +15 coins')}save()}});
- R0.cheat=()=>{let g=0;const step=()=>{if(!alive()||g++>20)return;const i=ai;if(st[i]&&!st[i].ok){const h=B.hid.find(x=>x.id===B.cl[i].t.id);found(i,h,svg.querySelector(`.hk[data-h="${B.hid.indexOf(h)}"]`));if(nextAi()>=0)step()}};step()};
+ R0.tgt=()=>{const c=B.cl[ai];return c&&!st[ai].ok?B.hid.findIndex(h=>h.id===c.t.id):null};R0.cheat=()=>{let g=0;const step=()=>{if(!alive()||g++>20)return;const i=ai;if(st[i]&&!st[i].ok){const h=B.hid.find(x=>x.id===B.cl[i].t.id);found(i,h,svg.querySelector(`.hk[data-h="${B.hid.indexOf(h)}"]`));if(nextAi()>=0)step()}};step()};
  R0.ai=0;drawCl();if(B.speed){const tick=()=>{const e=$('#hTime');if(!alive()||!e){clearInterval(tiv);return}const left=Math.ceil(B.speed-(Date.now()-t0)/1000);if(left>0){e.textContent=`⚡ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;e.classList.toggle('lo',left<=10)}else{e.textContent='⚡ Take your time!';e.classList.add('out');clearInterval(tiv)}};tick();tiv=setInterval(tick,1000)}setTimeout(()=>{if(alive()){spk(B.cl[0]);buddySay('Some friends are hiding! Can you find them?')}},500);arm()}
 const HUNTG=[
  {key:'hh',name:'Hide and Seek',en:'Find the shadow',kind:'hunt',icon:'👀',bg:'#2f9e44',max:6},
@@ -1448,7 +1458,8 @@ function drawSel(){const r=$('#selR'),on=selN>=0&&!!SC.items[selN];['#tTx','#tMv
 function updStk(n){const it=SC.items[n],g=$(`#stkL .stk[data-n="${n}"]`);if(!g)return;const sc=it.s/120;g.setAttribute('transform',`translate(${it.x.toFixed(1)} ${it.y.toFixed(1)})`);g.firstChild.setAttribute('transform',`scale(${(it.f?-sc:sc).toFixed(4)} ${sc.toFixed(4)}) translate(-60 -60)`);const bb=g.querySelector('.sbub');if(bb)bb.setAttribute('transform',`translate(0 ${(-it.s/2-50).toFixed(1)})`);scDirty=true;drawSel()}
 function drawTray(){$$('#tray [data-tt]').forEach(b=>b.classList.toggle('on',b.dataset.tt===tt));const T=$('#titems');const lk=(k,i)=>isUnl(k,i)?'':' lockd';
  const u=unlN(),U=$('#unlk');U.innerHTML=u<UNL.length?`🔒 Next new sticker in <b>${LPU-((S.lp|0)%LPU)}</b> right answer${LPU-((S.lp|0)%LPU)>1?'s':''} in games`:'You unlocked every sticker!';
- if(tt==='c'){const o=ownedIds();T.innerHTML=o.length?o.map(id=>`<button class="ti" data-k="c" data-i="${id}" aria-label="${esc(MON[id].name)}">${art(id,tierOf(S.owned[id]))}</button>`).join(''):'<div style="padding:20px">Open packs to get critter stickers!</div>'}
+ let F=$('#tcf');if(!F){F=document.createElement('div');F.id='tcf';T.parentNode.insertBefore(F,T)}F.innerHTML=tt==='c'?cfBar():'';cfRedraw=drawTray;
+  if(tt==='c'){const o=cfList(ownedIds());T.innerHTML=o.length?o.map(id=>`<button class="ti" data-k="c" data-i="${id}" aria-label="${esc(MON[id].name)}">${art(id,tierOf(S.owned[id]))}</button>`).join(''):'<div style="padding:20px">Open packs to get critter stickers!</div>'}
  else if(tt==='p'){const ord=PROPS.map((_,i)=>i).sort((a,b)=>(isUnl('p',b)-isUnl('p',a))||(unlIdx('p',a)-unlIdx('p',b)));T.innerHTML=ord.map(i=>`<button class="ti${lk('p',i)}" data-k="p" data-i="${i}" aria-label="${PROPS[i][0]}"><svg viewBox="0 0 120 120">${PROPS[i][1]}</svg></button>`).join('')}
  else if(tt==='b')T.innerHTML=SCN.map((b,i)=>`<button class="ti bg${SC.bg===i?' on':''}${lk('b',i)}" data-k="b" data-i="${i}" aria-label="${b.n}"><svg viewBox="0 0 1000 750">${b.s}</svg></button>`).join('');
  else{drawDTray(T);return}
@@ -1496,11 +1507,25 @@ function drawGal(){const sc=galK==='scenes',L=(sc?S.scenes:S.stories)||[];$('#ga
  G.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;if(delArm!==i){SFX.tap();delArm=i;drawGal();return}SFX.flip();L.splice(i,1);delArm=-1;save();drawGal()})}
 
 /* critter picker */
+/* critter filters */
+let cfRedraw=null;
+const cfS=()=>{S.cf=S.cf||{r:'all',t:-1,s:0};return S.cf};
+const CFSORT=['Rarest first','By type','A to Z'];
+function cfList(ids){const c=cfS();let o=ids.filter(i=>(c.r==='all'||(c.r==='sp'?!!MON[i].sp:!MON[i].sp&&MON[i].rar===+c.r))&&(c.t<0||MON[i].t===c.t));
+ const nm=i=>MON[i].name;o.sort(c.s===1?(a,b)=>MON[a].t-MON[b].t||MON[b].rar-MON[a].rar||a-b:c.s===2?(a,b)=>nm(a).localeCompare(nm(b)):(a,b)=>MON[b].rar-MON[a].rar||tierOf(S.owned[b]|0)-tierOf(S.owned[a]|0)||a-b);return o}
+function cfBar(id){const c=cfS(),own=ownedIds();if(own.length<6)return '';const n=f=>own.filter(f).length;
+ const r=[['all','All',null,own.length]].concat(RAR.map((x,k)=>[String(k),x.n,x.c,n(i=>!MON[i].sp&&MON[i].rar===k)])).concat([['sp','⭐ Specials','#e5484d',n(i=>!!MON[i].sp)]]).filter(x=>x[3]>0||c.r===x[0]);
+ const ts=TYPES.map((t,k)=>[k,t.n,n(i=>MON[i].t===k)]).filter(x=>x[2]>0||c.t===x[0]);
+ return `<div class="cfb"${id?` id="${id}"`:''}><div class="cfr">${r.map(x=>`<button class="cfc${c.r===x[0]?' on':''}" data-cf="r" data-v="${x[0]}"${x[2]?` style="--c:${x[2]}"`:''}>${x[1]}<small>${x[3]}</small></button>`).join('')}<button class="cfc cfs" data-cf="s">↕ ${CFSORT[c.s|0]}</button></div>
+  <div class="cfr"><button class="cfc${c.t<0?' on':''}" data-cf="t" data-v="-1">All types</button>${ts.map(x=>`<button class="cfc${c.t===x[0]?' on':''}" data-cf="t" data-v="${x[0]}">${esc(x[1])}<small>${x[2]}</small></button>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;const c=cfS(),k=b.dataset.cf;
+ if(k==='s')c.s=((c.s|0)+1)%CFSORT.length;else if(k==='r')c.r=b.dataset.v;else c.t=+b.dataset.v;try{SFX.tap()}catch(_){}save();if(cfRedraw)cfRedraw()});
+
 let PK=null;
 function pickCritters(o){PK=Object.assign({min:1},o);PK.sel=[...(o.sel||[])];$('#pickT').textContent=o.title;$('#pickS').textContent=o.sub||'';drawPick();$('#pickOv').classList.add('on')}
-function pkGrid(sel,max){return ownedIds().map(id=>{const k=sel.indexOf(id);return `<button class="pk${k>=0?' on':''}" data-id="${id}">${k>=0&&max>1?`<span class="nb">${k+1}</span>`:''}${art(id,tierOf(S.owned[id]))}<div>${esc(MON[id].name)}</div></button>`}).join('')}
+function pkGrid(sel,max){const L=cfList(ownedIds());return cfBar()+(L.length?'':'<div class="cfnone">No critters match. Tap All.</div>')+L.map(id=>{const k=sel.indexOf(id);return `<button class="pk${k>=0?' on':''}" data-id="${id}">${k>=0&&max>1?`<span class="nb">${k+1}</span>`:''}${art(id,tierOf(S.owned[id]))}<div>${esc(MON[id].name)}</div></button>`}).join('')}
 function pkTap(sel,max,id){const k=sel.indexOf(id);if(k>=0)sel.splice(k,1);else if(max===1){sel.length=0;sel.push(id)}else if(sel.length<max)sel.push(id);else{toast(`Pick up to ${max}`);return false}SFX.tap();return true}
-function drawPick(){$('#pickG').innerHTML=pkGrid(PK.sel,PK.max);$$('#pickG .pk').forEach(b=>b.onclick=()=>{if(pkTap(PK.sel,PK.max,+b.dataset.id))drawPick()});$('#pickDone').disabled=PK.sel.length<PK.min;if(PK.info)$('#pickS').innerHTML=PK.info(PK.sel)}
+function drawPick(){cfRedraw=drawPick;$('#pickG').innerHTML=pkGrid(PK.sel,PK.max);$$('#pickG .pk').forEach(b=>b.onclick=()=>{if(pkTap(PK.sel,PK.max,+b.dataset.id))drawPick()});$('#pickDone').disabled=PK.sel.length<PK.min;if(PK.info)$('#pickS').innerHTML=PK.info(PK.sel)}
 $('#pickDone').onclick=()=>{if(PK.sel.length<PK.min)return;SFX.tap();$('#pickOv').classList.remove('on');PK.done(PK.sel)};
 
 /* buddy */
@@ -1557,7 +1582,7 @@ let MK=null;
 function startMk(pre){MK=Object.assign({step:0,who:[],where:-1,what:-1,len:0,fill:{}},pre||{});show('storymk');drawMk()}
 const okWord=s=>String(s||'').replace(/[^A-Za-z ']/g,'').trim().slice(0,14);
 function drawMk(){const P=$('#mkP');$('#mkSteps').innerHTML=[0,1,2,3].map(i=>`<i class="${i<=MK.step?'on':''}"></i>`).join('');
- if(MK.step===0){P.innerHTML=`<h3>Who is in your story? Pick 1, 2 or 3 critters.</h3><div class="pgrid">${pkGrid(MK.who,3)}</div>`;P.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{if(pkTap(MK.who,3,+b.dataset.id))drawMk()})}
+ if(MK.step===0){cfRedraw=drawMk;P.innerHTML=`<h3>Who is in your story? Pick 1, 2 or 3 critters.</h3><div class="pgrid">${pkGrid(MK.who,3)}</div>`;P.querySelectorAll('.pk').forEach(b=>b.onclick=()=>{if(pkTap(MK.who,3,+b.dataset.id))drawMk()})}
  else if(MK.step===1){P.innerHTML=`<h3>Where does it happen?</h3><div class="sgrid">${SCN.map((s,i)=>{const u=isUnl('b',i);return `<button class="scard pk${MK.where===i?' on':''}${u?'':' lockd'}" data-i="${i}"><svg viewBox="0 0 1000 750">${s.s}</svg><div>${u?s.n:'🔒 '+s.n}</div></button>`}).join('')}</div>`;
   P.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!isUnl('b',i)){SFX.bad();toast(`Answer ${needFor('b',i)} more questions to unlock!`);return}SFX.tap();MK.where=i;drawMk()})}
  else if(MK.step===2){P.innerHTML=`<h3>What happens?</h3><div class="pgrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${PROB.map((p,i)=>`<button class="pk${MK.what===i?' on':''}" data-i="${i}"><svg viewBox="0 0 120 120" style="height:80px">${PROPS[p.p][1]}</svg><div style="font-size:17px">${p.n[0].toUpperCase()+p.n.slice(1)}</div></button>`).join('')}</div>`;P.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{SFX.tap();MK.what=+b.dataset.i;drawMk()})}

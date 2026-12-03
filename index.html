@@ -715,7 +715,7 @@ function drawCoins(b){$$('[data-coins]').forEach(e=>{e.innerHTML=COIN+`<span>${S
 /* =============== puzzle content =============== */
 const OPS={'+':'+','-':'−','*':'×','/':'÷'},OPW={'+':'plus','-':'minus','*':'times','/':'divided by'};
 const SYML=[{ops:'+-',n:3,min:0,max:10,tmax:20,dots:1},{ops:'+-',n:4,min:0,max:10,tmax:20},{ops:'+-',n:4,min:0,max:15,tmax:30},{ops:'+-*',n:3,min:2,max:10,tmax:50,need:'*'},
- {ops:'+-*',n:4,min:2,max:10,tmax:60,need:'*'},{ops:'+-*/',n:3,min:2,max:12,tmax:50,need:'/'},{ops:'+-*/',n:4,min:2,max:12,tmax:80,need:'*/'},{ops:'+-*/',n:5,min:2,max:12,tmax:100,need:'*/'}];
+ {ops:'+-*',n:4,min:2,max:10,tmax:60,need:'*'},{ops:'+-*/',n:3,min:2,max:12,tmax:50,need:'/'},{ops:'+-*/',n:4,min:2,max:12,tmax:80,need:'*/'},{ops:'+-*/',n:5,min:2,max:12,tmax:100,need:'*/'},{ops:'+-*/',n:5,min:2,max:15,tmax:150,need:'*/'},{ops:'+-*/',n:6,min:2,max:12,tmax:150,need:'*/'}];
 function ltr(ns,os){let v=ns[0],neg=false;for(let i=0;i<os.length;i++){const b=ns[i+1],o=os[i];if(o=='+')v+=b;else if(o=='-')v-=b;else if(o=='*')v*=b;else{if(b===0||v%b)return null;v/=b}if(v<0)neg=true}return{v,neg}}
 function prec(ns,os){const t=[ns[0]],ad=[];let exact=true;for(let i=0;i<os.length;i++){const b=ns[i+1],o=os[i],L=t.length-1;
  if(o=='*')t[L]*=b;else if(o=='/'){if(b===0)return null;if(!Number.isInteger(t[L]/b))exact=false;t[L]/=b}else{ad.push(o);t.push(b)}}
@@ -866,8 +866,8 @@ const shp=(k)=>{const [n,c]=k.split(':');return `<svg viewBox="0 0 60 60">${SHAP
 /* =============== games =============== */
 const choiceRound=(o)=>o; // {q, choices:[{h,ok}], say, tag, txt}
 const GAMES=[
- {key:'sym',name:'Sign Puzzles',kind:'math',icon:'+−',bg:'#e8743b',max:8,make:l=>symRound(l)},
- {key:'miss',name:'Missing Number',kind:'math',icon:'?',bg:'#2f9fd0',max:5,make:l=>{
+ {key:'sym',name:'Sign Puzzles',kind:'math',icon:'+−',bg:'#e8743b',max:10,make:l=>symRound(l)},
+ {key:'miss',name:'Missing Number',kind:'math',icon:'?',bg:'#2f9fd0',max:8,make:l=>{if(l>=6)return missExt(l-5);
    let a,b,op,c;
    if(l==1){op='+';a=rnd(1,10);b=rnd(1,10)}
    else if(l==2){op=pick('+-');if(op=='+'){a=rnd(2,18);b=rnd(1,20-a)}else{a=rnd(5,20);b=rnd(1,a)}}
@@ -917,7 +917,7 @@ function clockSVG(h,m){const ma=m*6,ha=(h%12)*30+m*.5;let t='';for(let i=0;i<60;
  return `<svg viewBox="0 0 120 120" style="height:min(30vh,230px)"><circle cx="60" cy="60" r="57" fill="#fff" stroke="#4057c8" stroke-width="5"/>${t}<path d="M60 60V31" stroke="#16204f" stroke-width="7" stroke-linecap="round" transform="rotate(${ha} 60 60)"/><path d="M60 60V12" stroke="#ff4f8b" stroke-width="4" stroke-linecap="round" transform="rotate(${ma} 60 60)"/><circle cx="60" cy="60" r="5" fill="#16204f"/></svg>`}
 const tfmt=(h,m)=>`${((h+11)%12)+1}:${String(m).padStart(2,'0')}`;
 function timeCh(h,m,cands){const s=new Set([tfmt(h,m)]);for(const[a,b]of shuffle(cands)){if(s.size<4)s.add(tfmt(((a%12)+12)%12||12,((b%60)+60)%60))}let k=1;while(s.size<4){s.add(tfmt(((h+k-1)%12)+1,m));k++}return shuffle([...s]).map(v=>({h:v,ok:v===tfmt(h,m)}))}
-function tenRound(l){let n,q,ans,tag,pic='',why;
+function tenRound(l){if(l>=6)return tenExt(l-5);let n,q,ans,tag,pic='',why;
  if(l<=3){n=l==1?rnd(11,19):l==2?rnd(20,50):rnd(21,99);ans=n;q='What number do the blocks show?';pic=blocks(n);tag='count tens and ones';const t=Math.floor(n/10),o=n%10;
   why=()=>`Count the tens: <b>${Array.from({length:t},(_,i)=>(i+1)*10).join(', ')}</b>. Then count on the ones: <b>${Array.from({length:o},(_,i)=>t*10+i+1).join(', ')||'none'}</b>.`;
   return{q:`<div class="q">${q}</div>${pic}`,choices:numCh(ans,[o*10+t,n+10,n-10,n+1,n-1]),say:q,txt:`blocks ${n}`,tag,why}}
@@ -926,20 +926,20 @@ function tenRound(l){let n,q,ans,tag,pic='',why;
  const md=rnd(0,2);if(md==0){n=rnd(10,89);return{q:`<div class="q">What is <b>10 more</b> than ${n}?</div>`,choices:numCh(n+10,[n+1,n+11,n+20,n-10]),say:`What is 10 more than ${n}?`,txt:`10 more than ${n}`,tag:'10 more / 10 less',why:()=>`10 more adds one ten. The tens digit goes up by 1: ${blocks(n)} + one more rod.`}}
  if(md==1){n=rnd(20,99);return{q:`<div class="q">What is <b>10 less</b> than ${n}?</div>`,choices:numCh(n-10,[n-1,n-11,n+10,n-20]),say:`What is 10 less than ${n}?`,txt:`10 less than ${n}`,tag:'10 more / 10 less',why:()=>`10 less takes away one ten. The tens digit goes down by 1.`}}
  const a=rnd(1,6)*10,b=rnd(1,9-a/10)*10;return{q:`<div class="q">${a} + ${b} = ?</div>`,choices:numCh(a+b,[a+b+10,a+b-10,a/10+b/10,a+b+1]),say:`${a} plus ${b}`,txt:`${a}+${b}`,tag:'add tens',why:()=>`Count by tens: ${a/10} ten${a>10?'s':''} and ${b/10} ten${b>10?'s':''} make <b>${a/10+b/10} tens</b>.`}}
-function coinRound(l){if(l<=3){const set=l==1?[5,1]:l==2?[10,5,1]:[25,10,5,1],max=[20,50,99][l-1];let a;do{a=Array.from({length:rnd(2,l==1?5:6)},()=>pick(set)).sort((x,y)=>y-x)}while(coinSum(a)>max);const v=coinSum(a);
+function coinRound(l){if(l>=6)return coinExt(l-5);if(l<=3){const set=l==1?[5,1]:l==2?[10,5,1]:[25,10,5,1],max=[20,50,99][l-1];let a;do{a=Array.from({length:rnd(2,l==1?5:6)},()=>pick(set)).sort((x,y)=>y-x)}while(coinSum(a)>max);const v=coinSum(a);
   return{q:`<div class="q">How much money is this?</div>${coinsSVG(a)}`,choices:numCh(v,[v+1,v-1,v+5,v-5,a.length],'¢'),say:'How much money is this?',txt:a.join('+')+'¢',tag:'count coins',why:()=>{let s=0;return `Start with the biggest coins and count on: <b>${a.map(c=>s+=c).join(', ')}</b>.`}}}
  if(l==4){const t=rnd(4,19)*5,ok=greedy(t,[25,10,5,1]);const wr=new Set([ok.join()]);const opts=[ok];let g=0;while(opts.length<4&&g++<40){const w=ok.slice();const i=rnd(0,w.length-1);w[i]=pick([25,10,5,1].filter(c=>c!==w[i]));w.sort((x,y)=>y-x);if(coinSum(w)!==t&&!wr.has(w.join())){wr.add(w.join());opts.push(w)}}
   return{q:`<div class="q">Which coins make <b>${t}¢</b>?</div>`,choices:shuffle(opts.map(o=>({h:coinsSVG(o,'52px'),ok:coinSum(o)===t}))),say:`Which coins make ${t} cents?`,txt:`make ${t}¢`,tag:'make an amount',why:()=>`Add up each group, biggest coins first. You need <b>${t}¢</b> exactly.`}}
  const have=pick([20,25,50,100]),cost=rnd(Math.ceil(have*.3),have-1),thing=pick(['a sticker','a ball','a snack','a toy car','a pencil','a balloon']),ch=have-cost;
  return{q:`<div class="q" style="font-size:clamp(22px,3vw,32px)">You have <b>${have==100?'$1 (100¢)':have+'¢'}</b>. You buy ${thing} for <b>${cost}¢</b>. How much change do you get back?</div>`,choices:numCh(ch,[ch+1,ch-1,ch+10,ch-10,cost],'¢'),say:`You have ${have} cents. You buy ${thing} for ${cost} cents. How much change do you get back?`,txt:`${have}-${cost}`,tag:'change',why:()=>`Count up from ${cost}¢ to ${have}¢. Or take away: <b>${have} − ${cost}</b>.`}}
-function timeRound(l){const h=rnd(1,12);if(l==1){const ok=`${h} o'clock`;const s=new Set([ok]);while(s.size<4)s.add(`${rnd(1,12)} o'clock`);
+function timeRound(l){if(l>=6)return timeExt(l-5);const h=rnd(1,12);if(l==1){const ok=`${h} o'clock`;const s=new Set([ok]);while(s.size<4)s.add(`${rnd(1,12)} o'clock`);
   return{q:`<div class="q">What time is it?</div>${clockSVG(h,0)}`,choices:shuffle([...s]).map(v=>({h:v,ok:v===ok,w:1})),say:'What time is it?',txt:ok,tag:"o'clock",why:()=>`The <b>long pink hand</b> points to 12, so it is o'clock. The <b>short hand</b> points to the hour: <b>${h}</b>.`}}
  if(l<=4){const m=l==2?pick([0,30]):l==3?pick([0,15,30,45]):rnd(0,11)*5;const tag=l==2?'half past':l==3?'quarter hours':'5 minutes';
   return{q:`<div class="q">What time is it?</div>${clockSVG(h,m)}`,choices:timeCh(h,m,[[h+1,m],[h,(m+30)%60],[h-1,m],[h,m+5],[m/5||12,h*5]]),say:'What time is it?',txt:tfmt(h,m),tag,why:()=>`The short hand shows the hour. It is just past <b>${h}</b>. ${m?`The long pink hand shows minutes: count by 5s from 12, <b>${Array.from({length:m/5},(_,i)=>(i+1)*5).join(', ')}</b>.`:'The long pink hand points to 12, so it is <b>:00</b>.'}`}}
  const m=rnd(0,3)*15,add=pick([[60,'1 hour'],[30,'30 minutes'],[120,'2 hours'],[15,'15 minutes']]);let t=h*60+m+add[0];const h2=Math.floor(t/60)%12||12,m2=t%60;
  return{q:`<div class="q" style="font-size:clamp(22px,3vw,32px)">It is ${tfmt(h,m)} now. What time will it be in <b>${add[1]}</b>?</div>${clockSVG(h,m)}`,choices:timeCh(h2,m2,[[h,m],[h2+1,m2],[h2,m2+15],[h2-1,m2]]),say:`It is ${tfmt(h,m)} now. What time will it be in ${add[1]}?`,txt:`${tfmt(h,m)} + ${add[1]}`,tag:'time later',why:()=>`Move the clock forward ${add[1]}. ${add[0]>=60?'Each hour, the short hand moves to the next number.':'Count on by 5s with the long hand.'}`}}
 const WPN=['Leafkin','Flicker','Splishy','Zingle','Pebbo','Frostbit','Mothlet','Novadrake'],WPI=['apples','berries','shells','stars','acorns','stickers','cookies','pebbles'];
-function wpRound(l){const[A,B,C]=shuffle(WPN),it=pick(WPI);let s,ans,c,tag,pic;
+function wpRound(l){if(l>=6)return wpExt(l-5);const[A,B,C]=shuffle(WPN),it=pick(WPI);let s,ans,c,tag,pic;
  if(l==1){const a=rnd(2,6),b=rnd(1,10-a);s=`${A} has ${a} ${it}. ${B} gives ${A} ${b} more. How many ${it} does ${A} have now?`;ans=a+b;tag='add';pic=()=>`${dots(a,'o')} <b>+</b> ${dots(b,'b')}`}
  else if(l==2){const a=rnd(8,20),b=rnd(2,a-2);s=`${A} has ${a} ${it}. ${A} gives ${b} to ${B}. How many ${it} are left?`;ans=a-b;tag='take away';pic=()=>`Start with ${a}. Take away ${b}. ${dots(a,'o')}`}
  else if(l==3){const md=rnd(0,2);if(md==0){const a=rnd(10,30),b=rnd(5,20);s=`${A} found ${a} ${it} and ${B} found ${b}. How many ${it} did they find in all?`;ans=a+b;tag='add bigger'}
@@ -949,7 +949,7 @@ function wpRound(l){const[A,B,C]=shuffle(WPN),it=pick(WPI);let s,ans,c,tag,pic;
  else{if(rand()<.5){const g=rnd(2,5),k=rnd(2,5);s=`${A} has ${g} bags. Each bag has ${k} ${it}. How many ${it} are there in all?`;ans=g*k;tag='groups';pic=()=>Array.from({length:g},()=>`<span class="grp">${dots(k,'o')}</span>`).join(' ')}
   else{const k=rnd(2,5),g=rnd(2,5);s=`${A} has ${g*k} ${it} to share equally with ${g} friends. How many ${it} does each friend get?`;ans=k;tag='sharing';pic=()=>`Deal them out one at a time to ${g} friends: ${Array.from({length:g},()=>`<span class="grp">${dots(k,'o')}</span>`).join(' ')}`}}
  return{q:`<div class="q" style="font-size:clamp(22px,2.8vw,30px);max-width:820px">${esc(s)}</div>`,choices:numCh(ans,[ans+1,ans-1,ans+2,ans+10]),say:s,txt:s,tag,why:()=>pic?`Draw it! ${pic()}`:'Find the two numbers. Do you put them together, or take one away? Use the biggest number first.'}}
-function eoRound(l){const EO=n=>n%2?'Odd':'Even';
+function eoRound(l){if(l>=6)return eoExt(l-5);const EO=n=>n%2?'Odd':'Even';
  if(l<=3){const n=l==1?rnd(2,10):l==2?rnd(1,20):rnd(10,99);const ok=EO(n);const pic=l==1?`<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:520px">${Array.from({length:Math.ceil(n/2)},(_,i)=>`<span class="dz" style="flex-direction:column">${dots(Math.min(2,n-i*2),'o')}</span>`).join('')}</div>`:'';
   return{q:`<div class="q">Is <b>${n}</b> even or odd?</div>${pic}`,choices:['Even','Odd'].map(v=>({h:v,ok:v===ok,w:1})),say:`Is ${n} even or odd?`,txt:`${n}`,tag:l==1?'pairs':'even or odd',why:()=>l==1?'Even numbers make pairs with no one left over. Is one dot left all alone?':`Look at the last digit, <b>${n%10}</b>. Numbers that end in 0, 2, 4, 6 or 8 are even.`}}
  if(l==4){const want=pick(['even','odd']),s=new Set();const okN=want=='even'?rnd(1,25)*2:rnd(0,24)*2+1;while(s.size<3){const x=want=='even'?rnd(0,24)*2+1:rnd(1,25)*2;s.add(x)}
@@ -957,7 +957,7 @@ function eoRound(l){const EO=n=>n%2?'Odd':'Even';
  const a=rnd(1,20),b=rnd(1,20),ok=EO(a+b);return{q:`<div class="q">Is <b>${a} + ${b}</b> even or odd?</div>`,choices:['Even','Odd'].map(v=>({h:v,ok:v===ok,w:1})),say:`Is ${a} plus ${b} even or odd?`,txt:`${a}+${b}`,tag:'even + odd',why:()=>`${a} + ${b} = <b>${a+b}</b>. Or remember: even + even and odd + odd are even; even + odd is odd.`}}
 const SPELL=[`cat dog sun hat bed pig cup bus fox map net red six web jam`,`frog stop crab drum flag milk hand nest swim jump tent gift plum sled`,`ship fish chin much bath that shop wish chop duck sock king ring moth`,`cake bike home cube rain boat tree seed coat game rope kite snail`,`rabbit pencil sunset basket kitten muffin picnic napkin rocket happy garden`].map(s=>s.split(' '));
 function spellRound(l){const w=pick(SPELL[l-1]),n=w.length;
- return{txt:`spell ${w}`,tag:['short words','blends','sh ch th','long vowels','two parts'][l-1],say:`Spell the word: ${w}`,why:()=>`Say it slowly and listen for each sound. It has <b>${n}</b> letters and starts with <b>${w[0]}</b>.`,
+ return{txt:`spell ${w}`,tag:['short words','blends','sh ch th','long vowels','two parts','tricky vowels','two syllables','tricky words'][l-1],say:`Spell the word: ${w}`,why:()=>`Say it slowly and listen for each sound. It has <b>${n}</b> letters and starts with <b>${w[0]}</b>.`,
   mount(el,api){let typed=[],lock=Array(n).fill(false),busy=false;
    el.innerHTML=`<div class="panel"><div id="msg">Listen, then spell the word.</div><button class="big alt" id="hear" style="min-height:64px">🔊 Hear the word</button><div class="slots sp">${'<b></b>'.repeat(n)}</div></div><div class="kb">${['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div>${[...r].map(c=>`<button data-c="${c}">${c}</button>`).join('')}${r[0]=='z'?'<button data-c="del" class="del" aria-label="Delete">⌫</button>':''}</div>`).join('')}</div>`;
    const hear=()=>say(w,true);setTimeout(hear,300);el.querySelector('#hear').onclick=()=>{ac();hear()};
@@ -1000,7 +1000,7 @@ function symRound(l){const L=SYML[l-1],P=genSym(L);
    this.say=()=>{let t='';P.ns.forEach((v,i)=>{t+=v+' ';if(i<P.ns.length-1)t+=fill[i]?OPW[fill[i]]+' ':'what sign? '});return t+'equals '+P.t};
    draw();this.redraw=draw;this.cheat=()=>{fill=[...P.ans[0]];draw();check()}}}}
 
-function balRound(l){const cfg=[[2,1,5],[2,1,10],[3,1,10],[3,2,15],[3,2,25]][l-1];let L,R,ans;
+function balRound(l){const cfg=[[2,1,5],[2,1,10],[3,1,10],[3,2,15],[3,2,25],[3,2,50],[4,2,50],[4,3,99]][l-1];let L,R,ans;
  for(let g=0;g<200;g++){L=Array.from({length:cfg[0]},()=>rnd(1,cfg[2]));R=Array.from({length:cfg[1]},()=>rnd(1,cfg[2]));ans=L.reduce((a,b)=>a+b)-R.reduce((a,b)=>a+b);if(ans>=1)break}
  if(ans<1){L=[3,4];R=[2];ans=5}
  return{txt:`${L.join('+')} = ${R.join('+')} + ?`,choices:numChoices(ans,4,1),say:`One side has ${L.join(' and ')}. The other side has ${R.join(' and ')} and a mystery weight. What makes them balance?`,
@@ -1018,20 +1018,20 @@ function drawScale(el,L,R,ans,ang,show){const W=700,H=300,px=350,py=80,len=230,t
 function jumpRound(l){let st,step,hops,dir=1;
  if(l==1){step=2;st=pick([0,2,4]);hops=rnd(3,5)}else if(l==2){step=pick([5,10]);st=pick([0,step]);hops=rnd(2,5)}
  else if(l==3){step=pick([3,4]);st=rnd(1,10);hops=rnd(2,4)}else if(l==4){step=pick([2,5,10]);hops=rnd(2,4);dir=-1;st=step*hops+rnd(0,10)}
- else{step=pick([6,7,8,9,25]);hops=rnd(2,4);st=step==25?pick([0,25,50]):rnd(0,20)}
+ else if(l==5){step=pick([6,7,8,9,25]);hops=rnd(2,4);st=step==25?pick([0,25,50]):rnd(0,20)}else if(l==6){step=pick([25,50]);hops=rnd(3,5);dir=pick([1,-1]);st=step*rnd(0,6)+(dir<0?step*hops:0)}else if(l==7){step=pick([20,50,100]);hops=rnd(3,6);dir=pick([1,-1]);st=step*rnd(0,5)+(dir<0?step*hops:0)}else{step=pick([11,12,15,19,21]);hops=rnd(3,5);dir=pick([1,-1]);st=rnd(0,40)+(dir<0?step*hops:0)}
  const ans=st+dir*step*hops;const lo=Math.min(st,ans),hi=Math.max(st,ans);
  const txt=`Start at ${st}. Jump ${dir>0?'forward':'back'} by ${step}, ${hops} times. Where do you land?`;
- return{q:`<div class="q">${txt}</div><div class="fig" id="nl"></div>`,choices:numChoices(ans,step>5?step:3),say:txt,txt,tag:`by ${step}s${dir<0?' back':''}`,why:()=>{const p=[st];for(let i=1;i<hops;i++)p.push(st+dir*step*i);return `Count each jump of ${step}: <b>${p.join(' → ')} → ?</b>`},
+ return{q:`<div class="q">${txt}</div><div class="fig" id="nl"></div>`,choices:l>=6?numCh(ans,[ans+step,ans-step,ans+2*step,ans+10,ans-10].filter(x=>x>=0)):numChoices(ans,step>5?step:3),say:txt,txt,tag:`by ${step}s${dir<0?' back':''}`,why:()=>{const p=[st];for(let i=1;i<hops;i++)p.push(st+dir*step*i);return `Count each jump of ${step}: <b>${p.join(' → ')} → ?</b>`},
   init(){drawLine($('#nl'),lo,hi,st,step,dir,hops,null)},after(){drawLine($('#nl'),lo,hi,st,step,dir,hops,ans)}}}
-function drawLine(el,lo,hi,st,step,dir,hops,ans){const span=hi-lo,unit=span<=30?1:span<=150?5:10;const a=Math.floor(lo/unit)*unit-unit,b=Math.ceil(hi/unit)*unit+unit;const W=700,H=170,x=v=>30+(v-a)/(b-a)*(W-60);
+function drawLine(el,lo,hi,st,step,dir,hops,ans){const span=hi-lo,unit=span<=30?1:span<=150?5:span<=400?10:50;const a=Math.floor(lo/unit)*unit-unit,b=Math.ceil(hi/unit)*unit+unit;const W=700,H=170,x=v=>30+(v-a)/(b-a)*(W-60);
  let s=`<line x1="20" y1="120" x2="${W-20}" y2="120" stroke="#16204f" stroke-width="5" stroke-linecap="round"/>`;
- for(let v=a;v<=b;v+=unit){const big=v%(unit*5)===0;s+=`<line x1="${x(v)}" y1="${big?106:112}" x2="${x(v)}" y2="128" stroke="#16204f" stroke-width="${big?4:2.5}"/>`;if(big||v===a||v===b)s+=`<text x="${x(v)}" y="156" text-anchor="middle" font-size="20" font-weight="800" fill="#7d86b8" font-family="Baloo 2,system-ui">${v}</text>`}
+ for(let v=a;v<=b;v+=unit){const big=v%(unit*5)===0;s+=`<line x1="${x(v)}" y1="${big?106:112}" x2="${x(v)}" y2="128" stroke="#16204f" stroke-width="${big?4:2.5}"/>`;if(big||((v===a||v===b)&&(b-a)/unit<=12))s+=`<text x="${x(v)}" y="156" text-anchor="middle" font-size="20" font-weight="800" fill="#7d86b8" font-family="Baloo 2,system-ui">${v}</text>`}
  for(let i=0;i<hops;i++){const p=st+dir*step*i,q=p+dir*step,x1=x(p),x2=x(q),hgt=Math.min(90,Math.abs(x2-x1)*.7+16);s+=`<path d="M${x1} 112Q${(x1+x2)/2} ${112-hgt} ${x2} 112" stroke="#ff7bac" stroke-width="4" fill="none" stroke-dasharray="7 6"/>`}
  s+=`<circle cx="${x(st)}" cy="120" r="12" fill="#ffc93c" stroke="#16204f" stroke-width="3"/><text x="${x(st)}" y="96" text-anchor="middle" font-size="24" font-weight="800" fill="#16204f" font-family="Baloo 2,system-ui">${st}</text>`;
  const e=st+dir*step*hops;s+=`<circle cx="${x(e)}" cy="120" r="13" fill="${ans!=null?'#8ac926':'#ff7bac'}" stroke="#16204f" stroke-width="3"/><text x="${x(e)}" y="${ans!=null?96:126}" text-anchor="middle" font-size="${ans!=null?26:18}" font-weight="800" fill="${ans!=null?'#1b6b2a':'#fff'}" font-family="Baloo 2,system-ui">${ans!=null?ans:'?'}</text>`;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`}
 
-function tgtRound(l){const cfg=[[2,9,6],[3,10,6],[3,12,8],[3,20,8],[4,30,9]][l-1];const k=l==2?rnd(2,3):cfg[0];const sol=Array.from({length:k},()=>rnd(1,cfg[1]));const t=sol.reduce((a,b)=>a+b);
+function tgtRound(l){const cfg=[[2,9,6],[3,10,6],[3,12,8],[3,20,8],[4,30,9],[4,25,10],[4,40,10],[5,50,12]][l-1];const k=l==2?rnd(2,3):cfg[0];const sol=Array.from({length:k},()=>rnd(1,cfg[1]));const t=sol.reduce((a,b)=>a+b);
  const tiles=shuffle([...sol,...Array.from({length:cfg[2]-k},()=>rnd(1,cfg[1]))]).map((v,i)=>({v,i}));
  const solIdx=[];{const used=new Set();sol.forEach(v=>{const tt=tiles.find(x=>x.v===v&&!used.has(x.i));used.add(tt.i);solIdx.push(tt.i)})}
  return{txt:`target ${t} from ${tiles.map(x=>x.v).join(',')}`,tag:`${k} numbers`,say:`Tap numbers that add up to ${t}.`,why:()=>`Start with the glowing number. Then find numbers that make up what is left: ${t} − ${tiles[solIdx[0]].v} = <b>${t-tiles[solIdx[0]].v}</b>.`,
@@ -1055,6 +1055,9 @@ function patRound(l){const useShape=l<=3&&rand()<.45;
  else if(l==2){const d=pick([5,10]),s=d*rnd(0,4);seq=Array.from({length:n+1},(_,i)=>s+d*i);tag=`+${d}`}
  else if(l==3){const d=pick([2,3,5]),s=d*n+rnd(0,20);seq=Array.from({length:n+1},(_,i)=>s-d*i);tag=`−${d}`}
  else if(l==4){if(rand()<.5){const d=pick([3,4,6]),s=rnd(1,12);seq=Array.from({length:n+1},(_,i)=>s+d*i);tag=`+${d}`}else{const s=pick([1,2,3]);seq=Array.from({length:n+1},(_,i)=>s*2**i);tag='×2'}}
+ else if(l==6){if(rand()<.5){const s=pick([1,2]);seq=Array.from({length:n+1},(_,i)=>s*3**i);tag='×3'}else{const s=pick([1,2,3]);seq=Array.from({length:n+1},(_,i)=>s*2**(n-i));tag='÷2'}}
+ else if(l==7){if(rand()<.5){seq=[rnd(1,3),rnd(1,4)];for(let i=2;i<=n;i++)seq.push(seq[i-1]+seq[i-2]);tag='add the two before'}else{const d=pick([7,8,9,11]),s=rnd(80,120);seq=Array.from({length:n+1},(_,i)=>s-d*i);tag=`−${d}`}}
+ else if(l==8){if(rand()<.5){const k=rnd(1,4);seq=Array.from({length:n+1},(_,i)=>(k+i)*(k+i));tag='square numbers'}else{const s=rnd(1,3);seq=[s];for(let i=1;i<=n;i++)seq.push(i%2?seq[i-1]*2:seq[i-1]+1);tag='×2 then +1'}}
  else{if(rand()<.5){const s=rnd(1,5);seq=[s];for(let i=1;i<=n;i++)seq.push(seq[i-1]+i);tag='growing'}else{const a=pick([3,4,5]),b=pick([1,2]),s=rnd(1,10);seq=[s];for(let i=1;i<=n;i++)seq.push(seq[i-1]+(i%2?a:-b));tag='+/− mix'}}
  const pos=l>=4&&rand()<.4?rnd(2,n-1):n;const ans=seq[pos];const shown=seq.map((v,i)=>i===pos?'<span class="blank">?</span>':v).join(', ');
  return{q:`<div class="q" style="font-size:26px">${pos===n?'What number comes next?':'What number is missing?'}</div><div class="bigq" style="font-size:clamp(34px,6vw,64px)">${shown}</div>`,
@@ -1077,10 +1080,10 @@ function storyRound(l){const st=gs('story');st.ptr=(st.ptr|0);if(REPLAY_PTR!=nul
  return{q:`<div class="story"><b></b><span></span></div><div class="q" style="font-size:clamp(22px,3vw,30px)"></div>`,choices:shuffle(ch.map((w,i)=>({h:esc(w),ok:i===0,w:1}))),say:s.x+' '+q,txt:s.t+': '+q,tag:s.t,ptr:st.ptr-1,why:()=>{const ans=ch[0].toLowerCase().split(/\W+/).filter(w=>w.length>3);const sents=s.x.match(/[^.!?]+[.!?]+['"]?/g)||[s.x];const hit=sents.find(z=>ans.some(w=>z.toLowerCase().includes(w)))||sents[0];return `Look for this part of the story: <i>"${esc(hit.trim())}"</i>`},
   init(){const b=$('#gBody');b.querySelector('.story b').textContent=s.t;b.querySelector('.story span').textContent=s.x;b.querySelector('.q').textContent=q}}}
 
-function matchRound(l){const mode=(gs('match').solved|0)%2?'opp':'rhy';const src=mode=='rhy'?RHYME:OPPO;const pool=l<=2?src[0]:l==3?[...src[0],...src[1]]:src[1];const n=[3,4,4,5,5][l-1];
+function matchRound(l){const MODES=l<=5?['rhy','opp']:l==6?['rhy','opp','syn']:l==7?['syn','hom','opp']:['hom','cmp','syn'];const mode=MODES[(gs('match').solved|0)%MODES.length];const src={rhy:RHYME,opp:OPPO,syn:SYNO,hom:HOMO,cmp:COMPW}[mode];const pool=l<=2?src[0]:l==3?[...src[0],...src[1]]:l<=5?src[1]:src[src.length-1];const n=[3,4,4,5,5,6,6,6][l-1];
  const pairs=shuffle(pool).slice(0,n);const left=shuffle(pairs.map((p,i)=>({w:p[0],i}))),right=shuffle(pairs.map((p,i)=>({w:p[1],i})));
- const title=mode=='rhy'?'Match the words that rhyme':'Match the opposites';
- return{txt:title,tag:mode=='rhy'?'rhymes':'opposites',why:()=>mode=='rhy'?'Rhyming words end with the same sound, like <b>cat</b> and <b>hat</b>. Say each word out loud and listen to the end.':'Opposites mean very different things, like <b>hot</b> and <b>cold</b>, or <b>up</b> and <b>down</b>.',say:title+'. '+pairs.map(p=>p[0]).join(', '),
+ const title={rhy:'Match the words that rhyme',opp:'Match the opposites',syn:'Match the words that mean the same',hom:'Match the words that sound the same',cmp:'Join two words to make one word'}[mode];
+ return{txt:title,tag:{rhy:'rhymes',opp:'opposites',syn:'same meaning',hom:'sound the same',cmp:'compound words'}[mode],why:()=>({rhy:'Rhyming words end with the same sound, like <b>cat</b> and <b>hat</b>. Say each word out loud and listen to the end.',opp:'Opposites mean very different things, like <b>hot</b> and <b>cold</b>, or <b>up</b> and <b>down</b>.',syn:'Some words mean almost the same thing, like <b>big</b> and <b>large</b>. Which word could take its place in a sentence?',hom:'Some words sound the same but are spelled differently, like <b>sea</b> and <b>see</b>. Say them out loud.',cmp:'Two small words can join to make a new word, like <b>sun</b> + <b>flower</b> = <b>sunflower</b>.'})[mode],say:title+'. '+pairs.map(p=>p[0]).join(', '),
   mount(el,api){let sel=null,done=new Set(),busy=false;
    el.innerHTML=`<div class="panel"><div id="msg"></div><div class="mcols" id="mc"></div></div>`;el.querySelector('#msg').textContent=title+'!';
    const draw=()=>{let h='';for(let r=0;r<n;r++){const a=left[r],b=right[r];h+=`<button class="mw${done.has(a.i)?' done':''}${sel===a.i?' sel':''}" data-s="L" data-i="${a.i}">${esc(a.w)}</button><button class="mw${done.has(b.i)?' done':''}" data-s="R" data-i="${b.i}">${esc(b.w)}</button>`}
@@ -1657,7 +1660,134 @@ $('#detBuddy').onclick=()=>{const id=+$('#detBuddy').dataset.id;if(!S.owned[id])
 
 /* =============== guardians, praise =============== */
 const GWORD={sym:'Signo',miss:'Hiddo',bal:'Scalio',jump:'Hoppit',tgt:'Targo',pat:'Patrix',word:'Lettra',sent:'Senta',story:'Taleo',match:'Rhymo',rid:'Riddlo',ten:'Tenzo',coin:'Coinly',time:'Ticko',wp:'Thinko',eo:'Evvo',spell:'Spello'};
-const GADJ=['Little','Brave','Clever','Mighty','Grand','Super','Mega','Ultra'];
+const GADJ=['Little','Brave','Clever','Mighty','Grand','Super','Mega','Ultra','Hyper','Legendary'];
+
+/* ===== extra levels (6 to 8) ===== */
+RHYME.push(`bubble-trouble honey-money table-cable thunder-wonder pillow-willow measure-treasure hopping-shopping funny-bunny sticky-tricky letter-sweater`.split(' ').map(p=>p.split('-')));
+OPPO.push(`ancient-modern generous-selfish victory-defeat whisper-shout arrive-depart expand-shrink polite-rude rare-common entrance-exit maximum-minimum`.split(' ').map(p=>p.split('-')));
+const SYNO=[`big-large tiny-little happy-glad fast-quick begin-start shut-close shout-yell smart-clever scared-afraid jump-leap rock-stone sick-ill gift-present`.split(' ').map(p=>p.split('-'))];
+const HOMO=[`sea-see two-too flower-flour night-knight bear-bare son-sun eight-ate blue-blew pair-pear write-right hear-here mail-male`.split(' ').map(p=>p.split('-'))];
+const COMPW=[`sun-flower rain-bow star-fish foot-ball pan-cake butter-fly snow-man bed-room tooth-brush pop-corn sea-shell back-pack`.split(' ').map(p=>p.split('-'))];
+WORDS.push(lines(`blanket|You sleep under it to stay warm
+chicken|A farm bird that lays eggs
+kitchen|The room where you cook food
+backpack|You carry your school things in it
+sandwich|Bread with yummy food in the middle
+hamster|A small furry pet that runs on a wheel
+popcorn|A snack that pops when it gets hot
+teacher|A person who helps you learn at school
+snowman|You build it in winter with snowballs
+bathtub|You take a bath in it`),lines(`astronaut|A person who flies to space
+crocodile|A big reptile with lots of sharp teeth
+skeleton|All the bones inside your body
+squirrel|A furry animal that hides acorns
+mushroom|It grows in the forest like a tiny umbrella
+hospital|Where doctors help sick people
+treasure|Gold and jewels hidden in a chest
+lightning|A bright flash in the sky during a storm
+sunflower|A tall yellow flower that faces the sun
+dolphin|A smart ocean animal that clicks and whistles`),lines(`helicopter|It flies with spinning blades on top
+strawberry|A red fruit with tiny seeds on the outside
+watermelon|A big green fruit that is red inside
+playground|A place with slides and swings
+microscope|It makes tiny things look big
+basketball|A sport where you throw a ball through a hoop
+dictionary|A book that tells what words mean
+vegetables|Carrots, peas and broccoli are these
+photograph|A picture taken with a camera
+earthquake|When the ground shakes`));
+SENT.push(lines(`Yesterday, Pebbo ___ to the beach.|went|go|goes
+She has two ___ on her feet.|shoes|shoe|shoeses
+Last night, the mice ___ all the cheese.|ate|eat|eated
+My brother is ___ than me.|taller|tall|tallest
+There ___ three apples on the table.|are|is|am
+Splishy and I ___ best friends.|are|is|am
+The children ___ their hands before lunch.|washed|washing|washes
+___ is your favorite color?|What|Who|Where`),lines(`It was cold outside, ___ Frostbit wore a scarf.|so|but|because
+I wanted to play outside, ___ it started to rain.|but|so|because
+We stayed inside ___ it was raining.|because|but|or
+The giant was ___, so everyone had to look up.|enormous|tiny|quiet
+Owls hunt at night and ___ during the day.|sleep|sleeps|sleeping
+The opposite of ancient is ___.|new|old|broken
+A baby cat is called a ___.|kitten|puppy|calf
+Thunderpaw ran ___ than all the other critters.|faster|fast|fastest`),lines(`Each of the critters ___ a special power.|has|have|having
+Neither Leafkin nor Flicker ___ the answer.|knew|know|knowing
+The scientist made a ___ about what would happen.|prediction|pancake|puddle
+After the long hike, the explorers were ___.|exhausted|excited|empty
+If it ___ tomorrow, we will bring umbrellas.|rains|rained|raining
+The museum has fossils that are millions of years ___.|old|new|young
+Please put ___ coats on the hooks.|their|there|they're
+I have ___ many toys to fit in the box.|too|two|to`));
+RIDDLES.push(lines(`I am full of holes but I can still hold water.|sponge
+I have four legs but I cannot walk. You sit at me to eat.|table
+I get bigger the more you take away from me.|hole
+I am yellow and long, and monkeys love to eat me.|banana
+I have a thumb and four fingers, but I am not alive.|glove
+I am made of paper and I fly on a long string.|kite`),lines(`I go all around the world but I stay in the corner.|stamp
+I have a head and a tail, but no body.|coin
+The more of me there is, the less you can see.|darkness
+You can hear me but not see me. I push the sails of boats.|wind
+I have cities but no houses, and rivers but no water.|map
+I am a bug that lights up at night.|firefly`),lines(`I am round and orange. I grow on a vine. You carve me at Halloween.|pumpkin
+I have stripes. I am a big cat. I live in the jungle.|tiger
+I have a hard shell. I move very slowly. I carry my home on my back.|turtle
+I am made of ice. I hang from the roof. I melt when it gets warm.|icicle
+I have needles but I do not sew. I live in the desert. I store water inside me.|cactus
+I have pages. I am full of maps. I show the whole world.|atlas`));
+SPELL.push('night light knife write lamb thumb sweet beach cloud mouse shout great'.split(' '),'planet winter ladder yellow window monkey turtle button doctor sister hidden pencil'.split(' '),'because friend people school laugh enough around favorite through thought answer either'.split(' '));
+STORIES.push([{t:'The Quiet Library',x:"Hootie loved the library because it was calm and full of books. One afternoon, a group of young critters ran in, laughing and shouting. The librarian, an old turtle named Mrs. Shell, did not yell. Instead, she whispered, 'Would you like to hear a story about a dragon?' The young critters sat down right away. They listened so carefully that the library became quiet again. From then on, they always tiptoed in, hoping for another story.",q:['Why did Hootie love the library?|it was calm and full of books|it had a swimming pool|it was very loud','How did Mrs. Shell get the critters to be quiet?|she offered to tell a story|she yelled at them|she sent them home','Why did the critters tiptoe in after that?|they hoped for another story|they were scared|their feet hurt']},
+ {t:'Pebbo Plants a Garden',x:"In the spring, Pebbo decided to grow a vegetable garden. First, Pebbo dug the soil and pulled out all the weeds. Next, Pebbo planted carrot seeds, tomato seeds and bean seeds in neat rows. Every morning, Pebbo watered the garden before breakfast. Some hungry rabbits tried to nibble the leaves, so Pebbo built a little fence. By the end of summer, Pebbo had so many vegetables that there were enough to share with the whole village.",q:['What did Pebbo do first?|dug the soil and pulled weeds|planted the seeds|built a fence','Why did Pebbo build a fence?|rabbits were eating the leaves|to keep the rain out|to make the garden pretty','What happened at the end of summer?|Pebbo had enough to share|the garden dried up|Pebbo moved away']}],
+ [{t:'The Lighthouse Keeper',x:"Every night, Wavecrest climbed the tall stairs of the lighthouse and turned on the bright light. The light helped boats find their way home through the dark and the fog. One stormy night, the power went out. Wavecrest knew the fishing boats were still at sea. Thinking quickly, Wavecrest gathered every lantern in the village and placed them in the window at the top of the tower. The lanterns were not as bright as the big light, but they were bright enough. All the boats came home safely, and the fishermen cheered for Wavecrest.",q:['What was the lighthouse for?|helping boats find their way home|catching fish|keeping the village warm','What was the problem on the stormy night?|the power went out|a boat sank|the stairs broke','Which word best describes Wavecrest?|clever|lazy|grumpy']},
+ {t:'The Spelling Contest',x:"Toastee practiced spelling words every day for the big contest. It wrote them on cards and asked friends to quiz it. On the day of the contest, Toastee felt butterflies in its tummy. The first words were easy: garden, pocket and window. Then the judge said, 'Enormous.' Toastee took a deep breath, said the word slowly, and spelled it one sound at a time. It was correct! Toastee did not win first place, but it came in second and felt proud of how hard it had worked.",q:['What does butterflies in its tummy mean here?|Toastee felt nervous|Toastee ate butterflies|Toastee was hungry','How did Toastee spell the hard word?|slowly, one sound at a time|very fast|by guessing','Why did Toastee feel proud?|it had worked hard|it won first place|the words were easy']}],
+ [{t:'The Great Migration',x:"Every autumn, the Skyfin flock flies south to escape the freezing winter. The journey is thousands of miles long, so the young Skyfins must grow strong wings during the summer. This year, a small Skyfin named Pip worried that it was too tiny to make the trip. Its grandmother explained that the flock flies in a V shape. The bird at the front works the hardest, and the birds behind it ride on the moving air, which saves energy. The flock takes turns at the front so no one gets too tired. Pip flew in the middle of the V and made it all the way south.",q:['Why does the flock fly south?|to escape the freezing winter|to find new friends|to see the ocean','Why do the birds fly in a V shape?|it saves energy|it looks pretty|it is easier to turn','What can you learn from this story?|working together helps everyone|being small is bad|you should always fly alone']},
+ {t:'The Mystery of the Missing Cookies',x:"When Gumdrop woke up, the cookie jar on the kitchen table was empty. There were crumbs on the floor leading to the back door, and tiny muddy footprints on the rug. Gumdrop looked at each friend. Pebbo's feet were far too big for the footprints. Flicker had been asleep all night, and its feet were clean. But Mothlet had crumbs on its wings and mud on its little feet. Mothlet looked down and said, 'I am sorry. I was so hungry that I could not stop.' Gumdrop smiled and said, 'Next time, just ask. Let's bake a new batch together.'",q:['What clues did Gumdrop find?|crumbs and muddy footprints|a note and a key|feathers and water','How did Gumdrop know it was not Pebbo?|its feet were too big|it was on a trip|it does not like cookies','How did Gumdrop solve the problem in the end?|offered to bake together|got very angry|hid the new cookies']}]);
+GAMES.forEach(g=>{if(['bal','jump','tgt','pat','ten','coin','time','wp','eo','word','sent','story','match','rid','spell'].includes(g.key))g.max=8});
+const mfmt=c=>c>=100?`$${Math.floor(c/100)}.${String(c%100).padStart(2,'0')}`:`${c}¢`;
+const mCh=(v,c)=>numCh(v,c).map(x=>{const n=parseInt(x.h,10);return{h:mfmt(n),ok:x.ok}});
+function missExt(L){let t,sy,ans,why,tag;
+ if(L===1){const op=pick('+-');let a,b,c;if(op=='+'){a=rnd(25,99);b=rnd(15,99);c=a+b}else{a=rnd(50,199);b=rnd(15,a-10);c=a-b}const parts=[a,op=='+'?'+':'−',b,'=',c],pos=pick([0,2,4]);ans=parts[pos];
+  t=parts.map((x,i)=>i===pos?'<span class="blank">?</span>':x).join(' ');sy=parts.map((x,i)=>i===pos?'what number':i==1?(op=='+'?'plus':'minus'):i==3?'equals':x).join(' ');tag='big '+parts[1];why=()=>pos==4?`Add or take away the tens first, then the ones.`:`Use the other numbers: ${op=='+'?(pos==0?`${c} − ${b}`:`${c} − ${a}`):(pos==0?`${c} + ${b}`:`${a} − ${c}`)}.`}
+ else if(L===2){const op=pick('*/');let a,b,c;if(op=='*'){a=rnd(3,12);b=rnd(3,15);c=a*b}else{b=rnd(3,12);const q=rnd(3,12);a=b*q;c=q}const S=op=='*'?'×':'÷',parts=[a,S,b,'=',c],pos=pick([0,2,4]);ans=parts[pos];
+  t=parts.map((x,i)=>i===pos?'<span class="blank">?</span>':x).join(' ');sy=parts.map((x,i)=>i===pos?'what number':i==1?(op=='*'?'times':'divided by'):i==3?'equals':x).join(' ');tag=S;why=()=>op=='*'?`Think of the times table for ${pos==0?b:a}. Which number times it makes ${c}?`:`Division undoes times: ${b} × ${c} = ${a}.`}
+ else{const v=rnd(2,12),b=rnd(2,9),c=rnd(1,15),f=rnd(0,2);ans=v;tag='two steps';
+  if(f==0){t=`<span class="blank">?</span> × ${b} + ${c} = ${v*b+c}`;sy=`what number times ${b} plus ${c} equals ${v*b+c}`;why=()=>`First take away ${c}: ${v*b+c} − ${c} = <b>${v*b}</b>. Then which number times ${b} makes ${v*b}?`}
+  else if(f==1){t=`${b} × <span class="blank">?</span> − ${c} = ${v*b-c}`;sy=`${b} times what number minus ${c} equals ${v*b-c}`;why=()=>`First add back ${c}: ${v*b-c} + ${c} = <b>${v*b}</b>. Then ${b} times what makes ${v*b}?`}
+  else{const d=rnd(2,9);t=`<span class="blank">?</span> + ${d} = ${b} × ${v+d>b?Math.ceil((v+d)/b):1}`;const rhs=b*(v+d>b?Math.ceil((v+d)/b):1);ans=rhs-d;t=`<span class="blank">?</span> + ${d} = ${b} × ${rhs/b}`;sy=`what number plus ${d} equals ${b} times ${rhs/b}`;why=()=>`First work out ${b} × ${rhs/b} = <b>${rhs}</b>. Then what plus ${d} makes ${rhs}?`}}
+ return{q:`<div class="bigq">${t}</div>`,choices:numChoices(ans,ans>20?8:4),say:sy,tag,txt:t.replace(/<[^>]+>/g,'').replace('?','?'),why}}
+function tenExt(L){if(L===1){const n=rnd(101,999),h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10,md=rnd(0,2);
+  if(md==0)return{q:`<div class="q"><b>${h}</b> hundreds, <b>${t}</b> tens and <b>${o}</b> ones is what number?</div>`,choices:numCh(n,[o*100+t*10+h,h*100+o*10+t,n+100,n-10].filter(x=>x>0)),say:`${h} hundreds, ${t} tens and ${o} ones is what number?`,txt:`${h}h ${t}t ${o}o`,tag:'hundreds',why:()=>`${h} hundreds is <b>${h*100}</b>, ${t} tens is <b>${t*10}</b>, and ${o} ones is <b>${o}</b>. Put them together.`};
+  const w=md==1?'hundreds':'tens',a=md==1?h:t;return{q:`<div class="q">What digit is in the <b>${w}</b> place in <b>${n}</b>?</div>`,choices:numCh(a,[h,t,o,a+1].filter(x=>x!==a)),say:`What digit is in the ${w} place in ${n}?`,txt:`${w} in ${n}`,tag:'place value',why:()=>`In <b>${n}</b>: ${h} is hundreds, ${t} is tens, ${o} is ones.`}}
+ if(L===2){const md=rnd(0,2);if(md<2){const n=rnd(100,899),up=md==0,v=up?n+100:n-100;if(!up&&n<200)return tenExt(2);return{q:`<div class="q">What is <b>100 ${up?'more':'less'}</b> than ${n}?</div>`,choices:numCh(v,[up?n+10:n-10,up?n+1:n-1,up?n+200:n-200,n]),say:`What is 100 ${up?'more':'less'} than ${n}?`,txt:`100 ${up?'more':'less'} ${n}`,tag:'100 more / less',why:()=>`Only the hundreds digit changes. It goes ${up?'up':'down'} by 1.`}}
+  const n=rnd(10,99)*10-rnd(1,9)+10;const k=Math.floor(n/100)*100+rnd(91,99);return{q:`<div class="q">What is <b>10 more</b> than ${k}?</div>`,choices:numCh(k+10,[k+1,k+100,k+11,k-10]),say:`What is 10 more than ${k}?`,txt:`10 more ${k}`,tag:'10 more past 100',why:()=>`Count on one ten. The tens go past 9, so the hundreds go up: ${k} → <b>${k+10}</b>.`}}
+ if(rand()<.5){let a,b;do{a=rnd(15,69);b=rnd(15,59)}while((a%10)+(b%10)<10);return{q:`<div class="bigq">${a} + ${b} = ?</div>`,choices:numCh(a+b,[a+b-10,a+b+10,a+b+1,a+b-1]),say:`${a} plus ${b}`,txt:`${a}+${b}`,tag:'add with regrouping',why:()=>`Add the ones: ${a%10} + ${b%10} = <b>${a%10+b%10}</b>. That makes a new ten! Then add the tens.`}}
+ let a,b;do{a=rnd(31,95);b=rnd(12,a-5)}while(a%10>=b%10);return{q:`<div class="bigq">${a} − ${b} = ?</div>`,choices:numCh(a-b,[a-b+10,a-b-10,a-b+1,a-b-1].filter(x=>x>=0)),say:`${a} minus ${b}`,txt:`${a}-${b}`,tag:'subtract with regrouping',why:()=>`You cannot take ${b%10} ones from ${a%10} ones, so break one ten into 10 ones. Then subtract.`}}
+function coinExt(L){if(L===1){let a;do{a=Array.from({length:rnd(4,8)},()=>pick([25,25,10,10,5,1])).sort((x,y)=>y-x)}while(coinSum(a)<60||coinSum(a)>199);const v=coinSum(a);
+  return{q:`<div class="q">How much money is this?</div>${coinsSVG(a)}`,choices:mCh(v,[v+5,v-5,v+10,v-10,v+25]),say:'How much money is this?',txt:a.join('+'),tag:'count to $2',why:()=>{let s=0;return `Count the quarters first, then the rest: <b>${a.map(c=>mfmt(s+=c)).join(', ')}</b>. 100¢ is one dollar.`}}}
+ if(L===2){const have=pick([100,200,500]),cost=rnd(Math.ceil(have*.2/5),have/5-1)*5,thing=pick(['a book','a kite','a puzzle','a toy boat','a lunch box']),ch=have-cost;
+  return{q:`<div class="q" style="font-size:clamp(22px,3vw,32px)">You pay with <b>${mfmt(have)}</b> for ${thing} that costs <b>${mfmt(cost)}</b>. How much change do you get?</div>`,choices:mCh(ch,[ch+5,ch-5,ch+10,ch-10,ch+100].filter(x=>x>0)),say:`You pay with ${mfmt(have).replace('$','')} dollars for ${thing} that costs ${mfmt(cost)}. How much change do you get?`,txt:`${have}-${cost}`,tag:'change from dollars',why:()=>`Count up from ${mfmt(cost)} to ${mfmt(have)}. Or take away: ${have}¢ − ${cost}¢.`}}
+ const have=pick([100,200]),a=rnd(3,Math.floor(have/10)-4)*5,b=rnd(2,Math.floor((have-a)/5)-1)*5,ch=have-a-b,x=pick(['a ball','a snack','a sticker book']),y=pick(['a juice','a pencil','a yo-yo']);
+ return{q:`<div class="q" style="font-size:clamp(22px,3vw,30px)">You buy ${x} for <b>${mfmt(a)}</b> and ${y} for <b>${mfmt(b)}</b>. You pay with <b>${mfmt(have)}</b>. How much change do you get?</div>`,choices:mCh(ch,[ch+5,ch-5,ch+10,a+b,ch+20].filter(x=>x>0)),say:`You buy ${x} for ${a} cents and ${y} for ${b} cents. You pay with ${mfmt(have)}. How much change do you get?`,txt:`${have}-${a}-${b}`,tag:'two items',why:()=>`First add the prices: ${a} + ${b} = <b>${a+b}¢</b>. Then ${have}¢ − ${a+b}¢.`}}
+function durTxt(m){const h=Math.floor(m/60),r=m%60;return [h?`${h} hour${h>1?'s':''}`:'',r?`${r} minutes`:''].filter(Boolean).join(' ')}
+function timeExt(L){const h=rnd(1,12);if(L===1){let m;do{m=rnd(1,59)}while(m%5===0);
+  return{q:`<div class="q">What time is it?</div>${clockSVG(h,m)}`,choices:timeCh(h,m,[[h,m+1],[h,m-1],[h+1,m],[h,m+5],[h-1,m]]),say:'What time is it?',txt:tfmt(h,m),tag:'exact minutes',why:()=>`Count by 5s to the last number, then count on by 1s for the little marks: <b>${Math.floor(m/5)*5}</b> and ${m%5} more.`}}
+ if(L===2){const m=rnd(0,11)*5,d=pick([15,20,25,30,40,45,60,75,90]),e=h*60+m+d,h2=Math.floor(e/60)%12||12,m2=e%60;const s=new Set([durTxt(d)]);for(const x of shuffle([d+15,d-10,d+30,d+60,d-5,d+5]))if(x>0&&s.size<4)s.add(durTxt(x));
+  const ok=durTxt(d);return{q:`<div class="q" style="font-size:clamp(22px,3vw,30px)">The show starts at <b>${tfmt(h,m)}</b> and ends at <b>${tfmt(h2,m2)}</b>. How long is the show?</div>${clockSVG(h,m)}`,choices:shuffle([...s]).map(v=>({h:v,ok:v===ok,w:1})),say:`The show starts at ${tfmt(h,m)} and ends at ${tfmt(h2,m2)}. How long is the show?`,txt:`${tfmt(h,m)} to ${tfmt(h2,m2)}`,tag:'how long',why:()=>`Count on from ${tfmt(h,m)}. ${d>=60?'First count the whole hours, then the minutes.':'Count by 5s on the minute hand.'}`}}
+ const m=rnd(0,11)*5,d=pick([20,25,35,40,45,50,75,90,105]),e=h*60+m+d,h2=Math.floor(e/60)%12||12,m2=e%60;
+ return{q:`<div class="q" style="font-size:clamp(22px,3vw,30px)">It is ${tfmt(h,m)} now. What time will it be in <b>${durTxt(d)}</b>?</div>${clockSVG(h,m)}`,choices:timeCh(h2,m2,[[h2,m2+5],[h2-1,m2],[h2+1,m2],[h2,m2-10],[h,m+d%60]]),say:`It is ${tfmt(h,m)} now. What time will it be in ${durTxt(d)}?`,txt:`${tfmt(h,m)} + ${durTxt(d)}`,tag:'time later',why:()=>`Add the hours first, then the minutes. If the minutes pass 60, add one more hour.`}}
+function wpExt(L){const[A,B,C]=shuffle(WPN),it=pick(WPI);let s,ans,tag,pic=null;
+ if(L===1){const a=rnd(20,60),b=rnd(10,35),c=rnd(10,a+b-5);s=`${A} had ${a} ${it}. ${A} found ${b} more, then gave ${c} to ${B}. How many ${it} does ${A} have now?`;ans=a+b-c;tag='two steps, bigger';pic=()=>`First add: <b>${a} + ${b} = ${a+b}</b>. Then take away ${c}.`}
+ else if(L===2){if(rand()<.5){const g=rnd(3,10),k=rnd(3,10);s=`${A} has ${g} boxes. Each box has ${k} ${it}. How many ${it} are there in all?`;ans=g*k;tag='times';pic=()=>`${g} groups of ${k}: count by ${k}s, ${Array.from({length:g},(_,i)=>(i+1)*k).join(', ')}.`}
+  else{const g=rnd(3,8),k=rnd(3,10);s=`${A} shares ${g*k} ${it} equally with ${g} friends. How many ${it} does each friend get?`;ans=k;tag='sharing';pic=()=>`What times ${g} makes ${g*k}? ${g} × <b>?</b> = ${g*k}.`}}
+ else{if(rand()<.5){const g=rnd(3,6),k=rnd(4,8),c=rnd(2,g*k-3);s=`${A} has ${g} bags with ${k} ${it} in each bag. ${A} eats ${c} of them. How many ${it} are left?`;ans=g*k-c;tag='times, then take away';pic=()=>`First: <b>${g} × ${k} = ${g*k}</b>. Then take away ${c}.`}
+  else{const x=rnd(4,15);s=`${A} has ${x} ${it}. ${B} has twice as many as ${A}. How many ${it} do they have together?`;ans=x*3;tag='twice as many';pic=()=>`${B} has ${x} + ${x} = <b>${x*2}</b>. Together: ${x} + ${x*2}.`}}
+ return{q:`<div class="q" style="font-size:clamp(22px,2.8vw,30px);max-width:820px">${esc(s)}</div>`,choices:numCh(ans,[ans+1,ans-1,ans+10,ans-10,ans+2].filter(x=>x>=0)),say:s,txt:s,tag,why:()=>pic?pic():'Find the numbers. Which step comes first?'}}
+function eoExt(L){const EO=n=>n%2?'Odd':'Even';let q,sy,ok,tag,why;
+ if(L===1){if(rand()<.5){const n=rnd(100,999);ok=EO(n);q=`Is <b>${n}</b> even or odd?`;sy=`Is ${n} even or odd?`;tag='big numbers';why=()=>`Only the last digit matters: <b>${n%10}</b>.`}
+  else{const want=pick(['even','odd']),okN=want=='even'?rnd(50,499)*2:rnd(50,499)*2+1,s=new Set();while(s.size<3)s.add(want=='even'?rnd(50,499)*2+1:rnd(50,499)*2);
+   return{q:`<div class="q">Which number is <b>${want}</b>?</div>`,choices:shuffle([okN,...s]).map(v=>({h:String(v),ok:v===okN})),say:`Which number is ${want}?`,txt:`which is ${want}`,tag:'find even/odd',why:()=>'Look at the last digit of each number. Even numbers end in 0, 2, 4, 6 or 8.'}}}
+ else if(L===2){const a=rnd(1,30),b=rnd(1,30),c=rnd(1,30);ok=EO(a+b+c);q=`Is <b>${a} + ${b} + ${c}</b> even or odd?`;sy=`Is ${a} plus ${b} plus ${c} even or odd?`;tag='three numbers';why=()=>`Count the odd numbers. An even count of odd numbers makes an even total. The total is ${a+b+c}.`}
+ else{const a=rnd(2,12),b=rnd(2,12);ok=EO(a*b);q=`Is <b>${a} × ${b}</b> even or odd?`;sy=`Is ${a} times ${b} even or odd?`;tag='times';why=()=>`If either number is even, the answer is even. Only odd × odd is odd. ${a} × ${b} = ${a*b}.`}
+ return{q:`<div class="q">${q}</div>`,choices:['Even','Odd'].map(v=>({h:v,ok:v===ok,w:1})),say:sy,txt:q.replace(/<[^>]+>/g,''),tag,why}}
 const gName=(k,l)=>`${GADJ[l-1]||'Ultra'} ${GWORD[k]||'Guardo'}`;
 const GTOTAL=()=>GAMES.reduce((a,g)=>a+g.max,0);
 function gArt(k,l){const gi=Math.max(0,GAMES.findIndex(g=>g.key===k)),g=GAMES[gi]||GAMES[0],b=((gi*3+l*7)%10)*12+((gi+l)%8);

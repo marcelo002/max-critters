@@ -368,6 +368,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @keyframes hJump{from{transform:translateY(0)}to{transform:translateY(-12%)}}
 .htre{display:inline-block;width:56px;height:56px;background:#fff;border-radius:14px;padding:4px}.htre svg{width:100%;height:100%}.htre.no svg{filter:grayscale(1) brightness(.6);opacity:.4}
 .hbadge{background:#fff;color:var(--dark);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;box-shadow:inset 0 0 0 4px var(--r,#e3e6f5)}.hbi{font-size:54px;line-height:1}
+
+#pinOv .box{max-width:360px;align-items:center;text-align:center}
+.pind{display:flex;gap:12px;justify-content:center;margin:6px 0}.pind i{width:22px;height:22px;border-radius:50%;border:3px solid #16204f;display:block}.pind i.on{background:#16204f}
+.pind.bad{animation:pinShake .4s}@keyframes pinShake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pinpad{display:grid;grid-template-columns:repeat(3,76px);gap:10px;justify-content:center}.pinpad button{height:66px;border-radius:18px;background:#eef0fb;font-size:28px;font-weight:800;color:var(--dark)}
+.bkwarn{background:#fff4d6;border:3px solid #f6ad1e;border-radius:16px;padding:10px 14px;margin:6px 0;font-weight:700}
+.bksum{background:#eef0fb;border-radius:16px;padding:10px 14px;margin:8px 0}
+#bkTxt{width:100%;min-height:90px;background:#fff;color:#16204f;font-family:inherit;border-radius:14px;border:3px solid #e3e6f5;padding:8px;font-size:14px}
 </style>
 </head>
 <body>
@@ -530,11 +538,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </div></div>
 
 <div class="ov" id="parentOv"><div class="box wide">
-  <div class="tabs" id="ptabs"><button data-t="stats" class="on">Progress</button><button data-t="week">This week</button><button data-t="log">Recent mistakes</button><button data-t="pt">Português</button><button data-t="set">Settings</button></div>
+  <div class="tabs" id="ptabs"><button data-t="stats" class="on">Progress</button><button data-t="week">This week</button><button data-t="log">Recent mistakes</button><button data-t="pt">Português</button><button data-t="bk">Backup</button><button data-t="set">Settings</button></div>
   <div id="pBody"></div>
   <button class="big alt" id="parentClose" style="align-self:center">Done</button>
 </div></div>
 
+<div class="ov" id="pinOv"><div class="box">
+  <h2 id="pinT">Grown-ups only</h2><p class="small" id="pinS">Enter the passcode</p>
+  <div class="pind" id="pinD"><i></i><i></i><i></i><i></i></div>
+  <div class="pinpad" id="pinPad"></div>
+  <button class="big alt" id="pinX">Cancel</button>
+</div></div>
 <div id="toast"></div>
 <div id="fx"></div>
 
@@ -1971,16 +1985,48 @@ $('#qHome').onclick=()=>{SFX.tap();$('#questOv').classList.remove('on');show('pl
 /* =============== grown-ups =============== */
 const gear=$('#gear');let hold=0,ht=0;
 function holdStop(){clearInterval(ht);hold=0;gear.classList.remove('hold');gear.style.setProperty('--p','0%')}
-gear.addEventListener('pointerdown',e=>{e.preventDefault();holdStop();gear.classList.add('hold');ht=setInterval(()=>{hold+=5;gear.style.setProperty('--p',hold+'%');if(hold>=100){holdStop();openParent()}},75)});
+gear.addEventListener('pointerdown',e=>{e.preventDefault();holdStop();gear.classList.add('hold');ht=setInterval(()=>{hold+=5;gear.style.setProperty('--p',hold+'%');if(hold>=100){holdStop();gateParent()}},75)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>gear.addEventListener(ev,()=>{if(hold<100)holdStop()}));
-gear.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openParent()});
+gear.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')gateParent()});
 let ptab='stats',resetArm=false;
 const pc=(a,b)=>b?Math.round(a/b*100):null;
 const pcol=p=>p==null?'#eee':p>=90?'#c8f7c5':p>=70?'#fff1b8':'#ffd9d9';
 function openParent(){resetArm=false;ptab='stats';drawParent();$('#parentOv').classList.add('on')}
+
+/* =============== passcode + backup =============== */
+let PIN=null;
+function askCode(o){PIN=Object.assign({v:''},o);$('#pinT').textContent=o.title||'Grown-ups only';$('#pinS').textContent=o.sub||'Enter the passcode';drawPin();$('#pinOv').classList.add('on')}
+function drawPin(){$$('#pinD i').forEach((d,k)=>d.classList.toggle('on',k<PIN.v.length));
+ $('#pinPad').innerHTML=[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-k="${k}" aria-label="${k}">${k}</button>`).join('');
+ $$('#pinPad button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='⌫')PIN.v=PIN.v.slice(0,-1);else if(k==='✓'){if(PIN.v.length===4)pinDone()}else if(PIN.v.length<4){PIN.v+=k;if(PIN.v.length===4){$$('#pinD i').forEach(d=>d.classList.add('on'));setTimeout(pinDone,150);return}}$$('#pinD i').forEach((d,k)=>d.classList.toggle('on',k<PIN.v.length))})}
+function pinDone(){if(!PIN||PIN.v.length!==4)return;const o=PIN;if(o.check&&o.v!==(S.pin||'1253')){const d=$('#pinD');d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');o.v='';setTimeout(()=>{if(PIN===o)drawPin()},300);if(++o.tries>=3){setTimeout(()=>{$('#pinOv').classList.remove('on');PIN=null},400)}return}
+ $('#pinOv').classList.remove('on');PIN=null;o.done(o.v)}
+$('#pinX').onclick=()=>{$('#pinOv').classList.remove('on');PIN=null};
+function gateParent(){askCode({check:1,tries:0,done:()=>openParent()})}
+const bkAge=()=>S.bk?Math.floor((Date.now()-S.bk)/864e5):null;
+const bkWarn=()=>{const a=bkAge();return a===null?'<div class="bkwarn">💾 No backup yet. Open the Backup tab to save one.</div>':a>14?`<div class="bkwarn">💾 Last backup was ${a} days ago. Open the Backup tab to save a new one.</div>`:''};
+function bkData(){S.bk=Date.now();save();return JSON.stringify(Object.assign({app:'max-critters',saved:new Date().toISOString()},S))}
+function bkSummary(d){const own=Object.keys(d.owned||{}).length;const lv=Object.values(d.games||{}).filter(g=>g.solved>0);return `<b>Saved:</b> ${d.saved?new Date(d.saved).toLocaleString():d.at?new Date(d.at).toLocaleString():'unknown'}<br><b>Critters:</b> ${own} · <b>Coins:</b> ${d.coins|0} · <b>Questions answered:</b> ${d.total|0} · <b>Games played:</b> ${lv.length}`}
+function bkParse(t){let d;try{d=JSON.parse(String(t).trim())}catch(e){return null}if(!d||d.v!==2||typeof d.owned!=='object')return null;return d}
+let bkPend=null;
+function bkHTML(){const a=bkAge(),u=localStorage.getItem(KEY+'.undo');return `<h2>Backup</h2>${bkWarn()}<p class="small">A backup file holds everything: critters, coins, levels, stats, scenes, stories, Português words, hunts and settings. Save it to Files or iCloud Drive. ${a===null?'':`Last backup: ${a===0?'today':a+' day'+(a===1?'':'s')+' ago'}.`}</p>
+ <button class="opt" id="bkSave">💾 Save backup file <b>›</b></button><button class="opt" id="bkCopy">📋 Copy backup code <b>›</b></button>
+ <h3 style="margin:14px 0 4px">Restore</h3><button class="opt" id="bkOpen">📂 Restore from backup file <b>›</b></button><input type="file" id="bkFile" accept=".json,application/json,text/plain" style="display:none">
+ <p class="small">Or paste a backup code:</p><textarea id="bkTxt" placeholder="Paste backup code here"></textarea><button class="opt" id="bkPaste">Check pasted code <b>›</b></button>
+ <div id="bkChk"></div>${u?'<button class="opt" id="bkUndo">↩ Undo the last restore <b>›</b></button>':''}`}
+function bkWire(B){const chk=d=>{bkPend=d;$('#bkChk').innerHTML=d?`<div class="bksum">${bkSummary(d)}</div><button class="big" id="bkGo">Replace progress with this backup</button><p class="small">His current progress is kept, so you can undo.</p>`:'<div class="bkwarn">That is not a Critter World backup.</div>';if(d)$('#bkGo').onclick=()=>bkRestore(d)};
+ $('#bkSave').onclick=async()=>{const t=bkData(),n=`max-critters-backup-${dkey()}.json`;let f=null;try{f=new File([t],n,{type:'application/json'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:n});toast('Backup ready!');drawParent();return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Backup saved!');drawParent()};
+ $('#bkCopy').onclick=async()=>{const t=bkData();try{await navigator.clipboard.writeText(t);toast('Backup code copied! Paste it into Notes or an email.')}catch(e){$('#bkTxt').value=t;$('#bkTxt').select();toast('Select and copy the code in the box.')}};
+ $('#bkOpen').onclick=()=>$('#bkFile').click();
+ $('#bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>chk(bkParse(r.result));r.readAsText(f)};
+ $('#bkPaste').onclick=()=>chk(bkParse($('#bkTxt').value));
+ if($('#bkUndo'))$('#bkUndo').onclick=()=>{const u=localStorage.getItem(KEY+'.undo');const d=u&&bkParse(u);if(d)bkRestore(d,true)}}
+function bkRestore(d,undo){try{if(!undo)localStorage.setItem(KEY+'.undo',JSON.stringify(S));else localStorage.removeItem(KEY+'.undo');delete d.app;delete d.saved;S=Object.assign(fresh(),d);save();localStorage.setItem(KEY,JSON.stringify(S));toast(undo?'Restore undone!':'Progress restored!');setTimeout(()=>location.reload(),900)}catch(e){toast('Could not restore: '+e.message)}}
 function drawParent(){$$('#ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===ptab));const B=$('#pBody');
  if(ptab==='stats'){let tot=0,first=0;Object.values(S.stats).forEach(g=>Object.values(g).forEach(s=>{tot+=s.n;first+=s.first}));
-  let h=`<h2>Max's progress</h2><p class="small">"First try" means he picked the right answer with no mistakes. Green is 90% or more (ready for harder), yellow is 70–89%, red is under 70% (could use practice). Use − and + to change a game's level. Levels now move by mastery: up after 4 of his last 5 answers at a level are right on the first try, and quietly down one level after 3 misses in a row or under 60% over his last 10. About 1 question in 5 reviews an easier level, and missed questions come back 1 and 3 days later.</p>
+  let h=bkWarn()+`<h2>Max's progress</h2><p class="small">"First try" means he picked the right answer with no mistakes. Green is 90% or more (ready for harder), yellow is 70–89%, red is under 70% (could use practice). Use − and + to change a game's level. Levels now move by mastery: up after 4 of his last 5 answers at a level are right on the first try, and quietly down one level after 3 misses in a row or under 60% over his last 10. About 1 question in 5 reviews an easier level, and missed questions come back 1 and 3 days later.</p>
   <p><b>${tot}</b> questions answered · <b>${pc(first,tot)??0}%</b> right on the first try · ${S.coins} coins · ${Object.keys(S.owned).length}/${BASE.length} critters · ${S.packs} packs opened</p><div class="tscroll"><table><thead><tr><th>Game</th><th>Level now</th><th class="n">Questions</th><th class="n">First try</th><th class="n">Mistakes</th><th>By level</th></tr></thead><tbody>`;
   for(const kind of['math','read','pt','hunt']){h+=`<tr><td colspan="6"><b>${kind=='math'?'Math':kind=='pt'?'Português':kind=='hunt'?'Critter Hunt':'Reading'}</b></td></tr>`;
    [...GAMES,...PTG,...HUNTG].filter(g=>g.kind===kind).forEach(g=>{const st=gs(g.key),ss=S.stats[g.key]||{};let n=0,f=0,w=0;Object.values(ss).forEach(s=>{n+=s.n;f+=s.first;w+=s.wrong});const p=pc(f,n);
@@ -1995,10 +2041,12 @@ function drawParent(){$$('#ptabs button').forEach(b=>b.classList.toggle('on',b.d
   B.innerHTML=h;B.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const g=GKEY[b.dataset.lv],st=gs(g.key);st.lvl=Math.max(1,Math.min(g.max,st.lvl+ +b.dataset.d));st.prog=0;st.hist=[];save();drawParent()})}
  else if(ptab==='pt'){B.innerHTML=ptParentHTML();wireTips(B)}
  else if(ptab==='week'){B.innerHTML=weekHTML()}
+ else if(ptab==='bk'){B.innerHTML=bkHTML();bkWire(B)}
  else if(ptab==='log'){B.innerHTML=`<h2>Recent mistakes</h2><p class="small">The last ${S.log.length} wrong tries, newest first.</p>`+(S.log.length?`<div class="tscroll"><table><thead><tr><th>When</th><th>Game</th><th>Level</th><th>Question</th><th>He tried</th></tr></thead><tbody>${S.log.map(e=>`<tr><td>${new Date(e.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td>${esc(GKEY[e.g]?.name||e.g)}</td><td>${e.l}</td><td style="white-space:normal">${esc(e.q)}</td><td>${esc(e.a)}</td></tr>`).join('')}</tbody></table></div>`:'<p>No mistakes yet!</p>')}
- else{B.innerHTML=`<h2>Settings</h2><button class="opt" id="oS">Sounds <b>${S.sound?'On':'Off'}</b></button><button class="opt" id="oV">Say "Great job!" out loud <b>${S.voice?'On':'Off'}</b></button>
+ else{B.innerHTML=`<h2>Settings</h2><button class="opt" id="oP">Grown-ups passcode <b>Change</b></button><button class="opt" id="oS">Sounds <b>${S.sound?'On':'Off'}</b></button><button class="opt" id="oV">Say "Great job!" out loud <b>${S.voice?'On':'Off'}</b></button>
   <button class="opt" id="oT">Grown-up time cards in the Adventure <b>${S.talk!==false?'On':'Off'}</b></button><button class="opt" id="oL">Daily play limit <b>${S.limit?S.limit+' minutes':'Off'}</b></button>${S.limit?`<button class="opt" id="oX">Give 15 more minutes today <b>›</b></button>`:''}<button class="opt" id="oC">Give Max 100 coins <b>›</b></button><button class="opt warn" id="oR">${resetArm?'Tap again to erase everything':'Reset all progress'} <b>›</b></button>
   <p class="small">New games start with a short warm-up check (one question per level, up to level 4) to pick his starting level. In reading games he can tap any word to hear it. Coins: 3 for a right answer on the first try, 2 after one miss, 1 after more. 25 bonus coins when he masters a level, plus 10 for the new guardian critter that level gives (one guardian for every level of every game). The daily Adventure is 12 questions from 3 games, picked from what he finds hardest and questions due for review; the first one each day gives a free critter and 30 coins. Each week a new visitor critter comes; answering a 5-question challenge adds it to his book (+20 coins), and missed visitors come back 12 weeks later. Snowy Packs (150 coins) appear from mid-November to the end of February. Sticker Scenes has 8 extra places and 30 extra props that unlock as he learns: 1 point per right answer, 5 per mastered level or Adventure, 3 per visitor or quest, and a new sticker every 10 points. Scene challenges pay 5 coins, up to 3 a day. In Critter World he can feed critters (snacks 5–15 coins, up to 3 a day each) and play with them (toys 20–40 coins, 2 a day each) to fill up to 10 hearts; hearts never go down. Team Quests are 6 questions with a team of up to 3; each type adds one bonus. Every 5th pack gives a bonus pick of 1 from 3 critters, and a Legendary is guaranteed within 15 packs. Repeat critters power up: 3 copies make a critter Shiny, 6 make it Golden, and copies after that give 5 coins. In Sign Puzzles, normal math order applies (× and ÷ first), but every puzzle also works left to right. On an iPad, the side silent switch mutes sounds.</p>`;
+  $('#oP').onclick=()=>askCode({title:'New passcode',sub:'Pick a new 4-digit code',done:a=>askCode({title:'New passcode',sub:'Type it again',done:b=>{if(a===b){S.pin=a;save();toast('Passcode changed!')}else toast('Codes did not match. Try again.')}})});
   $('#oS').onclick=()=>{S.sound=!S.sound;save();drawParent()};$('#oV').onclick=()=>{S.voice=!S.voice;save();drawParent()};
   $('#oT').onclick=()=>{S.talk=S.talk===false;save();drawParent()};$('#oL').onclick=()=>{const L=[0,15,30,45,60,90];S.limit=L[(L.indexOf(S.limit|0)+1)%L.length];save();drawParent()};if($('#oX'))$('#oX').onclick=()=>{day().extra=(day().extra|0)+15;save();toast('+15 minutes today')};
   $('#oC').onclick=()=>{S.coins+=100;save();drawCoins(true);toast('+100 coins')};

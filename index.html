@@ -194,7 +194,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 #fx i{position:absolute;width:14px;height:20px;border-radius:4px;top:-30px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
-#toast{position:fixed;left:50%;top:calc(var(--safe-t) + 80px);transform:translateX(-50%);background:var(--add);color:#2a1600;font-size:26px;font-weight:800;border-radius:999px;padding:6px 22px;z-index:8;display:none;box-shadow:0 8px 20px #0006}
+#toast{pointer-events:none;position:fixed;left:50%;top:calc(var(--safe-t) + 80px);transform:translateX(-50%);background:var(--add);color:#2a1600;font-size:26px;font-weight:800;border-radius:999px;padding:6px 22px;z-index:8;display:none;box-shadow:0 8px 20px #0006}
 #toast.on{display:block;animation:pop .3s}
 @media (max-width:700px){.choices{gap:10px}.ch{min-height:70px}.top .ttl h2{font-size:24px}.mcols{gap:10px 16px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -356,7 +356,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .hca svg{width:60px;height:60px;display:block}.hca.sil svg{filter:brightness(0);opacity:.8}
 .hct{flex:1;line-height:1.2}.hct small{display:block;font-size:14px;color:#c2410c;font-weight:800}
 .hsp{flex:none;font-size:22px}
-.hk,.hpr{cursor:pointer}
+.hk,.hpr{cursor:pointer}#hTop .hk{pointer-events:none}
 .hk .in,.hpr .in{transform-box:fill-box;transform-origin:50% 100%}
 .hk.hop .in{animation:hHop .7s ease-out}.hk.wave .in,.hpr.wig .in{animation:hWave .45s}
 @keyframes hHop{0%{transform:translateY(0)}40%{transform:translateY(-30%)}100%{transform:translateY(0)}}
@@ -384,6 +384,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .cfs{margin-left:auto;background:#fff}
 #tcf .cfc{background:#ffffff22;color:#fff}#tcf .cfc.on{background:#fff;color:#16204f}#tcf .cfc.on[style]{background:var(--c);color:#fff}#tcf .cfs{background:#fff;color:#16204f}
 .cfnone{grid-column:1/-1;padding:16px;font-weight:700;opacity:.7}
+
+#gqPow{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;z-index:3;flex-wrap:wrap;max-width:calc(100vw - 24px)}
+#gqPow button{background:#fff;border-radius:16px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:6px;font-weight:800;color:var(--dark);font-size:15px;box-shadow:0 4px 0 #0003}
+#gqPow button svg{width:40px;height:40px}#gqPow button.used{opacity:.35;filter:grayscale(1)}
+.gqmap{width:100%;max-width:640px}.gqstory{font-size:19px;line-height:1.4;max-width:560px}
+.gqpw{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.gqpw span{background:#eef0fb;border-radius:12px;padding:4px 10px;font-weight:700;font-size:15px}
+.gqch{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px}
 </style>
 </head>
 <body>
@@ -418,6 +425,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <button class="icon" id="readBtn" aria-label="Read it to me"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
   </div>
   <div id="gBody"></div>
+  <div id="gqPow"></div>
 </section>
 
 <section class="screen" id="shop">
@@ -516,6 +524,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div id="careArt" style="width:170px;position:relative"></div><h2 id="careName"></h2><div id="careH"></div>
   <div id="careItems" class="citems"></div>
   <button class="big alt" id="careClose">Done</button>
+</div></div>
+<div class="ov" id="gqPick"><div class="box">
+  <h2>Team Quest</h2><div class="gqch" id="gqChoices"></div>
+  <button class="big alt" id="gqPickX">Back</button>
+</div></div>
+<div class="ov" id="gqOv"><div class="box" style="max-width:720px;align-items:center;text-align:center">
+  <h2 id="gqT"></h2><div id="gqMapS" class="gqmap"></div><div id="gqS" class="gqstory"></div><div id="gqP" class="gqpw"></div>
+  <button class="big" id="gqGo">Let's go! ▶</button>
 </div></div>
 <div class="ov" id="questOv"><div class="box">
   <div id="qTeam" class="row" style="gap:6px"></div><h2 id="qTitle"></h2><div id="qText" style="line-height:1.4"></div>
@@ -1098,14 +1114,15 @@ let G=null,R=null,miss=0,usedHint=false,busy=false,REPLAY_PTR=null;
 const api={win:()=>win(),setMiss:n=>{miss=n},lose:(g)=>lose(g),get miss(){return miss},hinted:()=>{usedHint=true}};
 function openGame(k){if(limitHit()){rest();return}G=GKEY[k];show('game');$('#gTitle').textContent=G.name;drawBuddy();nextRound();setTimeout(()=>buddySay(pick(['Let\'s play!','I am ready!','You can do it!'])),400)}
 function mbar(st){const h=(st.hist||[]).slice(-5);return `<span class="pbar" style="display:inline-flex;vertical-align:middle">${Array.from({length:5},(_,i)=>`<i class="${h[i]==null?'':h[i]?'on':'off'}"></i>`).join('')}</span>`}
-function drawHead(){const st=gs(G.key);$('#gLevel').innerHTML=`${ADV?`<b style="color:var(--add)">${ADV.kind==='visit'?'Visitor challenge':ADV.kind==='quest'?'Team quest':'Adventure'} ${Math.min(ADV.n||12,ADV.q+1)} of ${ADV.n||12}</b> · `:''}Level ${st.lvl} of ${G.max}${R&&R.review?` · <span style="color:var(--add)">${R.review=='place'?'Warm-up check':R.review=='again'?'Try again':'Review'} (level ${R.lvl})</span>`:''} &nbsp;${mbar(st)}`}
+function drawHead(){drawPow();const st=gs(G.key);$('#gLevel').innerHTML=`${ADV?`<b style="color:var(--add)">${ADV.kind==='visit'?'Visitor challenge':ADV.kind==='quest'?'Team quest':ADV.kind==='grand'?(ADV.boss?'⚡ Boss challenge':'Grand Quest'):'Adventure'} ${Math.min(ADV.n||12,ADV.q+1)} of ${ADV.n||12}</b> · `:''}Level ${st.lvl} of ${G.max}${R&&R.review?` · <span style="color:var(--add)">${R.review=='place'?'Warm-up check':R.review=='again'?'Try again':'Review'} (level ${R.lvl})</span>`:''} &nbsp;${mbar(st)}`}
 function makeRound(g,l,seed,replay,ptr){RNGF=rng(seed);REPLAY=replay;REPLAY_PTR=ptr==null?null:ptr;let r;try{r=g.make(l)}finally{RNGF=Math.random;REPLAY=false;if(REPLAY_PTR!=null){const st=gs('story');st.ptr=st._p;delete st._p}REPLAY_PTR=null}return r}
 function nextRound(){if(ADV&&advNext())return;const st=gs(G.key);const now=Date.now();let lvl=st.lvl,seed=(Math.random()*2147483647)|0,review='',ptr=null;S.due=S.due||[];
  if(!ADV&&st.place==null&&!st.solved&&!S.stats[G.key])st.place=G.kind==='pt'||G.kind==='hunt'?{l:1,done:1}:{l:1};const plc=!ADV&&st.place&&!st.place.done;
- const di=plc?-1:S.due.findIndex(d=>d.g===G.key&&d.at<=now);
+ const di=plc||(ADV&&ADV.boss)?-1:S.due.findIndex(d=>d.g===G.key&&d.at<=now);
  if(di>=0){const d=S.due.splice(di,1)[0];lvl=Math.min(d.l,G.max);seed=d.seed;ptr=d.ptr;review='again'}
  else if(plc){lvl=st.place.l;review='place'}
- else if(st.lvl>1&&Math.random()<.2){lvl=1+Math.floor(Math.random()*(st.lvl-1));review='review'}
+ else if(!(ADV&&ADV.boss)&&st.lvl>1&&Math.random()<.2){lvl=1+Math.floor(Math.random()*(st.lvl-1));review='review'}
+ if(ADV&&ADV.boss&&!review)lvl=Math.min(G.max,st.lvl+1);
  R=makeRound(G,lvl,seed,!!review&&review=='again',ptr);R.lvl=lvl;R.seed=seed;R.review=review;
  miss=0;usedHint=false;busy=false;drawHead();const el=$('#gBody');el.innerHTML='';
  if(R.mount)R.mount(el,api);
@@ -1121,7 +1138,7 @@ const PRAISE=['Great job!','You got it!','Awesome!','Super smart!','Nice work!',
 function mastery(st,first){if(R.review)return 0;st.hist=st.hist||[];st.hist.push(first?1:0);if(st.hist.length>10)st.hist.shift();const h=st.hist,l5=h.slice(-5),l3=h.slice(-3);if(G.kind==='hunt')return h.length>=2&&h[h.length-1]&&h[h.length-2]?1:0;
  if(l5.length>=5&&l5.filter(x=>x).length>=4)return 1;if((l3.length>=3&&l3.every(x=>!x))||(h.length>=10&&h.filter(x=>x).length<6))return -1;return 0}
 function evt(t){S.events=S.events||[];S.events.unshift({t:Date.now(),g:G.key,m:t});if(S.events.length>40)S.events.length=40}
-function win(){busy=true;const st=gs(G.key);stat(true);if(R.onWin)R.onWin(miss);if(ADV){ADV.q+=R.qv||1;if(miss===0)ADV.first=(ADV.first|0)+1}const c=R.coins||(miss===0?3:miss===1?2:1);S.coins+=c;S.total++;st.solved++;addLP(1);SFX.good();confetti(20);const mv=R.nomast?0:mastery(st,miss===0);
+function win(){busy=true;const st=gs(G.key);stat(true);if(R.onWin)R.onWin(miss);if(ADV){ADV.q+=R.qv||1;if(miss===0)ADV.first=(ADV.first|0)+1}let c=R.coins||(miss===0?3:miss===1?2:1);if(ADV&&ADV.dbl){c*=2;ADV.dbl=0}S.coins+=c;S.total++;st.solved++;addLP(1);SFX.good();confetti(20);const mv=R.nomast?0:mastery(st,miss===0);
  const p=praise();const m=$('#msg');if(m){m.textContent=`${p} +${c} coins`;m.style.color='#2f9e44'}say(p);buddySay(p);setTimeout(()=>{SFX.coin();drawCoins(true)},300);
  if(R.after)R.after();let up=false,big=false;
  if(R.review==='place'&&st.place){const P=st.place;if(miss===0&&P.l<Math.min(G.max,4))P.l++;else{const start=miss===0?P.l:Math.max(1,P.l-1);P.done=1;st.lvl=start;st.hist=[];for(let q=1;q<start;q++)addGuard(G.key,q);evt(`Warm-up check: started at level ${start}`);setTimeout(()=>toast(start>1?`Warm-up done! Level ${start}`:'Warm-up done!'),700)}}
@@ -1153,7 +1170,7 @@ function drawHow(){const ids=ownedIds();$('#howG').innerHTML=HOW.map((h,i)=>`<di
 $('#howAll').onclick=()=>{ac();say(HOW.map(h=>h[1]).join(' '),true)};
 function show(id){if(id!=='game')ADV=null;$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));drawCoins();if(id==='home')drawHome();if(id==='menu')drawMenu();if(id==='shop')drawShop();if(id==='book')drawBook();if(id==='play')drawHub();if(id==='world')drawWorld();if(id==='howto')drawHow();if(id==='pt')drawPT();if(id==='ptbook')drawPTBook();if(id==='hunt')drawHuntMenu()}
 $$('[data-go]').forEach(b=>b.onclick=()=>{ac();SFX.tap();show(b.dataset.go)});
-$('#game .top [data-go="menu"]').onclick=()=>{ac();SFX.tap();show(G&&G.kind==='pt'?'pt':G&&G.kind==='hunt'?'hunt':'menu')};
+$('#game .top [data-go="menu"]').onclick=()=>{ac();SFX.tap();if(ADV&&ADV.kind==='grand'){ADV=null;toast('Your Grand Quest is saved. Come back to finish it!');show('play');return}show(G&&G.kind==='pt'?'pt':G&&G.kind==='hunt'?'hunt':'menu')};
 function refresh(){const on=$('.screen.on');if(on&&on.id!=='game')show(on.id);drawCoins()}
 function drawHome(){drawVisit();const ab=$('#advBtn');if(ab){ab.innerHTML=advDone()?'⭐ Adventure ✓':'⭐ Adventure';ab.title=advDone()?'Done today! You can play again.':'12 questions and a free critter';}const owned=Object.keys(S.owned).map(Number).sort((a,b)=>(MON[b].rar*3+tierOf(S.owned[b]))-(MON[a].rar*3+tierOf(S.owned[a])));const p=owned.slice(0,3);
  $('#parade').innerHTML=(p.length?p:[0,13,26]).map(i=>art(i,tierOf(S.owned[i]|0))).join('');if(!p.length)$('#parade').style.opacity=.5;else $('#parade').style.opacity=1;
@@ -1199,7 +1216,7 @@ $('#openAgain').onclick=()=>{$('#openOv').classList.remove('on');buy(lastPack)};
 let bf=-1;
 function drawBook(){const own=BASE.filter(m=>S.owned[m.id]);const sh=own.filter(m=>S.owned[m.id]>=3).length,gd=own.filter(m=>S.owned[m.id]>=6).length;$('#bookTitle').textContent=`Critter Book ${own.length}/${BASE.length}`+(sh?` · ✨${sh}`:'')+(gd?` · ★${gd}`:'');
  $('#chips').innerHTML=`<button class="chip${bf<0?' on':''}" data-f="-1">All</button>`+RAR.map((r,i)=>`<button class="chip${bf===i?' on':''}" data-f="${i}" style="${bf===i?'':`box-shadow:inset 0 0 0 3px ${r.c}`}">${r.n} ${own.filter(m=>m.rar===i).length}/${BASE.filter(m=>m.rar===i).length}</button>`).join('');
- $('#chips').innerHTML+=`<button class="chip${bf==='w2'?' on':''}" data-f="w2">🆕 Wave 2 ${own.filter(m=>m.w2).length}/${BASE.filter(m=>m.w2).length}</button><button class="chip${bf==='g'?' on':''}" data-f="g">Guardians ${gCount()}/${GTOTAL()}</button><button class="chip${bf==='sp'?' on':''}" data-f="sp">Specials ${MON.filter(m=>m.sp&&S.owned[m.id]).length}/${MON.filter(m=>m.sp).length}</button><button class="chip${bf==='h'?' on':''}" data-f="h">Hunts</button>`;
+ $('#chips').innerHTML+=`<button class="chip${bf==='w2'?' on':''}" data-f="w2">🆕 Wave 2 ${own.filter(m=>m.w2).length}/${BASE.filter(m=>m.w2).length}</button><button class="chip${bf==='g'?' on':''}" data-f="g">Guardians ${gCount()}/${GTOTAL()}</button><button class="chip${bf==='sp'?' on':''}" data-f="sp">Specials ${MON.filter(m=>m.sp&&S.owned[m.id]).length}/${MON.filter(m=>m.sp).length}</button><button class="chip${bf==='h'?' on':''}" data-f="h">Trophies</button>`;
  $$('.chip').forEach(b=>b.onclick=()=>{SFX.tap();bf=['g','sp','h','w2'].includes(b.dataset.f)?b.dataset.f:+b.dataset.f;drawBook()});
  if(bf==='g'){$('#bgrid').innerHTML=GAMES.map(g=>`<h3 style="grid-column:1/-1;margin:6px 0 0">${esc(g.name)} guardians</h3>`+Array.from({length:g.max},(_,i)=>{const l=i+1,h=hasG(g.key,l);return `<button class="mc${h?'':' no'}" data-gk="${g.key}" data-gl="${l}" style="--r:${g.bg}">${gArt(g.key,l)}<div class="nm">${h?esc(gName(g.key,l)):'???'}</div><div class="rr">Level ${l}</div></button>`}).join('')).join('');
   $$('#bgrid [data-gk]').forEach(b=>b.onclick=()=>{const k=b.dataset.gk,l=+b.dataset.gl,g=GKEY[k];if(!hasG(k,l)){SFX.bad();toast(`Master level ${l} of ${g.name} to earn it!`);return}SFX.tap();
@@ -1414,7 +1431,7 @@ function huntMount(el,api,B,R0){const H=huntS(),me=R0;let ai=0,coins=0,anyHelp=f
   try{const cr=care(h.id),k=dkey();if(cr.hd!==k&&cr.h<HMAX){cr.h++;cr.hd=k}}catch(e){}
   svg.querySelectorAll(`[data-nb][data-h="${B.hid.indexOf(h)}"]`).forEach(x=>x.remove());top.appendChild(g);g.classList.add('hop');svg.querySelector('#hSp').innerHTML='';SFX.good();confetti(12);say(`Hi! I'm ${MON[h.id].name}!`,true);
   const k=nextAi();if(k<0){save();drawCl();setTimeout(()=>{if(alive())finish()},1300);return}ai=k;R0.ai=k;drawCl();setTimeout(()=>{if(alive())spk(B.cl[ai])},1300);arm()};
- svg.addEventListener('click',e=>{if(!alive())return;ac();let g=e.target.closest('.hk,.hpr');if(!g)return;if(g.dataset.nb){g=svg.querySelector(`.hk[data-h="${g.dataset.h}"]:not([data-nb])`)}
+ svg.addEventListener('click',e=>{if(!alive())return;ac();let g=e.target.closest('.hk,.hpr');if(!g)return;if(g.dataset.nb){let hi=g.dataset.h;if(g.classList.contains('hhz')){try{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());const tg=B.cl[ai]&&B.hid.findIndex(h=>h.id===B.cl[ai].t.id);const hit=[...svg.querySelectorAll('.hhz')].filter(r=>{const x=+r.getAttribute('x'),y=+r.getAttribute('y');return q.x>=x&&q.x<=x+ +r.getAttribute('width')&&q.y>=y&&q.y<=y+ +r.getAttribute('height')}).map(r=>+r.dataset.h);if(hit.includes(tg))hi=tg;else if(hit.length>1){const d=i=>{const h=B.hid[i];return (h.cx-q.x)**2+(h.cy-q.y)**2};hi=hit.sort((a,b)=>d(a)-d(b))[0]}}catch(_){}}g=svg.querySelector(`.hk[data-h="${hi}"]:not([data-nb])`)}
   if(g.classList.contains('hk')){const hi=+g.dataset.h,h=B.hid[hi];const ci=B.cl.findIndex((c,i)=>c.t.id===h.id&&!st[i].ok);
    if(ci===ai){found(ai,h,g);return}if(B.cl.some((c,i)=>c.t.id===h.id&&st[i].ok)){g.classList.remove('hop');void g.getBBox();g.classList.add('hop');SFX.tap();return}
    const s=st[ai];s.w++;SFX.bad();g.classList.remove('wave');void g.getBBox();g.classList.add('wave');const m=$('#msg');if(m){m.textContent='Not me! Look again.';m.style.color='#c2410c'}buddySay('Not that one. Look again!');
@@ -1437,7 +1454,7 @@ function drawHuntMenu(){const H=huntS();if((H.v|0)<2){HUNTG.forEach(g=>{const st
  $('#huntG').innerHTML=HUNTG.map(g=>{const lk=huntLock(g.key),n=H.n[g.key]|0,nx=[5,15,30].find(x=>x>n);return `<button class="gcard${lk?' lockd':''}" data-hg="${g.key}" style="background:${g.bg}"><span class="gi">${g.icon}</span><span class="gn">${g.name}</span><span class="gl">${esc(g.en)}<br>${lk?`🔒 ${lk}`:`Level ${gs(g.key).lvl} of 6 · ${badgeOf(n)||''} ${n} hunt${n===1?'':'s'}${nx?` · ${nx-n} to ${['bronze','silver','gold'][[5,15,30].indexOf(nx)]}`:''}`}</span></button>`}).join('');
  $('#huntT').innerHTML=`<b>Treasure stickers</b> <span class="small">Every 5th hunt hides a treasure chest!</span><div class="row" style="gap:8px;justify-content:flex-start;margin-top:6px">${[0,1,2,3,4,5].map(k=>{const i=TRB+k,h=H.tp.includes(i);return `<span class="htre${h?'':' no'}" title="${PROPS[i][0]}"><svg viewBox="0 0 120 120">${PROPS[i][1]}</svg></span>`}).join('')}</div>`;
  $$('#huntG [data-hg]').forEach(b=>b.onclick=()=>{ac();const k=b.dataset.hg,lk=huntLock(k);if(lk){SFX.bad();toast(lk+'!');return}if(!ownedIds().length){toast('Open a pack to get critters first!');return}SFX.tap();const st=gs(k);if(!st.place)st.place={l:1,done:1};openGame(k)})}
-function huntBookHTML(){const H=huntS();return `<h3 style="grid-column:1/-1;margin:6px 0 0">Hunt badges · ${H.total} hunts</h3>`+HUNTG.map(g=>{const n=H.n[g.key]|0;return `<div class="hbadge" style="--r:${g.bg}"><div class="hbi">${badgeOf(n)||'⚪'}</div><b>${g.name}</b><span class="small">${n} hunts · bronze 5, silver 15, gold 30</span></div>`}).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Treasure stickers ${H.tp.length}/6</h3>`+[0,1,2,3,4,5].map(k=>{const i=TRB+k,h=H.tp.includes(i);return `<div class="hbadge"><span class="htre${h?'':' no'}"><svg viewBox="0 0 120 120">${PROPS[i][1]}</svg></span><b>${h?PROPS[i][0]:'???'}</b></div>`}).join('')}
+function huntBookHTML(){const H=huntS();return gqTrophyHTML()+`<h3 style="grid-column:1/-1;margin:6px 0 0">Hunt badges · ${H.total} hunts</h3>`+HUNTG.map(g=>{const n=H.n[g.key]|0;return `<div class="hbadge" style="--r:${g.bg}"><div class="hbi">${badgeOf(n)||'⚪'}</div><b>${g.name}</b><span class="small">${n} hunts · bronze 5, silver 15, gold 30</span></div>`}).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Treasure stickers ${H.tp.length}/6</h3>`+[0,1,2,3,4,5].map(k=>{const i=TRB+k,h=H.tp.includes(i);return `<div class="hbadge"><span class="htre${h?'':' no'}"><svg viewBox="0 0 120 120">${PROPS[i][1]}</svg></span><b>${h?PROPS[i][0]:'???'}</b></div>`}).join('')}
 function drawHub(){const n=ownedIds().length,b=buddyId();const t=(c,ic,ti,sub,go)=>`<button class="hcard" data-h="${go}" style="background:${c}"><div class="hi">${ic}</div><b>${ti}</b><span>${sub}</span></button>`;
  const ps=i=>`<svg viewBox="0 0 120 120">${PROPS[i][1]}</svg>`;
  $('#hub').innerHTML=t('#3fbf6a',ps(0),'Sticker Scenes',`${UNL.length-unlN()?`${unlN()} of ${UNL.length} bonus stickers unlocked`:'All stickers unlocked!'}`,'new')+t('#2f9fd0',`<svg viewBox="0 0 1000 750">${SCN[1].s}</svg>`,'My Scenes',`${(S.scenes||[]).length} saved`,'scenes')
@@ -1445,7 +1462,7 @@ function drawHub(){const n=ownedIds().length,b=buddyId();const t=(c,ic,ti,sub,go
   +t('#2f9e44',`<svg viewBox="0 0 600 400">${ZONE[0][3]}<ellipse cx="300" cy="420" rx="420" ry="150" fill="#6cc96a"/></svg>`,'Critter World','Visit your critters, feed them and play','world')+t('#b07a1d',ps(17),'Team Quest','Pick a team of 3 for a 6-question quest','quest')+t('#1d9bb0',ps(TRB),'Critter Hunt','Find your hiding critters!','hunt')
   +t('#e8743b',b!=null?art(b,tierOf(S.owned[b])):ps(7),'My Buddy',b!=null?`${esc(MON[b].name)} helps you in games`:'Open packs to get one!','buddy');
  $$('#hub .hcard').forEach(c=>c.onclick=()=>{ac();SFX.tap();const h=c.dataset.h;
-  if(h==='hunt'){if(!n){toast('Open a pack to get critters first!');return}show('hunt');return}if(h==='world'){show('world');return}if(h==='quest'){if(!n){toast('Open a pack to get critters first!');return}startQuest();return}
+  if(h==='hunt'){if(!n){toast('Open a pack to get critters first!');return}show('hunt');return}if(h==='world'){show('world');return}if(h==='quest'){if(!n){toast('Open a pack to get critters first!');return}questPick();return}
   if(h==='new')newScene();else if(h==='scenes')gallery('scenes');else if(h==='stories')gallery('stories');
   else if(h==='mk'){if(!n){toast('Open a pack to get critters first!');return}startMk()}
   else if(h==='buddy'){if(!n){toast('Open a pack to get critters first!');return}pickCritters({title:'Pick your buddy',sub:'Your buddy cheers you on and helps when a question is tricky.',max:1,sel:b!=null?[b]:[],done:ids=>{S.buddy=ids[0];save();drawHub();toast(`${MON[ids[0]].name} is your buddy!`);say(`Hi Max! I am ${MON[ids[0]].name}. Let's play!`)}})}})}
@@ -1816,7 +1833,7 @@ function limitHit(){return S.limit>0&&day().sec>=(S.limit+(day().extra|0))*60}
 function rest(){$('#restT').textContent=`You played ${Math.round(day().sec/60)} minutes today.`;const b=buddyId();$('#restArt').innerHTML=b!=null?art(b,tierOf(S.owned[b])):'';$('#restOv').classList.add('on');say('Time for a rest! See you tomorrow.')}
 function startAdv(){if(limitHit()){rest();return}ADV={games:advGames(),q:0,talk:S.talk!==false?7+Math.floor(Math.random()*3):-1};G=GKEY[ADV.games[0]];show('game');$('#gTitle').textContent=G.name;drawBuddy();ADV.on=1;nextRound();
  setTimeout(()=>buddySay('Adventure time! 12 questions.'),400);say("Adventure time! Let's go!")}
-function advNext(){if(ADV.q>=(ADV.n||12)){if(ADV.kind==='visit')finishVisit();else if(ADV.kind==='quest')finishQuest();else finishAdv();return true}
+function advNext(){if(ADV.kind==='grand')return gqNext();if(ADV.q>=(ADV.n||12)){if(ADV.kind==='visit')finishVisit();else if(ADV.kind==='quest')finishQuest();else finishAdv();return true}
  if(ADV.talk>=0&&ADV.q>=ADV.talk){ADV.talk=-2;$('#talkT').textContent=pick(TALK);const b=buddyId();$('#talkArt').innerHTML=b!=null?art(b,tierOf(S.owned[b])):'';$('#talkOv').classList.add('on');SFX.flip();say('Grown-up time! '+$('#talkT').textContent);return true}
  const k=ADV.games[Math.min(ADV.games.length-1,Math.floor(ADV.q/(ADV.per||4)))];if(G.key!==k){G=GKEY[k];$('#gTitle').textContent=G.name;toast(`Next: ${G.name}!`);buddySay(`Now ${G.name}!`)}return false}
 $('#advBtn').onclick=()=>{ac();SFX.tap();startAdv()};
@@ -1830,7 +1847,7 @@ function finishAdv(){addLP(5);const first=!advDone();const D=day();D.adv++;ADV=n
 $('#advHome').onclick=()=>{SFX.tap();$('#advOv').classList.remove('on');show('home')};
 $('#restHome').onclick=()=>{SFX.tap();$('#restOv').classList.remove('on');show('home')};
 let tickN=0;setInterval(()=>{if(document.visibilityState!=='visible')return;const on=$('.screen.on');if(!on||!['game','scene','storymk','storyv'].includes(on.id))return;day().sec+=10;if(++tickN%6===0)save();
- if(limitHit()&&!$('#restOv').classList.contains('on')&&!$('#advOv').classList.contains('on')){ADV=null;save();rest()}},10000);
+ if(limitHit()&&!(ADV&&ADV.kind==='grand')&&!$('#restOv').classList.contains('on')&&!$('#advOv').classList.contains('on')){ADV=null;save();rest()}},10000);
 function weekHTML(){const days=[];for(let i=6;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=dkey(t);days.push({k,t,d:(S.days||{})[k]||{q:0,f:0,sec:0,adv:0,g:{}}})}
  let q=0,f=0,sec=0,adv=0;const gq={};days.forEach(x=>{q+=x.d.q;f+=x.d.f;sec+=x.d.sec;adv+=x.d.adv?1:0;Object.entries(x.d.g||{}).forEach(([k,v])=>{gq[k]=gq[k]||[0,0];gq[k][0]+=v[0];gq[k][1]+=v[1]})});
  const wk=Date.now()-7*864e5,ev=(S.events||[]).filter(e=>e.t>=wk);
@@ -2097,7 +2114,7 @@ $('#visit').onclick=()=>{ac();startVisit()};
 function specHTML(){const cur=weekIdx();const V=MON.filter(m=>m.sp==='v'),Sx=MON.filter(m=>m.sp==='s');
  const card=(m,lock)=>{const n=S.owned[m.id]|0;return `<button class="mc${n?'':' no'}" data-m="${m.id}" style="--r:${RAR[m.rar].c}">${n>1?`<span class="x">×${n}</span>`:''}${art(m.id,tierOf(n))}<div class="nm">${n?esc(m.name):'???'}</div><div class="rr">${n?RAR[m.rar].n:lock}</div></button>`};
  const vd=i=>{const d=((i-(cur%12))%12+12)%12;if(d===0)return 'Here this week!';const t=new Date(EPOCH+(cur+d)*7*864e5);return 'Visits '+t.toLocaleDateString([],{month:'short',day:'numeric'})};
- return `<h3 style="grid-column:1/-1;margin:6px 0 0">Weekly visitors ${V.filter(m=>S.owned[m.id]).length}/12</h3>`+V.map((m,i)=>card(m,vd(i))).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Snowy Season ${Sx.filter(m=>S.owned[m.id]).length}/10</h3>`+Sx.map(m=>card(m,'Snowy Packs')).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Amigos ${MON.filter(m=>m.sp==='a'&&S.owned[m.id]).length}/12</h3>`+MON.filter(m=>m.sp==='a').map((m,i)=>card(m,'Português unit '+(i+1))).join('')}
+ return `<h3 style="grid-column:1/-1;margin:6px 0 0">Weekly visitors ${V.filter(m=>S.owned[m.id]).length}/12</h3>`+V.map((m,i)=>card(m,vd(i))).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Snowy Season ${Sx.filter(m=>S.owned[m.id]).length}/10</h3>`+Sx.map(m=>card(m,'Snowy Packs')).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Amigos ${MON.filter(m=>m.sp==='a'&&S.owned[m.id]).length}/12</h3>`+MON.filter(m=>m.sp==='a').map((m,i)=>card(m,'Português unit '+(i+1))).join('')+`<h3 style="grid-column:1/-1;margin:6px 0 0">Quest treasures ${MON.filter(m=>m.sp==='q'&&S.owned[m.id]).length}/${MON.filter(m=>m.sp==='q').length}</h3>`+MON.filter(m=>m.sp==='q').map(m=>card(m,'Grand Quest')).join('')}
 
 /* =============== critter world: habitat, care, team quests =============== */
 const ZONE=[['Leafy Meadow','#bfeec0','#6cc96a','<circle cx="480" cy="70" r="40" fill="#ffe066"/><path d="M60 300V180" stroke="#8a5a33" stroke-width="18"/><circle cx="60" cy="160" r="56" fill="#3fa653"/>'],
@@ -2137,6 +2154,55 @@ function teamInfo(sel){return sel.length?sel.map(id=>`<b>${esc(MON[id].name)}</b
 function startQuest(){if(limitHit()){rest();return}pickCritters({title:'Pick your quest team',sub:'',max:3,info:teamInfo,done:team=>{const played=GAMES.filter(g=>S.stats[g.key]).map(g=>g.key);const pool=played.length>=3?played:GAMES.map(g=>g.key);
  ADV={kind:'quest',team,name:pick(QUESTS),games:Array.from({length:6},()=>pool[Math.floor(Math.random()*pool.length)]),per:1,n:6,q:0,first:0,talk:-1};G=GKEY[ADV.games[0]];show('game');$('#gTitle').textContent=G.name;drawBuddy();nextRound();
  setTimeout(()=>buddySay(`Quest: ${ADV.name}!`),400);say(`Team quest! ${ADV.name}!`)}})}
+
+/* =============== Grand Quest =============== */
+[['Questar',7,3],['Mapwing',8,3],['Compassaur',4,3],['Lanternix',6,4]].forEach(([name,t,rar],k)=>{const T=TYPES[t],id=MON.length,r=rng(id*7307+29),ri=()=>r();
+ MON.push({id,name,t,rar,sp:'q',pal:k%3,top:T.tops[Math.floor(ri()*T.tops.length)],tail:T.tails[0]||'',body:[38,35],eye:1,mouth:0,pat:Math.floor(ri()*4),belly:1,fact:`${name} only appears at the end of a Grand Quest.`})});
+const GQPOW={0:'hint',2:'hint',5:'hint',3:'skip',8:'skip',1:'dbl',7:'dbl',9:'dbl',4:'dig',6:'dig'};
+const GQPN={hint:['💡','Hint','Takes away wrong answers or shows a clue'],skip:['⏭','Skip','Skips one question'],dbl:['✖2','Double','Doubles the coins for one question'],dig:['💰','Dig','Digs up 10 bonus coins']};
+const GQSTOP=[['Whisper Woods','The trees in Whisper Woods whisper riddles. Answer 4 questions to find the path!'],['Crystal Cave','It is dark in Crystal Cave, and some friends are hiding. Find them all!'],['Sky Peak','Climb Sky Peak! Every right answer is one more step up the mountain.'],['The Grumble Cloud','The Grumble Cloud is blocking the way! Solve 3 tricky Boss questions to cheer it up.']];
+function questPick(){const g=S.gq;$('#gqChoices').innerHTML=(g?`<button class="big" data-q="cont">▶ Continue Grand Quest<br><small>${esc(g.name)} · stop ${g.stop+1} of 4</small></button>`:'')+`<button class="big${g?' alt':''}" data-q="grand">🗺️ Grand Quest<br><small>3 stops, a boss and big treasure · about 15 questions</small></button><button class="big alt" data-q="quick">⚡ Quick Quest<br><small>6 questions</small></button>`;
+ $$('#gqChoices [data-q]').forEach(b=>b.onclick=()=>{ac();SFX.tap();$('#gqPick').classList.remove('on');const k=b.dataset.q;if(k==='quick')startQuest();else if(k==='grand')startGrand();else resumeGrand()});$('#gqPick').classList.add('on')}
+$('#gqPickX').onclick=()=>{SFX.tap();$('#gqPick').classList.remove('on')};
+function gqInfo(sel){return sel.length?sel.map(id=>{const P=GQPN[GQPOW[MON[id].t]];return `<b>${esc(MON[id].name)}</b> (${TYPES[MON[id].t].n}): ${P[0]} ${P[1]}. ${P[2]}.`}).join('<br>'):'Pick up to 4 critters. Each type has a power you can use once!'}
+function startGrand(){if(limitHit()){rest();return}pickCritters({title:'Pick your Grand Quest team',sub:'',max:4,info:gqInfo,done:team=>{const played=GAMES.filter(g=>S.stats[g.key]).map(g=>g.key);const pool=played.length>=4?played:GAMES.map(g=>g.key);const pk=n=>Array.from({length:n},()=>pick(pool));
+ const boss=shuffle(pool.slice()).slice(0,3);while(boss.length<3)boss.push(pick(pool));const cave=ownedIds().length>=3?['hc','hc','hc','hc']:pk(4);
+ S.gq={team,name:pick(QUESTS),seq:[...pk(4),...cave,...pk(4),...boss],q:0,first:0,used:[],bonus:0,stop:0};save();resumeGrand()}})}
+function resumeGrand(){const g=S.gq;if(!g)return;ADV={kind:'grand',team:g.team,name:g.name,seq:g.seq,n:g.seq.length,q:g.q,first:g.first,used:g.used.slice(),bonus:g.bonus,stop:-1,talk:-1};G=GKEY[g.seq[g.q]]||GKEY[g.seq[0]];show('game');$('#gTitle').textContent=G.name;drawBuddy();$('#gBody').innerHTML='';drawPow();gqNext()}
+function gqSave(){if(!ADV||ADV.kind!=='grand')return;S.gq={team:ADV.team,name:ADV.name,seq:ADV.seq,q:ADV.q,first:ADV.first,used:ADV.used,bonus:ADV.bonus,stop:ADV.stop};save()}
+function gqNext(){if(ADV.q>=ADV.n){finishGrand();return true}const stop=ADV.q<4?0:ADV.q<8?1:ADV.q<12?2:3;
+ if(stop!==ADV.stop){ADV.stop=stop;ADV.boss=stop===3;gqSave();gqMap();return true}
+ const k=ADV.seq[ADV.q];if(G.key!==k){G=GKEY[k];$('#gTitle').textContent=G.name}return false}
+function gqMap(){const st=ADV.stop,P=[[70,170],[230,90],[400,150],[570,60]];
+ const node=(p,i)=>`<g transform="translate(${p[0]} ${p[1]})"><circle r="${i===3?30:24}" fill="${i<st?'#8fd88a':i===st?'#ffd23f':'#d6dbf2'}" stroke="#16204f" stroke-width="4"/><text y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#16204f" font-family="Baloo 2,system-ui">${i<st?'✓':i===3?'⚡':i+1}</text><text y="${i===3?52:46}" text-anchor="middle" font-size="16" font-weight="800" fill="#16204f" font-family="Baloo 2,system-ui">${GQSTOP[i][0]}</text></g>`;
+ const tm=ADV.team.map((id,k)=>`<g transform="translate(${P[st][0]-48+k*26} ${P[st][1]-82}) scale(.36)">${inner(art(id,tierOf(S.owned[id]|0)))}</g>`).join('');
+ $('#gqT').textContent=`${ADV.name}: ${st===3?'Boss!':`Stop ${st+1} of 3`}`;
+ $('#gqMapS').innerHTML=`<svg viewBox="0 0 640 240"><rect width="640" height="240" rx="24" fill="#cdeccf"/><path d="M0 200q120-40 220 10t220-20 200 10V240H0z" fill="#a8dca9"/><path d="M500 110 560 20 620 110z" fill="#9aa3ad"/><path d="M545 42 560 20 575 42z" fill="#fff"/><circle cx="600" cy="40" r="0"/><path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#8a5a33" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>${P.map(node).join('')}${tm}</svg>`;
+ $('#gqS').textContent=GQSTOP[st][1];
+ $('#gqP').innerHTML=ADV.team.map(id=>{const pw=GQPOW[MON[id].t],P=GQPN[pw];return `<span style="${ADV.used.includes(id)?'opacity:.4':''}">${P[0]} ${esc(MON[id].name)}: ${P[1]}</span>`}).join('');
+ $('#gqOv').classList.add('on');SFX.flip();say(GQSTOP[st][0]+'! '+GQSTOP[st][1])}
+$('#gqGo').onclick=()=>{ac();SFX.tap();$('#gqOv').classList.remove('on');nextRound()};
+function drawPow(){const el=$('#gqPow');if(!el)return;if(!ADV||ADV.kind!=='grand'){el.innerHTML='';return}
+ el.innerHTML=ADV.team.map(id=>{const pw=GQPOW[MON[id].t],P=GQPN[pw],u=ADV.used.includes(id);return `<button data-pw="${id}" class="${u?'used':''}" aria-label="${P[1]}">${art(id,tierOf(S.owned[id]|0))}${P[0]} ${P[1]}</button>`}).join('');
+ $$('#gqPow [data-pw]').forEach(b=>b.onclick=()=>usePow(+b.dataset.pw))}
+function usePow(id){if(!ADV||ADV.kind!=='grand'||ADV.used.includes(id))return;ac();const pw=GQPOW[MON[id].t],nm=MON[id].name;
+ if(pw!=='dig'&&R&&R.hold){toast('Save it for a question!');return}if(busy&&pw!=='dig')return;
+ if(pw==='dig'){ADV.bonus+=10;S.coins+=10;drawCoins(true);SFX.coin();toast(`${nm} dug up 10 coins!`)}
+ else if(pw==='dbl'){ADV.dbl=1;SFX.good();toast(`${nm}: double coins on this question!`)}
+ else if(pw==='hint'){const ch=[...document.querySelectorAll('#gBody .ch:not(.no)')].filter(x=>R.choices&&!R.choices[+x.dataset.i].ok);if(ch.length){shuffle(ch).slice(0,Math.max(1,ch.length-1)).forEach(x=>{x.classList.add('no');x.disabled=true})}else{const m=$('#msg');let h='';try{h=R.why?R.why():''}catch(e){}if(m&&h){m.innerHTML='💡 '+h;m.style.color='#16204f'}}SFX.good();toast(`${nm} gives you a hint!`)}
+ else if(pw==='skip'){ADV.used.push(id);SFX.flip();toast(`${nm} skipped that one!`);ADV.q+=1;drawPow();nextRound();return}
+ ADV.used.push(id);drawPow();buddySay(`Go ${nm}!`)}
+function gqTrophyHTML(){const T=S.gqT||[];return `<h3 style="grid-column:1/-1;margin:6px 0 0">Grand Quest trophies · ${S.gqN|0}</h3>`+(T.length?T.slice().reverse().map(t=>`<div class="hbadge" style="--r:#f6ad1e"><div class="hbi">🏆</div><b>${esc(t.n)}</b><span class="small">${t.d} · ${t.f} first-try</span></div>`).join(''):'<div class="small" style="grid-column:1/-1">Finish a Grand Quest to win a trophy!</div>')}
+function finishGrand(){addLP(8);const Q=ADV;ADV=null;delete S.gq;const unused=Q.team.length-Q.used.length;let coins=40+Q.first*2+unused*5;
+ const lines=[`Treasure chest: <b>+40 coins</b>`,`${Q.first} right on the first try: <b>+${Q.first*2}</b>`];if(unused)lines.push(`Powers saved for later: <b>+${unused*5}</b>`);if(Q.bonus)lines.push(`Coins dug up on the way: <b>+${Q.bonus}</b>`);
+ S.gqN=(S.gqN|0)+1;S.gqT=S.gqT||[];S.gqT.push({n:Q.name,d:dkey(),f:Q.first});if(S.gqT.length>40)S.gqT.shift();
+ let tre='';const QC=MON.filter(m=>m.sp==='q'&&!S.owned[m.id]);if(QC.length&&(Math.random()<.25||S.gqN%4===0)){const m=pick(QC);S.owned[m.id]=1;tre=`<div style="margin-top:8px"><b>Quest treasure! ${esc(m.name)} joined your team!</b><div style="width:120px;margin:0 auto">${art(m.id)}</div></div>`;evt(`Grand Quest treasure: ${m.name}`)}
+ S.coins+=coins;S.quests=(S.quests|0)+1;save();drawCoins(true);SFX.fanfare();confetti(90);drawPow();
+ $('#qTeam').innerHTML=Q.team.map(id=>art(id,tierOf(S.owned[id]))).join('');$('#qTitle').textContent='🏆 '+Q.name+'!';
+ $('#qText').innerHTML=`<div>You beat the Grumble Cloud and won a trophy!</div>`+lines.join('<br>')+`<div style="margin-top:6px"><b>Total: +${coins} coins</b></div>`+tre+`<button class="big alt" id="gqPhoto" style="margin-top:8px">📷 Save team photo</button>`;
+ $('#gqPhoto').onclick=()=>{ac();S.scenes=S.scenes||[];if(S.scenes.length>=24){toast('My Scenes is full!');return}const bgs=SCN.map((_,i)=>i).filter(i=>isUnl('b',i));const n=Q.team.length,sz=Math.min(260,880/n);
+  S.scenes.push({bg:pick(bgs.length?bgs:[0]),items:Q.team.map((id,i)=>({k:'c',i:id,x:Math.round(500+(i-(n-1)/2)*sz*.95),y:560,s:Math.round(sz),f:0})),draw:[]});save();SFX.good();toast('Saved to My Scenes!');$('#gqPhoto').disabled=true};
+ $('#questOv').classList.add('on');say(`You finished the Grand Quest! You earned ${coins} coins and a trophy!`)}
 function finishQuest(){addLP(3);const Q=ADV;ADV=null;let coins=15;const lines=[`Quest complete: <b>+15 coins</b>`];const heart=(id,n)=>{const c=care(id);c.h=Math.min(HMAX,c.h+n)};
  Q.team.forEach(id=>{const m=MON[id],t=m.t,n=m.name;let txt='';
   if(t===0||t===9){Q.team.forEach(x=>heart(x,1));txt='+1 heart for each teammate'}else if(t===1){coins+=5;txt='+5 coins'}else if(t===2){coins+=Q.first;txt=`+${Q.first} coins`}
@@ -2222,7 +2288,7 @@ $('#parentClose').onclick=()=>{$('#parentOv').classList.remove('on');refresh()};
 /* =============== start =============== */
 const sky=$('#sky');for(let j=0;j<50;j++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
 addEventListener('resize',()=>{if(R&&R.redraw&&$('#game').classList.contains('on'))R.redraw()});
-window.__game={HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
+window.__game={startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
 drawHome();drawCoins();
 }
 </script>

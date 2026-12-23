@@ -501,9 +501,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
  #game.plg .kb button{min-height:50px}#game.plg .kb{gap:6px}#game.plg .why{font-size:17px;padding:5px 12px}#game.plg #msg{font-size:21px}#game.plg .q{font-size:24px!important}#game.plg .sp b{height:58px;font-size:34px}#game.plg #hear{min-height:48px!important;font-size:22px}#game.plg .lslot{height:64px}#game.plg .tile{width:66px;height:66px;font-size:34px}#game.plside .mw{min-height:58px}}
 #game.plmarket .me .plBub,#game.plfair .me .plBub{left:4%;bottom:104%}#game.plmarket .plBub:after{left:30px}#game.pltown .me .plBub{left:92%;bottom:38%}#game.pltown .plBub:after{display:none}
 /* World games */
-.gwide{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;border-radius:26px;padding:14px 20px;text-align:left;box-shadow:inset 0 -8px 0 #0003,0 8px 18px #0004}
-.gwide:active{transform:translateY(3px)}.gwide span:nth-child(2){flex:1}.gwide b{display:block;font-size:26px;line-height:1.1}.gwide small{font-size:17px;opacity:.95}.gwide i{font-style:normal;font-size:28px}
-.gwide .gi{font-size:44px;line-height:1;background:#fff3;border-radius:16px;padding:8px 14px}
 #geoB{flex:1;width:100%;max-width:1200px;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
 .gst{position:relative;z-index:5;width:100%;flex:1 1 0;min-height:170px}
 .gsea{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:linear-gradient(#5cc0e6,#2f93c9);box-shadow:inset 0 0 0 5px #ffffff55,0 12px 26px #0005}
@@ -551,6 +548,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 @media (orientation:portrait),(max-width:900px){#game.plgeo .choices.c6{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}#geobook .wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#geobook .wt b{font-size:19px}}
 @media (orientation:portrait){#geoB,#game.plgeo #gBody{justify-content:center}.gst.wv{max-height:74vw}}
 </style>
+<link rel="stylesheet" href="map.css">
 </head>
 <body>
 <div id="sky"><div class="hill"></div><div class="hill b"></div></div>
@@ -570,12 +568,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
   </div>
 </section>
 
-<section class="screen" id="menu">
-  <div class="top"><button class="icon" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button><div class="ttl"><h2>Pick a game</h2></div><div class="coins" data-coins></div></div>
-  <div class="scroll"><h3>Math games</h3><div class="ggrid" id="gMath"></div><h3>Reading games</h3><div class="ggrid" id="gRead"></div>
-    <h3>Português</h3><button class="gwide" data-go="pt" style="background:#2f9e44"><span class="gi">🇧🇷</span><span><b>Learn Portuguese words</b><small id="mPt"></small></span><i>▶</i></button>
-    <h3>World</h3><button class="gwide" data-go="geo" style="background:#1d9bb0"><span class="gi">🌍</span><span><b>Flags, maps and countries</b><small id="mGeo"></small></span><i>▶</i></button></div>
-</section>
+<section class="screen" id="menu"></section>
 
 <section class="screen" id="game">
   <div id="place" aria-hidden="true"></div>
@@ -751,6 +744,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 <div id="fx"></div>
 
 <script async src="world-data.js"></script>
+<script src="map.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1593,7 +1587,7 @@ function win(){busy=true;const st=gs(G.key);stat(true);if(R.onWin)R.onWin(miss);
  const p=praise();const m=$('#msg');if(m){m.textContent=`${p} +${c} coins`;m.style.color='#2f9e44'}say(p);buddySay(p);setTimeout(()=>{SFX.coin();drawCoins(true)},300);
  if(R.after)R.after();let up=false,big=false;
  if(R.review==='place'&&st.place){const P=st.place;if(miss===0&&P.l<Math.min(G.max,4))P.l++;else{const start=miss===0?P.l:Math.max(1,P.l-1);P.done=1;st.lvl=start;st.hist=[];for(let q=1;q<start;q++)addGuard(G.key,q);evt(`Warm-up check: started at level ${start}`);setTimeout(()=>toast(start>1?`Warm-up done! Level ${start}`:'Warm-up done!'),700)}}
- let gl=0,bonus=0;if(mv>0){big=true;st.hist=[];const ml=st.lvl;if(G.kind!=='geo'&&addGuard(G.key,ml))gl=ml;if(st.lvl<G.max){st.lvl++;up=true;evt(`Mastered level ${ml}, moved up to ${st.lvl}`)}else evt(gl?`Mastered the top level`:`Mastered the top level again`);bonus=(up||gl?25:10)+(gl?10:0);S.coins+=bonus;addLP(5)}
+ let gl=0,bonus=0;if(mv>0){big=true;st.hist=[];const ml=st.lvl;if(MAP)MAP.top(G.key,ml);if(G.kind!=='geo'&&addGuard(G.key,ml))gl=ml;if(st.lvl<G.max){st.lvl++;up=true;evt(`Mastered level ${ml}, moved up to ${st.lvl}`)}else evt(gl?`Mastered the top level`:`Mastered the top level again`);bonus=(up||gl?25:10)+(gl?10:0);S.coins+=bonus;addLP(5)}
  if(mv<0&&st.lvl>1){st.lvl--;st.hist=[];evt(`Eased down to level ${st.lvl} (was struggling)`)}else if(mv<0){st.hist=[]}
  save();drawHead();
  const now=R,nx=()=>{if(R!==now)return;if(big){drawCoins(true);levelUp(up,st.lvl,gl,bonus)}else nextRound()};if(R.hold)R.next=nx;else setTimeout(nx,R.after?2100:1500)}
@@ -1619,17 +1613,19 @@ const HOW=[['▶️','Tap Play. Pick a game.'],['✅','Get it right to win coins
 function drawHow(){const ids=ownedIds();$('#howG').innerHTML=HOW.map((h,i)=>`<div class="howc"><div class="hn">${i+1}</div><div class="hp">${i===4&&ids.length?art(ids[0],tierOf(S.owned[ids[0]])):h[0]}</div><p>${h[1]}</p><button class="hs" data-hs="${i}" aria-label="Read to me">🔊</button></div>`).join('');
  $$('#howG [data-hs]').forEach(b=>b.onclick=()=>{ac();say(HOW[+b.dataset.hs][1],true)})}
 $('#howAll').onclick=()=>{ac();say(HOW.map(h=>h[1]).join(' '),true)};
-function show(id){if(id!=='game')ADV=null;$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));drawCoins();if(id==='home')drawHome();if(id==='menu')drawMenu();if(id==='shop')drawShop();if(id==='book')drawBook();if(id==='play')drawHub();if(id==='world')drawWorld();if(id==='howto')drawHow();if(id==='pt')drawPT();if(id==='ptbook')drawPTBook();if(id==='hunt')drawHuntMenu();if(id==='geo')drawGeo();if(id==='geobook')drawGeoBook()}
+function show(id){if(id!=='game'){ADV=null;mapGo=false}$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));drawCoins();if(id==='home')drawHome();if(id==='menu')drawMenu();if(id==='shop')drawShop();if(id==='book')drawBook();if(id==='play')drawHub();if(id==='world')drawWorld();if(id==='howto')drawHow();if(id==='pt')drawPT();if(id==='ptbook')drawPTBook();if(id==='hunt')drawHuntMenu();if(id==='geo')drawGeo();if(id==='geobook')drawGeoBook()}
 $$('[data-go]').forEach(b=>b.onclick=()=>{ac();SFX.tap();show(b.dataset.go)});
-$('#game .top [data-go="menu"]').onclick=()=>{ac();SFX.tap();if(ADV&&ADV.kind==='grand'){ADV=null;toast('Your Grand Quest is saved. Come back to finish it!');show('play');return}show(G&&G.kind==='geo'?'geo':G&&G.kind==='pt'?'pt':G&&G.kind==='hunt'?'hunt':'menu')};
+$('#game .top [data-go="menu"]').onclick=()=>{ac();SFX.tap();if(ADV&&ADV.kind==='grand'){ADV=null;toast('Your Grand Quest is saved. Come back to finish it!');show('play');return}show(mapGo?'menu':G&&G.kind==='geo'?'geo':G&&G.kind==='pt'?'pt':G&&G.kind==='hunt'?'hunt':'menu')};
 function refresh(){const on=$('.screen.on');if(on&&on.id!=='game')show(on.id);drawCoins()}
 function drawHome(){drawVisit();const ab=$('#advBtn');if(ab){ab.innerHTML=advDone()?'⭐ Adventure ✓':'⭐ Adventure';ab.title=advDone()?'Done today! You can play again.':'12 questions and a free critter';}const owned=Object.keys(S.owned).map(Number).sort((a,b)=>(MON[b].rar*3+tierOf(S.owned[b]))-(MON[a].rar*3+tierOf(S.owned[a])));const p=owned.slice(0,3);
  $('#parade').innerHTML=(p.length?p:[0,13,26]).map(i=>art(i,tierOf(S.owned[i]|0))).join('');if(!p.length)$('#parade').style.opacity=.5;else $('#parade').style.opacity=1;
  $('#homeHint').textContent=owned.length?`You have ${owned.length} of ${BASE.length} critters. Play games to earn coins, then open packs!`:'Play games to earn coins, then open packs to collect critters!'}
-function drawMenu(){const card=g=>{const st=gs(g.key);return `<button class="gcard" data-g="${g.key}" style="background:${g.bg}"><span class="gi">${g.icon}</span><span class="gn">${g.name}</span><span class="gl">Level ${st.lvl} of ${g.max}</span>${mbar(st)}</button>`};
- $('#gMath').innerHTML=GAMES.filter(g=>g.kind=='math').map(card).join('');$('#gRead').innerHTML=GAMES.filter(g=>g.kind=='read').map(card).join('');
- $$('#menu .gcard').forEach(b=>b.onclick=()=>{ac();SFX.tap();openGame(b.dataset.g)});
- const P=ptS(),wl=PW.filter(pwLearned).length;$('#mPt').textContent=`Unit ${P.u} of ${PTU.length} · ${wl} words learned`;const gn=geoStamps();$('#mGeo').textContent=geoS().ck?`Trip ${Math.min(GMAX,geoS().t)} of ${GMAX} · ${gn} passport stamp${gn===1?'':'s'}`:'Show me what you know!'}
+/* the critter map (map.js); mapGo is true while a game was opened from it, so Back returns to the map */
+let MAP=null,mapGo=false;
+function drawMenu(){if(!MAP)MAP=critterMap({get S(){return S},GAMES,PTG,GEOG,MON,esc,gs,mbar,toast,save,show,critter:plArt,buddy:plWho,owned:ownedIds,tap:()=>{ac();SFX.tap()},good:()=>SFX.good(),bad:()=>SFX.bad(),
+  words:()=>[PW.filter(pwLearned).length,PW.length],stamps:()=>[geoStamps(),GTR.slice(0,GMAX).reduce((a,t)=>a+t.c.length*2,0)],lock:g=>g.kind==='pt'&&ptS().u<g.need?`Opens after unit ${g.need-1}`:'',
+  play:g=>{if(g.hub||(g.kind==='geo'&&(!window.WORLD||!geoS().ck))){show(g.hub?g.key:'geo');return}if(g.kind==='pt')ptPlay(g.key);else openGame(g.key);mapGo=true}});
+ MAP.draw();drawCoins()}
 
 /* =============== packs =============== */
 const PACKS=[{n:'Starter',cards:3,cost:25,odds:[70,22,7,1,0],col:['#9aa5b1','#d6dde6']},{n:'Super',cards:3,cost:75,odds:[45,32,16,6,1],col:['#3fbf6a','#b8f0c9']},
@@ -2525,12 +2521,13 @@ const PTG=[
 PTG.forEach(g=>{const mk=g.make;g.make=l=>{const r=mk(l);r.t0=Date.now();const ow=r.onWin;r.onWin=m=>{ptTick(r);if(ow)ow(m)};return r};GKEY[g.key]=g});
 const ptOpen=()=>PTG.filter(g=>ptS().u>=g.need).map(g=>g.key);
 /* screens */
+function ptPlay(k){const st=gs(k);if(!st.place)st.place={l:1,done:1};openGame(k);setTimeout(()=>buddySay('Vamos jogar!'),450)}
 function drawPT(){const P=ptS(),U=PTU[P.u-1],lw=U.w.filter(pwLearned).length,kw=U.w.filter(pwKnown).length,tot=PW.filter(pwLearned).length;
  $('#ptSub').textContent=`${tot} words learned · Unit ${P.u} of ${PTU.length}`;
  const vc=ptVoice();
  $('#ptHead').innerHTML=`<div class="ptunit"><b>Unit ${P.u}: ${esc(U.n)}</b> <span>(${esc(U.en)})</span><div class="ubar"><i style="width:${Math.round(100*lw/U.w.length)}%"></i></div><div class="small">⭐ ${lw} of ${U.w.length} words learned.${P.u<PTU.length?` Know ${Math.max(0,Math.ceil(U.w.length/2)-kw)} more to open the next unit!`:''} A word is learned when you get it right on 3 different days.</div>${vc||VO.pt?'':'<div class="small" style="color:#c2410c;font-weight:800">Grown-ups: no Portuguese voice was found on this iPad. Tap "For grown-ups" to fix it.</div>'}</div>`;
  $('#ptGames').innerHTML=PTG.map(g=>{const st=gs(g.key),lk=P.u<g.need;return `<button class="gcard${lk?' lockd':''}" data-pg="${g.key}" style="background:${g.bg}"><span class="gi">${g.icon}</span><span class="gn">${g.name}</span><span class="gl">${esc(g.en)}<br>${lk?`🔒 Opens after unit ${g.need-1}`:`Level ${st.lvl} of ${g.max}`}</span></button>`}).join('');
- $$('#ptGames [data-pg]').forEach(b=>b.onclick=()=>{ac();const g=GKEY[b.dataset.pg];if(ptS().u<g.need){SFX.bad();toast(`Learn more words to open it! It opens after unit ${g.need-1}.`);return}SFX.tap();const st=gs(g.key);if(!st.place)st.place={l:1,done:1};openGame(g.key);setTimeout(()=>buddySay('Vamos jogar!'),450)});
+ $$('#ptGames [data-pg]').forEach(b=>b.onclick=()=>{ac();const g=GKEY[b.dataset.pg];if(ptS().u<g.need){SFX.bad();toast(`Learn more words to open it! It opens after unit ${g.need-1}.`);return}SFX.tap();ptPlay(g.key)});
  if(P.na.length){const id=P.na.shift();save();const m=MON[id];$('#detArt').innerHTML=art(id,0);$('#detName').textContent=m.name;$('#detInfo').innerHTML=`<div style="font-weight:800">New Amigo!</div><p>${esc(m.fact)}</p><p>You finished a whole unit of Portuguese words. Muito bem!</p>`;$('#detBuddy').style.display='none';SFX.fanfare();confetti(60);sayPT('Oi! Muito bem!');$('#detOv').classList.add('on')}}
 function drawPTBook(){const P=ptS();$('#pbSub').textContent=`${PW.filter(pwLearned).length} of ${PW.length} words learned`;
  $('#pbG').innerHTML=PTU.map((U,u)=>{const open=u<P.u;return `<h3>${u+1}. ${esc(U.n)} <span class="small">${esc(U.en)}</span> ${P.ub.includes(u)?'🏅':''}</h3>`+(open?`<div class="wgrid">${U.w.map(w=>{const s=P.w[w.id],d=s?s.d.length:0;return `<button class="wt${d>=3?' ok':pwMet(w)?'':' new'}" data-w="${w.id}">${pic(w)}<b>${esc(w.pt)}</b><span class="small">${esc(w.en)}</span><span class="st">${d>=3?'⭐':'☆'.repeat(3-d)+'★'.repeat(d)}</span></button>`}).join('')}</div>`:`<div class="small" style="padding:6px 0 10px">🔒 Opens after unit ${u}</div>`)}).join('');
@@ -2930,7 +2927,7 @@ function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-
 /* =============== start =============== */
 const sky=$('#sky');for(let j=0;j<50;j++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
 addEventListener('resize',()=>{if(R&&R.redraw&&$('#game').classList.contains('on'))R.redraw()});
-window.__game={voPlan,geoLines,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
+window.__game={get MAP(){return MAP},voPlan,geoLines,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
 drawHome();drawCoins();
 }
 </script>

@@ -1,8 +1,9 @@
-/* The critter map: the screen behind Play. Lands start gray and get their color back as levels are mastered.
-   index.html calls critterMap(ctx) once, then draw() each time the screen opens.
+/* The critter map: the screen behind Play. It shows four lands; opening one shows all its games on one screen.
+   Lands start gray and get their color back as levels are mastered.
+   index.html calls critterMap(ctx) once, then draw() each time the screen opens, and leave() from the home screen.
    A new math, reading, Português or World game gets a stop by itself; add a drawing for its key in PROP. */
 window.critterMap=ctx=>{
-const H=820,esc=ctx.esc,$=s=>document.querySelector(s),RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=ctx.esc,$=s=>document.querySelector(s),RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LANDS=[
  {k:'math',n:'Math',c:'#e8743b',g:'#86cf68',g2:'#a5de85',e:'#4a9150',path:'#c9a46a',order:'jump miss wp bal sym pat coin ten time eo tgt'},
  {k:'read',n:'Reading',c:'#4057c8',g:'#4fa67c',g2:'#6fbd8d',e:'#256b58',path:'#c9a46a',order:'spell story word sent match rid'},
@@ -56,41 +57,43 @@ Object.assign(PROP,{
 const FALL=['lan','cap','gf','gw'];
 /* the gray twin of a drawing: every color becomes a pale gray of the same lightness */
 const gray=s=>s.replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi,(m,h)=>{if(h.length===3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),l=.3*r+.59*g+.11*b,v=112+l*.5;return'#'+[v,v+2,v+9].map(n=>Math.min(255,Math.round(n)).toString(16).padStart(2,'0')).join('')});
-const rnd=(n=>()=>(n=(n*16807)%2147483647)/2147483647)(77);
+const seeded=n=>()=>(n=(n*16807)%2147483647)/2147483647;
 const blob=(x,y,r)=>{let d='';for(let i=0;i<36;i++){const a=i/36*Math.PI*2,q=r*(1+.05*Math.sin(a*5+x)+.035*Math.sin(a*9+y));d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*.95*Math.sin(a)).toFixed(1)}return d+'z'};
 
-/* ---- stops and lands, from the game lists ---- */
+/* ---- lands and their games, from the game lists ---- */
 const lists={math:ctx.GAMES.filter(g=>g.kind==='math'),read:ctx.GAMES.filter(g=>g.kind==='read'),pt:[HUBS.pt,...ctx.PTG],geo:[HUBS.geo,...ctx.GEOG]};
-const S=[];let X=-60;
-LANDS.forEach((l,li)=>{const o=l.order.split(' '),rank=g=>{const i=o.indexOf(g.key);return i<0?99:i},step=l.k==='geo'?222:175;l.x0=X;l.a=S.length;
- lists[l.k].slice().sort((a,b)=>rank(a)-rank(b)).forEach((g,j)=>{const i=S.length;S.push({g,k:g.key,l:li,i,x:X+270+j*step,y:(i%2?332:600)+[0,-10,8,4,-8,10][i%6]})});
- l.stops=S.slice(l.a);X=l.x1=S[S.length-1].x+(l.k==='geo'?200:120)});
-const W=X;
-const at=i=>S[Math.max(0,Math.min(S.length-1,i))];
-const bez=i=>{const a=at(i-1),b=at(i),c=at(i+1),d=at(i+2),k=.2;return[b,{x:b.x+(c.x-a.x)*k,y:b.y+(c.y-a.y)*k},{x:c.x-(d.x-b.x)*k,y:c.y-(d.y-b.y)*k},c]};
-const on=t=>{const i=Math.min(S.length-2,Math.max(0,Math.floor(t))),u=t-i,v=1-u,[a,b,c,d]=bez(i),f=k=>v*v*v*a[k]+3*v*v*u*b[k]+3*v*u*u*c[k]+u*u*u*d[k];return{x:f('x'),y:f('y')}};
-const trail=[];for(let t=0;t<=S.length-1;t+=.05)trail.push(on(t));
-const far=(x,y,r)=>S.every(s=>Math.abs(s.x-x)>120||y<s.y-190||y>s.y+140)&&trail.every(p=>Math.hypot(p.x-x,p.y-y)>r);
-/* the coast: wavy top and bottom, a wavy border to the next land, a round end before the sea */
-const shape=(l,i)=>{const end=i===LANDS.length-2,a=l.x0-(i?90:0),b=l.x1,bt=end?b-150:b,T=x=>52+14*Math.sin(x/90)+9*Math.sin(x/37),B=x=>778+13*Math.sin(x/80+2)+8*Math.sin(x/31);let p='';
- for(let x=a;x<=bt;x+=20)p+=(p?'L':'M')+x+' '+T(x).toFixed(0);
- for(let y=70;y<760;y+=20)p+=`L${(end?b-170+190*Math.sqrt(Math.sin(Math.PI*(y-40)/750)):b+26*Math.sin(y/70+i)).toFixed(0)} ${y}`;
- for(let x=bt;x>=a;x-=20)p+=`L${x} ${B(x).toFixed(0)}`;return p+'z'};
-/* critters that live on the map: Max's own, rarest first */
-let homes=[];
+LANDS.forEach((l,i)=>{const o=l.order.split(' '),rank=g=>{const n=o.indexOf(g.key);return n<0?99:n};l.i=i;
+ l.stops=lists[l.k].slice().sort((a,b)=>rank(a)-rank(b)).map((g,j)=>({g,k:g.key,l,j}))});
+const ALL=LANDS.flatMap(l=>l.stops);
+/* places every game of a land inside w x h: the rows and columns that keep things biggest, joined by a snaking path.
+   In drawing units a stop is CW wide, UP tall with its drawing, and has a label under it that never gets shorter than 48 px. */
+const CW=222,UP=252,LB=70;
+const layout=(l,w,h)=>{const n=l.stops.length,pad=26;let best=null;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),v=(h-pad)/r,k=v/(UP+LB),s=Math.min((w-pad)/(c*CW),k*LB<48?(v-48)/UP:k);if(!best||s>best.s)best={s,c,r}}
+ let{s,c,r}=best;s=Math.min(s,1.25);const W=w/s,H=h/s,p=pad/s/2,cw=(W-2*p)/c,ch=(H-2*p)/r,lb=Math.max(LB,48/s),z=Math.max(0,Math.min(46,(ch-UP-lb)/2)),P=[];
+ for(let i=0;i<n;i++){const row=Math.floor(i/c),q=i%c,m=row===r-1?n-row*c:c,col=row%2?m-1-q:q,off=row===r-1?(c-m)/2*(m>1?c/(m+1)*.6+.4:1):0;
+  P.push({x:p+(col+.5+off)*cw,y:p+row*ch+ch/2+(148-lb)/2+(m>1?(q%2?-z:z):0)})}
+ const at=i=>P[Math.max(0,Math.min(n-1,i))],k=.18,bez=i=>{const a=at(i-1),b=at(i),d=at(i+1),e=at(i+2);return[b,{x:b.x+(d.x-a.x)*k,y:b.y+(d.y-a.y)*k},{x:d.x-(e.x-b.x)*k,y:d.y-(e.y-b.y)*k},d]};
+ const on=t=>{if(n<2)return P[0];const i=Math.min(n-2,Math.max(0,Math.floor(t))),u=t-i,v=1-u,[a,b,d,e]=bez(i),f=q=>v*v*v*a[q]+3*v*v*u*b[q]+3*v*u*u*d[q]+u*u*u*e[q];return{x:f('x'),y:f('y')}};
+ return{s,W,H,cw,ch,P,on,max:Math.max(cw,ch)*.62}};
+/* an island coast: a wavy rounded box */
+const coast=(W,H)=>{let d='';const a=W/2-12,b=H/2-14;for(let i=0;i<120;i++){const t=i/120*Math.PI*2,c=Math.cos(t),s=Math.sin(t),q=Math.pow(Math.pow(Math.abs(c),9)+Math.pow(Math.abs(s),9),-1/9),w=1-.012*(1+Math.sin(t*13))-.008*(1+Math.sin(t*22+1));d+=(i?'L':'M')+(W/2+a*q*c*w).toFixed(0)+' '+(H/2+b*q*s*w).toFixed(0)}return d+'z'};
 const critter=(id,x,y)=>`<g transform="translate(${(x-37).toFixed(0)} ${(y-68).toFixed(0)}) scale(.62)">${ctx.critter(id).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`;
-const landArt=(l,i)=>{const sea=l.k==='geo',f=n=>n.toFixed(0),it=[];let s='';
- if(sea)s+=l.stops.map(({x,y})=>`<ellipse cx="${x}" cy="${y+18}" rx="172" ry="136" fill="#1f78b4"/><ellipse cx="${x}" cy="${y+4}" rx="172" ry="136" fill="${l.e}"/><ellipse cx="${x}" cy="${y-4}" rx="156" ry="122" fill="${l.g}"/><ellipse cx="${x-34}" cy="${y-44}" rx="95" ry="48" fill="${l.g2}"/>`).join('');
- else{const d=shape(l,i);s+=`<path d="${d}" fill="${l.e}" transform="translate(0 14)"/><path d="${d}" fill="${l.g}"/>`;
-  for(let n=0;n<l.stops.length*2;n++)s+=`<ellipse cx="${f(l.x0+90+rnd()*(l.x1-l.x0-260))}" cy="${f(130+rnd()*560)}" rx="${f(70+rnd()*80)}" ry="${f(24+rnd()*22)}" fill="${l.g2}" opacity=".6"/>`}
- let p='';for(let u=Math.max(0,l.a-.6);u<=Math.min(S.length-1,l.a+l.stops.length-.4)+1e-6;u+=.05){const q=on(u);p+=(p?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}
+const landArt=(l,L)=>{const sea=l.k==='geo',rnd=seeded(77+l.i*31),f=n=>n.toFixed(0),it=[],{W,H,P,on}=L;let s='';
+ if(sea){const rx=Math.min(L.cw*.49,190),ry=Math.min(L.ch*.47,150,rx*.85);s+=P.map(({x,y})=>`<ellipse cx="${f(x)}" cy="${f(y-14)}" rx="${f(rx)}" ry="${f(ry)}" fill="#1f78b4"/><ellipse cx="${f(x)}" cy="${f(y-28)}" rx="${f(rx)}" ry="${f(ry)}" fill="${l.e}"/><ellipse cx="${f(x)}" cy="${f(y-36)}" rx="${f(rx-14)}" ry="${f(ry-13)}" fill="${l.g}"/><ellipse cx="${f(x-rx*.2)}" cy="${f(y-76)}" rx="${f(rx*.55)}" ry="${f(ry*.35)}" fill="${l.g2}"/>`).join('')}
+ else{const d=coast(W,H-10);s+=`<path d="${d}" fill="${l.e}" transform="translate(0 13)"/><path d="${d}" fill="${l.g}"/>`;
+  for(let n=0;n<W*H/60000;n++)s+=`<ellipse cx="${f(150+rnd()*(W-300))}" cy="${f(90+rnd()*(H-180))}" rx="${f(60+rnd()*60)}" ry="${f(22+rnd()*20)}" fill="${l.g2}" opacity=".6"/>`}
+ const tr=[];let p='';for(let u=0;u<=P.length-1+1e-6;u+=.05){const q=on(u);tr.push(q);p+=(p?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}
  const dash=sea?' stroke-dasharray="3 52"':'';s+=`<path d="${p}" fill="none" stroke="${l.path}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"${dash}/><path d="${p}" fill="none" stroke="#f6e3b4" stroke-width="${sea?30:28}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
- l.stops.forEach(({k,x,y},j)=>it.push([y-48,`<g transform="translate(${x} ${y-48})">${PROP[k]||PROP[sea?FALL[j%FALL.length]:l.stops[0].k]}</g>`]));
- if(!sea){let n=0,tries=0;while(n<l.stops.length*7&&tries++<2500){const x=l.x0+30+rnd()*(l.x1-l.x0-90),y=130+rnd()*620;
-   if(!far(x,y,58)||it.some(o=>o[2]&&Math.hypot(o[2]-x,(o[0]-y)*1.4)<62)||(x<l.x0+260&&y<260))continue;
-   n++;const z=.6+rnd()*.35;if(n%7===2&&homes.length)it.push([y,critter(homes.shift(),x,y),x]);
-   else it.push([y,l.k==='math'?(rnd()<.5?tree(x,y,z):flower(x,y,'#fff')+flower(x+22,y+10,'#ff7bac')+flower(x-16,y+14,'#ffb12f')):l.k==='read'?(rnd()<.7?pine(x,y,z*1.1):tree(x,y,z,'#358a66','#5fb58a')):(rnd()<.45?palm(x,y,z):`<ellipse cx="${f(x)}" cy="${f(y)}" rx="17" ry="9" fill="#e0b566"/><path d="M${f(x-9)} ${f(y-2)}q9-20 18 0z" fill="#ff9fb8"/>`),x])}}
+ l.stops.forEach(({k},j)=>it.push([P[j].y-48,`<g transform="translate(${f(P[j].x)} ${f(P[j].y-48)})">${PROP[k]||PROP[sea?FALL[j%FALL.length]:l.stops[0].k]}</g>`]));
+ if(!sea){const own=ctx.owned().sort((a,b)=>ctx.MON[b].rar-ctx.MON[a].rar||a-b).filter((_,i)=>i%3===l.i%3).slice(0,3),max=W*H/26000;let n=0,tries=0;
+  while(n<max&&tries++<1500){const x=60+rnd()*(W-120),y=110+rnd()*(H-160);
+   if(P.some(q=>Math.abs(q.x-x)<116&&y>q.y-190&&y<q.y+130)||tr.some(q=>Math.hypot(q.x-x,q.y-y)<50)||it.some(o=>o[2]&&Math.hypot(o[2]-x,(o[0]-y)*1.4)<62))continue;
+   const z=.55+rnd()*.3;if(n%4===1&&own.length)it.push([y,critter(own.shift(),x,y),x]);
+   else it.push([y,l.k==='math'?(rnd()<.45?tree(x,y,z):flower(x,y,'#fff')+flower(x+22,y+10,'#ff7bac')+flower(x-16,y+14,'#ffb12f')):l.k==='read'?(rnd()<.7?pine(x,y,z*1.1):tree(x,y,z,'#358a66','#5fb58a')):(rnd()<.45?palm(x,y,z):`<ellipse cx="${f(x)}" cy="${f(y)}" rx="17" ry="9" fill="#e0b566"/><path d="M${f(x-9)} ${f(y-2)}q9-20 18 0z" fill="#ff9fb8"/>`),x]);n++}}
  return s+it.sort((a,b)=>a[0]-b[0]).map(o=>o[1]).join('').replace(/\d+\.\d{3,}/g,m=>(+m).toFixed(1))};
+/* the gray land with the colored one on top, showing only inside the blobs named id-key */
+const landSvg=(l,L,id)=>{const a=landArt(l,L);return`<svg viewBox="0 0 ${L.W.toFixed(1)} ${L.H.toFixed(1)}" aria-hidden="true"><defs><clipPath id="${id}c">${l.stops.map(s=>`<path id="${id}-${s.k}"/>`).join('')}</clipPath></defs>${gray(a)}<g clip-path="url(#${id}c)">${a}</g></svg>`};
+const paint=(id,s,L,r)=>document.getElementById(id+'-'+s.k).setAttribute('d',r>1?blob(L.P[s.j].x,L.P[s.j].y-50,r):'');
 /* ---- progress ---- */
 /* m: {b: best share of each stop so far, so color never fades, s: share already shown, at: the last stop, top: top levels mastered} */
 const store=()=>{const s=ctx.S,m=s.map=s.map||{};m.b=m.b||{};m.s=m.s||{};m.top=m.top||{};return m};
@@ -101,48 +104,40 @@ const info=s=>{const g=s.g,m=store();let f,t,lock='';
  else{const st=ctx.gs(g.key),n=Math.min(g.max,Math.max(st.lvl-1,m.top[g.key]|0,...((ctx.S.guard||{})[g.key]||[])));f=n/g.max;t=n?`${n} of ${g.max} levels`:'New'}
  if(ctx.lock(g)){lock=ctx.lock(g);t='🔒 '+t}
  m.b[s.k]=Math.max(m.b[s.k]||0,f);return{f:m.b[s.k],t,lock}};
-const radius=(s,f)=>LANDS[s.l].stops.every(q=>(q.f||0)>=1)?1900:f>0?130+f*130:0;
-/* ---- the screen ---- */
-let built=false,cur=0,sc=1,walking=0,anim=0,R={},map,wd,me,card;
-const build=()=>{built=true;const own=ctx.owned();homes=own.slice().sort((a,b)=>ctx.MON[b].rar-ctx.MON[a].rar||a-b).slice(0,14);
- $('#menu').innerHTML=`<div class="mpTop"><button class="icon" id="mpHome" aria-label="Home"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button><h2>Pick a game</h2><div class="coins" data-coins></div><nav id="mpLands" aria-label="Lands">${LANDS.map((l,i)=>`<button data-l="${i}" style="--c:${l.c}"><span>${l.n}<em></em></span><i><b></b></i></button>`).join('')}</nav></div>
- <div id="mpMap"><div id="mpSize"><div id="mpW" style="width:${W}px"></div></div></div><section id="mpCard" hidden></section>`;
- map=$('#mpMap');wd=$('#mpW');card=$('#mpCard');
- const svg=(z,h)=>`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="z-index:${z}" aria-hidden="true">${h}</svg>`;
- let sea='';const wave=(x,y)=>sea+=`<path d="M${x} ${y}q11-8 22 0t22 0" stroke="#bfe8fa" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`;
- const gx=LANDS[3].x0;for(let i=0;i*200<gx;i++)wave(i*200+40,i%2?22:806);for(let i=0;gx+i*66<W-60;i++)wave(gx+30+i*66,120+(i*173)%620);
- wd.innerHTML=svg(1,sea)+LANDS.map((l,i)=>{const a=landArt(l,i);return svg(9-i,`<defs><clipPath id="mpC${i}">${l.stops.map(s=>`<path id="mpB-${s.k}"/>`).join('')}</clipPath></defs>${gray(a)}<g clip-path="url(#mpC${i})">${a}</g>`)}).join('')
-  +LANDS.map(l=>`<div class="mpSign" style="left:${l.x0+(l.x0<0?175:130)}px">${l.n}</div>`).join('')
-  +S.map(s=>`<button class="mpStop" id="mpS-${s.k}" data-i="${s.i}" style="left:${s.x}px;top:${s.y}px;--c:${s.g.bg}"><b>${s.g.icon}</b><span>${esc(s.g.name)}<small></small></span></button>`).join('')+'<div id="mpMe"></div>';
- me=$('#mpMe');
- $('#mpHome').onclick=()=>{ctx.tap();ctx.show('home')};
- wd.addEventListener('click',e=>{const b=e.target.closest('.mpStop');if(b){ctx.tap();walk(S[b.dataset.i])}else open(null)});
- $('#mpLands').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ctx.tap();const l=LANDS[b.dataset.l],hw=map.clientWidth/2/sc;open(null);cam(Math.min(l.x0+hw,(l.x0+l.x1)/2),1)});
- map.addEventListener('scroll',mark,{passive:true});new ResizeObserver(fit).observe(map)};
-const fit=()=>{if(!map.clientHeight)return;const x=(map.scrollLeft+map.clientWidth/2)/sc;sc=Math.min(1.05,Math.max(.62,map.clientHeight/H));wd.style.transform=`scale(${sc})`;$('#mpSize').style.cssText=`width:${W*sc}px;height:${H*sc}px;margin-top:${Math.max(0,(map.clientHeight-H*sc)/2)}px`;map.scrollLeft=x*sc-map.clientWidth/2};
-const cam=(x,smooth)=>map.scrollTo({left:x*sc-map.clientWidth/2,behavior:smooth&&!RM()?'smooth':'auto'});
-const mark=()=>{const x=(map.scrollLeft+map.clientWidth/2)/sc,i=LANDS.findIndex(l=>x<l.x1);document.querySelectorAll('#mpLands button').forEach((b,j)=>b.classList.toggle('on',j===(i<0?3:i)))};
-const put=(p,h=0)=>{me.style.left=p.x+'px';me.style.top=p.y-h+'px'};
-const paint=(s,r)=>{R[s.k]=r;$('#mpB-'+s.k).setAttribute('d',r>1?blob(s.x,s.y-55,r):'')};
-const grow=ms=>{const id=++anim,t0=performance.now(),ch=S.map(s=>[s,R[s.k]||0,radius(s,s.f)]).filter(([,a,b])=>Math.abs(a-b)>1);
- const f=t=>{if(id!==anim)return;const u=RM()?1:Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-u)**3;ch.forEach(([s,a,b])=>paint(s,a+(b-a)*e));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-/* the card for one stop */
-const open=s=>{document.querySelectorAll('.mpStop').forEach(e=>e.classList.toggle('sel',!!s&&e.id==='mpS-'+s.k));card.hidden=true;if(!s)return;void card.offsetWidth;card.hidden=false;
- const g=s.g,o=info(s),st=g.hub?null:ctx.gs(g.key);card.style.setProperty('--c',g.bg);
- card.innerHTML=`<i>${g.icon}</i><div><b>${esc(g.name)}</b>${g.en?esc(g.en)+'<br>':''}${o.lock?'🔒 '+esc(o.lock):g.hub?(g.key==='pt'?'Words, units and tips':'Trips, maps and passport'):g.key==='ps'?o.t:`Level ${st.lvl} of ${g.max} ${ctx.mbar(st)}`}</div>${o.lock?'':`<button class="big" id="mpGo">${g.hub?'Open':'▶ Play'}</button>`}`;
- if(o.lock){ctx.bad();return}
- $('#mpGo').onclick=()=>{ctx.tap();walking++;store().at=s.k;cur=s.i;ctx.play(g)}};
-const walk=s=>{const from=cur,id=++walking;open(s);if(RM()||Math.abs(from-s.i)<.01){cur=s.i;put(s);cam(s.x,1);return}
- const n=Math.abs(s.i-from),ms=Math.min(2200,450+n*380),hops=Math.max(2,Math.min(9,Math.ceil(n*2))),x0=(map.scrollLeft+map.clientWidth/2)/sc,t0=performance.now();
- const f=t=>{if(id!==walking)return;const u=Math.min(1,Math.max(0,(t-t0)/ms)),e=u<.5?2*u*u:1-2*(1-u)**2,p=on(cur=from+(s.i-from)*e);put(p,Math.abs(Math.sin(u*Math.PI*hops))*34);cam(x0+(p.x-x0)*Math.min(1,u*2.5));if(u<1)requestAnimationFrame(f);else cur=s.i};requestAnimationFrame(f)};
-const draw=()=>{if(!built)build();walking++;fit();open(null);const m=store(),first=!m.seen;
- me.innerHTML=ctx.critter(ctx.buddy());
- S.forEach(s=>{const o=info(s),e=$('#mpS-'+s.k);s.f=o.f;e.style.setProperty('--f',s.f*100);e.classList.toggle('full',s.f>=1);e.classList.toggle('lock',!!o.lock);e.querySelector('small').textContent=o.t});
- LANDS.forEach((l,i)=>{const p=Math.floor(l.stops.reduce((a,s)=>a+s.f,0)/l.stops.length*100),b=$(`#mpLands [data-l="${i}"]`);b.querySelector('em').textContent=p+'%';b.querySelector('i b').style.width=p+'%';b.setAttribute('aria-label',`${l.n}, ${p}% of the color is back`)});
- const s=S.find(q=>q.k===m.at)||S[0],up=s.f>(m.s[s.k]||0)+.001&&!s.g.hub;cur=s.i;put(s);cam(s.x);mark();
- S.forEach(q=>{if(R[q.k]===undefined)paint(q,m.s[q.k]?130+m.s[q.k]*130:0)});
- const news=S.some(q=>q.f>(m.s[q.k]||0)+.001);S.forEach(q=>m.s[q.k]=q.f);m.seen=1;if(news||first)ctx.save();
- const id=walking;setTimeout(()=>{grow(news?1100:1);if(id!==walking||!$('#menu').classList.contains('on'))return;
-  if(first)ctx.toast('Master levels to bring back the colors!');
-  else if(up){ctx.good();ctx.toast(s.f>=1?`${s.g.name} is all done! You got its gold star!`:'More color is back!');if(!RM())me.animate([{transform:'none'},{transform:'translateY(-50px) rotate(8deg)'},{transform:'none'},{transform:'translateY(-30px) rotate(-8deg)'},{transform:'none'}],900)}},news?500:0)};
-return{draw,stops:S,lands:LANDS,walk,top:(k,l)=>{const m=store();m.top[k]=Math.max(m.top[k]|0,l)}}};
+const radius=(s,f,L)=>s.l.stops.every(q=>(q.f||0)>=1)?L.W+L.H:f>0?130+f*Math.max(60,L.max-130):0;
+const read=()=>{ALL.forEach(s=>Object.assign(s,info(s)));LANDS.forEach(l=>l.p=Math.floor(l.stops.reduce((a,s)=>a+s.f,0)/l.stops.length*100))};
+/* ---- the screens ---- */
+const HOME='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>',BACK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M15 4 7 12l8 8 2-2-6-6 6-6z"/></svg>';
+let view=null,busy=0,anim=0,ro=null,size='';
+const top=(ic,label,ttl,mid='')=>`<div class="mpTop"><button class="icon" id="mpBack" aria-label="${label}">${ic}</button><h2>${ttl}</h2>${mid}<div class="coins" data-coins></div></div>`;
+const bar=l=>`<span class="mpBar"><i><b style="width:${l.p}%"></b></i>${l.p}%</span>`;
+/* all four lands */
+const drawLands=()=>{const m=store(),at=ALL.find(s=>s.k===m.at)||ALL[0];
+ $('#menu').innerHTML=top(HOME,'Home','Pick a land')+`<div class="mpSea" id="mpLands">${LANDS.map((l,i)=>`<button data-l="${i}" style="--c:${l.c}" aria-label="${l.n}, ${l.stops.length} stops, ${l.p}% of the color is back"><span class="mpPic"></span><span class="mpSign">${l.n}${bar(l)}</span>${at.l===l?`<span class="mpMe">${ctx.critter(ctx.buddy())}</span>`:''}</button>`).join('')}</div>`;
+ $('#mpBack').onclick=()=>{ctx.tap();ctx.show('home')};
+ document.querySelectorAll('#mpLands button').forEach((b,i)=>{const l=LANDS[i],pic=b.firstChild,L=layout(l,pic.clientWidth||400,pic.clientHeight||240);pic.innerHTML=landSvg(l,L,'mpA'+i);l.stops.forEach(s=>paint('mpA'+i,s,L,radius(s,s.f,L)));
+  b.onclick=()=>{ctx.tap();view=i;draw()}})};
+/* one land, all its games in sight */
+const drawLand=(l,again)=>{const m=store();
+ $('#menu').innerHTML=top(BACK,'All lands',l.n,bar(l))+'<div class="mpSea" id="mpLand"></div>';
+ $('#mpBack').onclick=()=>{ctx.tap();view=null;draw()};
+ const box=$('#mpLand'),w=box.clientWidth,h=box.clientHeight,L=layout(l,w,h),px=n=>(n*L.s).toFixed(1)+'px',here=l.stops.find(s=>s.k===m.at)||l.stops[0];let cur=here.j;
+ box.style.setProperty('--d',px(104));box.style.setProperty('--u',L.s);box.style.setProperty('--lw',px(Math.min(L.cw-10,210)));
+ box.innerHTML=landSvg(l,L,'mpB')+l.stops.map(s=>`<button class="mpStop${s.f>=1?' full':''}${s.lock?' lock':''}" id="mpS-${s.k}" style="left:${px(L.P[s.j].x)};top:${px(L.P[s.j].y)};--c:${s.g.bg};--f:${s.f*100}"><b>${s.g.icon}</b><span>${esc(s.g.name)}<small>${s.t}</small></span></button>`).join('')+`<div class="mpMe" id="mpMe">${ctx.critter(ctx.buddy())}</div>`;
+ const me=$('#mpMe'),put=(p,hop=0)=>{me.style.left=px(p.x);me.style.top=px(p.y-hop)};put(L.P[cur]);
+ const go=s=>{m.at=s.k;busy++;ctx.play(s.g)};
+ l.stops.forEach(s=>$('#mpS-'+s.k).onclick=()=>{if(s.lock){ctx.bad();ctx.toast('Learn more words to open it! '+s.lock+'.');return}
+  ctx.tap();const id=++busy,from=cur,n=Math.abs(s.j-from);if(RM()||n<.01){go(s);return}
+  const ms=Math.min(900,320+n*130),hops=Math.max(1,Math.min(5,Math.round(n))),t0=performance.now();
+  const f=t=>{if(id!==busy)return;const u=Math.min(1,Math.max(0,(t-t0)/ms));cur=from+(s.j-from)*u;put(L.on(cur),Math.abs(Math.sin(u*Math.PI*hops))*34);if(u<1)requestAnimationFrame(f);else{cur=s.j;setTimeout(()=>{if(id===busy)go(s)},120)}};requestAnimationFrame(f)});
+ /* color grows from what was shown last time to what is mastered now */
+ const seen=again?s=>s.f:s=>m.s[s.k]||0,ch=l.stops.map(s=>[s,seen(s)>0?(seen(s)>=1&&s.f>=1&&l.stops.every(q=>seen(q)>=1)?L.W+L.H:130+seen(s)*Math.max(60,L.max-130)):0,radius(s,s.f,L)]);
+ const up=!again&&!here.g.hub&&m.s[here.k]!==undefined&&here.f>m.s[here.k]+.001,first=!again&&!m.seen,news=l.stops.some(s=>s.f>(m.s[s.k]||0)+.001);
+ ch.forEach(([s,a])=>paint('mpB',s,L,a));l.stops.forEach(s=>m.s[s.k]=s.f);m.seen=1;if(news||first)ctx.save();
+ const id=++anim,b0=busy;setTimeout(()=>{if(id!==anim||!$('#mpLand'))return;const t0=performance.now(),mv=ch.filter(([,a,b])=>Math.abs(a-b)>1);
+  const f=t=>{if(id!==anim||!$('#mpLand'))return;const u=RM()?1:Math.min(1,Math.max(0,(t-t0)/1100)),e=1-(1-u)**3;mv.forEach(([s,a,b])=>paint('mpB',s,L,a+(b-a)*e));if(u<1)requestAnimationFrame(f)};if(mv.length)requestAnimationFrame(f);
+  if(b0!==busy)return;if(first)ctx.toast('Master levels to bring back the colors!');
+  else if(up){ctx.good();ctx.toast(here.f>=1?`${here.g.name} is all done! You got its gold star!`:'More color is back!');if(!RM())me.animate([{transform:'none'},{transform:'translateY(-50px) rotate(8deg)'},{transform:'none'},{transform:'translateY(-30px) rotate(-8deg)'},{transform:'none'}],900)}},again?0:450)};
+const draw=again=>{busy++;anim++;read();if(view===null)drawLands();else drawLand(LANDS[view],again===true);ctx.coins();const e=$('#menu');size=e.clientWidth+'x'+e.clientHeight;
+ if(!ro){ro=new ResizeObserver(()=>{const n=e.clientWidth+'x'+e.clientHeight;if(e.clientWidth&&n!==size)draw(true)});ro.observe(e)}};
+return{draw,lands:LANDS,leave:()=>{view=null},top:(k,l)=>{const m=store();m.top[k]=Math.max(m.top[k]|0,l)}}};

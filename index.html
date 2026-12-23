@@ -1617,15 +1617,15 @@ function show(id){if(id!=='game'){ADV=null;mapGo=false}$$('.screen').forEach(s=>
 $$('[data-go]').forEach(b=>b.onclick=()=>{ac();SFX.tap();show(b.dataset.go)});
 $('#game .top [data-go="menu"]').onclick=()=>{ac();SFX.tap();if(ADV&&ADV.kind==='grand'){ADV=null;toast('Your Grand Quest is saved. Come back to finish it!');show('play');return}show(mapGo?'menu':G&&G.kind==='geo'?'geo':G&&G.kind==='pt'?'pt':G&&G.kind==='hunt'?'hunt':'menu')};
 function refresh(){const on=$('.screen.on');if(on&&on.id!=='game')show(on.id);drawCoins()}
-function drawHome(){drawVisit();const ab=$('#advBtn');if(ab){ab.innerHTML=advDone()?'⭐ Adventure ✓':'⭐ Adventure';ab.title=advDone()?'Done today! You can play again.':'12 questions and a free critter';}const owned=Object.keys(S.owned).map(Number).sort((a,b)=>(MON[b].rar*3+tierOf(S.owned[b]))-(MON[a].rar*3+tierOf(S.owned[a])));const p=owned.slice(0,3);
+function drawHome(){if(MAP)MAP.leave();drawVisit();const ab=$('#advBtn');if(ab){ab.innerHTML=advDone()?'⭐ Adventure ✓':'⭐ Adventure';ab.title=advDone()?'Done today! You can play again.':'12 questions and a free critter';}const owned=Object.keys(S.owned).map(Number).sort((a,b)=>(MON[b].rar*3+tierOf(S.owned[b]))-(MON[a].rar*3+tierOf(S.owned[a])));const p=owned.slice(0,3);
  $('#parade').innerHTML=(p.length?p:[0,13,26]).map(i=>art(i,tierOf(S.owned[i]|0))).join('');if(!p.length)$('#parade').style.opacity=.5;else $('#parade').style.opacity=1;
  $('#homeHint').textContent=owned.length?`You have ${owned.length} of ${BASE.length} critters. Play games to earn coins, then open packs!`:'Play games to earn coins, then open packs to collect critters!'}
 /* the critter map (map.js); mapGo is true while a game was opened from it, so Back returns to the map */
 let MAP=null,mapGo=false;
-function drawMenu(){if(!MAP)MAP=critterMap({get S(){return S},GAMES,PTG,GEOG,MON,esc,gs,mbar,toast,save,show,critter:plArt,buddy:plWho,owned:ownedIds,tap:()=>{ac();SFX.tap()},good:()=>SFX.good(),bad:()=>SFX.bad(),
+function drawMenu(){if(!MAP)MAP=critterMap({get S(){return S},GAMES,PTG,GEOG,MON,esc,gs,toast,save,show,coins:()=>drawCoins(),critter:plArt,buddy:plWho,owned:ownedIds,tap:()=>{ac();SFX.tap()},good:()=>SFX.good(),bad:()=>SFX.bad(),
   words:()=>[PW.filter(pwLearned).length,PW.length],stamps:()=>[geoStamps(),GTR.slice(0,GMAX).reduce((a,t)=>a+t.c.length*2,0)],lock:g=>g.kind==='pt'&&ptS().u<g.need?`Opens after unit ${g.need-1}`:'',
   play:g=>{if(g.hub||(g.kind==='geo'&&(!window.WORLD||!geoS().ck))){show(g.hub?g.key:'geo');return}if(g.kind==='pt')ptPlay(g.key);else openGame(g.key);mapGo=true}});
- MAP.draw();drawCoins()}
+ MAP.draw()}
 
 /* =============== packs =============== */
 const PACKS=[{n:'Starter',cards:3,cost:25,odds:[70,22,7,1,0],col:['#9aa5b1','#d6dde6']},{n:'Super',cards:3,cost:75,odds:[45,32,16,6,1],col:['#3fbf6a','#b8f0c9']},

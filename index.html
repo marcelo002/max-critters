@@ -470,6 +470,49 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
  #game.plcanyon .key{width:88px;height:88px;font-size:60px;border-radius:24px}#game.plcanyon .plSt{min-height:110px}
  #game.plfire .story{max-height:36vh;font-size:20px;line-height:1.4;padding:10px 16px}#game.plfire .panel{gap:8px;padding:10px 18px 20px}#game.plfire .panel:has(.why) .story{max-height:26vh}#game.plfire .ch{min-height:64px;font-size:20px}#game.plfire .q{font-size:22px!important}#game.plfire .why{font-size:17px;padding:6px 12px}
 }
+/* story picture book */
+#game.plfire #gBody:has(.bkk){flex-direction:column;max-width:1240px;gap:0}
+#game.plfire .panel.bkk{flex:0 0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:20px;align-items:stretch;padding:14px 16px 22px;overflow:visible}
+#game.plfire .plSt:has(.plFr){min-height:120px}#game.plfire .bkk+.plSt{order:2}
+.bkL{position:relative;align-self:center;width:100%;aspect-ratio:4/3;max-height:66vh}
+.bkP{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#bfe6f7;box-shadow:0 0 0 5px #fff,0 6px 14px #0004;touch-action:pan-y}
+.bkP svg{width:100%;height:100%;display:block}
+.bkR{display:flex;flex-direction:column;gap:10px;min-width:0;text-align:center}
+.bkN{font-size:19px;color:#8a6a3a;line-height:1.1}
+.bkT{font-size:clamp(23px,2.7vw,32px);line-height:1.4;font-weight:600;text-align:left;margin:auto 0;color:var(--dark)}
+.bkT.sh{font-size:clamp(28px,3.5vw,42px);text-align:center}.bkk .tb{background:#fff;box-shadow:0 4px 0 #dcbf8e}.bkk .tb:disabled{opacity:.35}
+.bkk.ask .bkT{font-weight:800;text-align:center}.bkT .tw.hl{background:#ffe07a;border-radius:8px}
+.bkH{font-size:20px;font-weight:700;color:#8a4a10}.bkH:empty,.bkk #msg:empty{display:none}
+.bkB{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:auto}.bkB .big{margin-left:auto}.bkB [hidden]{display:none}
+.bkD{align-self:center}.bkk:not(.ask) .choices{display:none}
+#game.plfire .bkR .choices{grid-template-columns:1fr;gap:12px}#game.plfire .bkR .ch{min-height:66px;font-size:clamp(20px,2.2vw,26px)}
+#game.plfire .bkL .choices{position:absolute;inset:0;max-width:none;padding:0;margin:0;pointer-events:none}.bkk.ask .bkL .choices{display:block}
+#game.plfire .bkL .ch{position:absolute;min-height:0;padding:0;border-radius:50%;background:#fff0;border:5px dashed #fffc;box-shadow:0 0 0 3px #16204f33;pointer-events:auto}
+#game.plfire .bkL .ch i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#game.plfire .bkL .ch.yes{border:9px solid #4fcf5a;box-shadow:0 0 0 5px #fff,0 0 34px #ffe07a}
+#game.plfire .bkL .ch.no{border:7px solid #e5484d;background:#3a2430a0;opacity:.8}
+.bkk .why{font-size:18px}
+.sa{transform-box:fill-box;transform-origin:50% 90%}
+.sa.hop{animation:sahop .9s ease-in-out infinite}@keyframes sahop{0%,100%{transform:scale(1.03,.95)}45%{transform:translateY(-26px) scale(.98,1.03)}}
+.sa.bob{animation:sabob 2.4s ease-in-out infinite}@keyframes sabob{50%{transform:scale(1.025,.965)}}
+.sa.breathe{animation:sabob 3.6s ease-in-out infinite}
+.sa.float{animation:safloat 3s ease-in-out infinite}@keyframes safloat{50%{transform:translateY(-16px)}}
+.sa.sway{animation:plsway 3.4s ease-in-out infinite alternate}
+.sa.rock{animation:sarock 1.4s ease-in-out infinite}@keyframes sarock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.sa.tip{animation:sarock 2s ease-in-out infinite}
+.sa.roll,.sa.spin{transform-origin:50% 50%;animation:saroll 1.7s linear infinite}@keyframes saroll{to{transform:rotate(-360deg)}}.sa.spin{animation-direction:reverse}
+.sa.shake{animation:sashake .5s linear infinite}@keyframes sashake{25%{transform:rotate(-2.500deg)}75%{transform:rotate(2.500deg)}}
+.sa.flick{animation:plflame .6s ease-in-out infinite alternate}
+.sa.flap{transform-origin:50% 50%;animation:saflap .5s ease-in-out infinite alternate}@keyframes saflap{to{transform:scaleX(.45)}}
+.sa.twk{transform-origin:50% 50%;animation:satwk 1.8s ease-in-out infinite}@keyframes satwk{50%{opacity:.45;transform:scale(.8)}}
+.sa.drift{animation:sadrift 9s ease-in-out infinite alternate}@keyframes sadrift{to{transform:translateX(34px)}}
+.sa.glide{animation:plglim 2.8s ease-in-out infinite alternate}
+.sa.rise{animation:sarise 3s ease-in-out infinite}@keyframes sarise{0%,100%{transform:translateY(10px)}50%{transform:translateY(-14px)}}
+.sa.puff{transform-origin:50% 50%;animation:sapuff 2.4s ease-out infinite}@keyframes sapuff{from{transform:scale(.6);opacity:1}to{transform:translateY(-60px) scale(1.4);opacity:0}}
+.sa.fall{animation:safall 8s linear infinite}@keyframes safall{from{transform:translateY(-60px)}to{transform:translateY(760px)}}
+.sa.rainy{animation:sarain .8s linear infinite}@keyframes sarain{from{transform:translateY(-20px);opacity:0}30%{opacity:1}to{transform:translateY(60px);opacity:0}}
+@media (orientation:portrait){#game.plfire .panel.bkk{grid-template-columns:1fr;gap:14px}#game.plfire .bkk .bkL{max-height:none}.bkT{min-height:4.2em}.bkk.ask .bkT{min-height:0}#game.plfire .bkk:has(.why) .bkL{width:62%;margin:0 auto}#game.plfire .bkR .choices{max-width:none}}
+@media (orientation:landscape) and (max-height:760px){.bkL{max-height:60vh}.bkT{font-size:24px}#game.plfire .bkR .ch{min-height:50px;font-size:20px}.bkk .why{font-size:16px}#game.plfire .bkk+.plSt{min-height:90px}}
 /* places for the other games: sky and colours come from PLP, stage sits on its own ground */
 #game.plg .panel{background:var(--pb);border-radius:28px;box-shadow:inset 0 -9px 0 var(--ps),0 14px 28px #0004;padding:12px 24px 22px;gap:9px;width:100%;z-index:4}
 #game.plg .choices{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1020px;gap:12px}
@@ -798,6 +841,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 <div id="fx"></div>
 
 <script async src="world-data.js"></script>
+<script async src="story-art.js"></script>
 <script async src="world-art.js"></script>
 <script src="map.js"></script>
 <script>
@@ -1677,11 +1721,45 @@ function wordRound(l){const[w,clue]=pick(WORDS[l-1]).split('|');let sc;do{sc=shu
     if(api.miss>=2){const j=lock.indexOf(false);if(j>=0&&lock.filter(x=>!x).length>1){const used=new Set(put.filter(p=>p>=0));const k=sc.findIndex((c,i)=>c===w[j]&&!used.has(i));put[j]=k;lock[j]=true;api.hinted()}}busy=false;draw()},700)}},250)};
    draw();this.cheat=()=>{const used=new Set();put=[...w].map(c=>{const k=sc.findIndex((x,i)=>x===c&&!used.has(i));used.add(k);return k});draw();check()}}}}
 
+const storySents=x=>(x.replace(/Mrs\. /g,'Mrs\u0001 ').match(/[^.!?]+[.!?]+['"]?\s*/g)||[x]).map(z=>z.replace(/\u0001/g,'.').trim());
+/* pictures from story-art.js; without them (or if a story has none) the old one-page round still works */
+let STA=null;function storyArt(l,s){if(!STA&&window.STORYART)try{STA=window.STORYART({art:(i,t)=>art(i,t,0),MON,tree:plTree,pine:plPine,PROPS})}catch(e){}return STA&&STA[l+':'+s.t]||null}
+let bkRead='';
 function storyRound(l){const st=gs('story');st.ptr=(st.ptr|0);if(REPLAY_PTR!=null){st._p=st.ptr;st.ptr=REPLAY_PTR}const pool=STORIES[l-1];const s=pool[Math.floor(st.ptr/3)%pool.length],qi=st.ptr%3;st.ptr++;
- const[q,...ch]=s.q[qi].split('|');
- return{q:`<div class="story"><b></b><span></span></div><div class="q" style="font-size:clamp(22px,3vw,30px)"></div>`,choices:shuffle(ch.map((w,i)=>({h:esc(w),ok:i===0,w:1}))),say:s.x+' '+q,txt:s.t+': '+q,tag:s.t,ptr:st.ptr-1,why:()=>{const ans=ch[0].toLowerCase().split(/\W+/).filter(w=>w.length>3);const sents=s.x.match(/[^.!?]+[.!?]+['"]?/g)||[s.x];const hit=sents.find(z=>ans.some(w=>z.toLowerCase().includes(w)))||sents[0];return `Look for this part of the story: <i>"${esc(hit.trim())}"</i>`},
-  place:'fire',wrap:(q,ch)=>`<div class="panel"><div id="msg"></div>${q}${ch}</div><div class="plSt"></div>`,
-  init(){const b=$('#gBody'),P=plCamp(b.querySelector('.plSt'));this.act=P.act;b.querySelector('.story b').textContent=s.t;b.querySelector('.story span').textContent=s.x;b.querySelector('.q').textContent=q}}}
+ const[q,...ch]=s.q[qi].split('|'),A=storyArt(l,s),base={say:s.x+' '+q,txt:s.t+': '+q,tag:s.t,ptr:st.ptr-1,place:'fire'};
+ if(A)return Object.assign(base,storyBook(l,s,A,qi,q,ch));
+ return Object.assign(base,{q:`<div class="story"><b></b><span></span></div><div class="q" style="font-size:clamp(22px,3vw,30px)"></div>`,choices:shuffle(ch.map((w,i)=>({h:esc(w),ok:i===0,w:1}))),why:()=>{const ans=ch[0].toLowerCase().split(/\W+/).filter(w=>w.length>3);const sents=storySents(s.x);const hit=sents.find(z=>ans.some(w=>z.toLowerCase().includes(w)))||sents[0];return `Look for this part of the story: <i>"${esc(hit)}"</i>`},
+  wrap:(q,ch)=>`<div class="panel"><div id="msg"></div>${q}${ch}</div><div class="plSt"></div>`,
+  init(){const b=$('#gBody'),P=plCamp(b.querySelector('.plSt'));this.act=P.act;b.querySelector('.story b').textContent=s.t;b.querySelector('.story span').textContent=s.x;b.querySelector('.q').textContent=q}})}
+/* a picture book: read the pages, then answer. Some questions are answered by tapping the picture.
+   The three questions of a story follow each other, so the pages open by themselves only before the first one. */
+function storyBook(l,s,A,qi,q,ch){const Q=A.q[qi],tap=!!Q.tap,sents=storySents(s.x),key=l+':'+s.t;let n=0;const pages=A.pages.map(([k])=>{const t=sents.slice(n,n+k).join(' ');n+=k;return t}),N=pages.length;
+ const T=tap?Q.tap(shuffle([0,1,2])):null,W='<svg viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',words=t=>t.split(' ').map(w=>`<span class="tw">${esc(w)}</span>`).join(' ');
+ /* pg = the open page, or -1 at the question; seen = he has read to the end */
+ let pg=bkRead===key?-1:0,seen=pg<0,done=false,tim=0,el=null,cam=null,show=tap?0:Q.p;
+ const choices=ch.map((w,i)=>({h:tap?`<i>${esc(w)}</i>`:esc(w),ok:i===0,w:1,hot:T&&T.hot[i]}));if(!tap)choices.splice(0,3,...shuffle(choices));
+ const pic=()=>pg>=0?A.pages[pg][1]():tap?T.s:A.pages[done?Q.a:show][1]();
+ const stop=()=>{clearInterval(tim);if(el)el.querySelectorAll('.tw.hl').forEach(w=>w.classList.remove('hl'))};
+ /* light up each word while Bella reads; without a recording there is no length to follow, so nothing lights up */
+ const read=()=>{stop();const line=pg>=0?pages[pg]:q,ws=[...el.querySelectorAll('.bkT .tw')];say(line,true,d=>{const len=ws.map(w=>w.textContent.length+2+(/[.!?]["']?$/.test(w.textContent)?4:0)),sum=len.reduce((a,b)=>a+b,0);let c=0;const ends=len.map(x=>(c+=x)/sum*d*1000),t0=Date.now();stop();
+   tim=setInterval(()=>{const k=ends.findIndex(e=>e>Date.now()-t0);ws.forEach((w,j)=>w.classList.toggle('hl',j===k));if(k<0||!el.isConnected)stop()},60)})};
+ const go=p=>{if(busy)return;if(p>=N){p=-1;seen=true;bkRead=key}if(p===pg)return;stop();voHush();SFX.flip();const back=p>=0&&pg>=0&&p<pg;pg=p;draw(back?-1:1)};
+ const draw=dir=>{const qn=pg<0;el.classList.toggle('ask',qn);el.classList.toggle('tap',qn&&tap);el.querySelector('.bkP').innerHTML=W+pic()+'</svg>';
+  const t=el.querySelector('.bkT');t.innerHTML=words(qn?q:pages[pg]);t.classList.toggle('sh',!qn&&pages[pg].length<75);el.querySelector('.bkH').textContent=qn&&tap&&!done?'👆 Tap the answer in the picture!':'';
+  el.querySelector('.bkD').innerHTML=pages.map((_,i)=>`<i class="${i===pg?'on':''}"></i>`).join('')+`<i class="q${qn?' on':''}">?</i>`;
+  const pv=el.querySelector('.bkPv'),nx=el.querySelector('.bkNx');pv.disabled=pg===0||done;pv.textContent=qn?'◀ Look back':'◀ Back';nx.hidden=qn;nx.textContent=pg===N-1?'Question ▶':'Next ▶';el.querySelector('.bkQ').hidden=qn||!seen||pg===N-1;
+  if(dir)plAnim(el.querySelector('.bkP svg'),[{transform:`translateX(${dir*7}%)`,opacity:.2},{transform:'none',opacity:1}],260,{easing:'ease-out'});if(!qn){voPrep(pages[pg],'en');voPrep(pages[pg+1]||q,'en')}};
+ return{q:'',choices,say:()=>pg>=0?pages[pg]:q,sayPT:()=>read(),
+  /* the help also turns the picture to the right page */
+  why:()=>{if(!tap&&!done){show=Q.a;if(pg<0)draw(1)}return `Look at this part: <i>"${esc(pages[Q.a])}"</i>`},
+  wrap:(_,c)=>`<div class="panel bkk"><div class="bkL"><div class="bkP"></div>${tap?c:''}</div><div class="bkR"><b class="bkN"></b><div id="msg"></div><div class="bkT"></div><div class="bkH"></div>${tap?'':c}<div class="bkB"><button class="tb bkPv"></button><button class="tb bkQ">Question ▶</button><button class="big bkNx"></button></div><div class="pdots bkD"></div></div></div><div class="plSt"></div>`,
+  init(){const b=$('#gBody');el=b.querySelector('.bkk');cam=plCamp(b.querySelector('.plSt'));el.querySelector('.bkN').textContent=s.t;
+   if(tap)el.querySelectorAll('.ch').forEach((c,i)=>{const[x,y,r]=choices[i].hot;c.style.cssText=`left:${(x-r)/10}%;top:${(y-r)/7.5}%;width:${r/5}%;height:${r/3.75}%`});
+   el.querySelector('.bkPv').onclick=()=>{ac();go(pg<0?N-1:pg-1)};el.querySelector('.bkNx').onclick=()=>{ac();go(pg+1)};el.querySelector('.bkQ').onclick=()=>{ac();go(N)};
+   const P=el.querySelector('.bkP');let x0=null;P.addEventListener('pointerdown',e=>{x0=e.clientX});P.addEventListener('pointerup',e=>{if(x0==null||pg<0)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60){if(dx<0)go(pg+1);else if(pg)go(pg-1);return}
+    const c=e.target.closest&&e.target.closest('.stc');if(c){ac();SFX0.tap();plAnim(c,[{transform:'none'},{transform:'translateY(-46px)',offset:.4},{transform:'none'}],420,{easing:'ease-out'})}});
+   /* a right answer turns the picture to the page that shows it */
+   this.act=(c,ok,hit,free)=>{stop();cam.act(c,ok,()=>{if(ok&&!tap){done=true;draw(1)}hit()},free)};draw(0)}}}
 
 function matchRound(l){const MODES=l<=5?['rhy','opp']:l==6?['rhy','opp','syn']:l==7?['syn','hom','opp']:['hom','cmp','syn'];const mode=MODES[(gs('match').solved|0)%MODES.length];const src={rhy:RHYME,opp:OPPO,syn:SYNO,hom:HOMO,cmp:COMPW}[mode];const pool=l<=2?src[0]:l==3?[...src[0],...src[1]]:l<=5?src[1]:src[src.length-1];const n=[3,4,4,5,5,6,6,6][l-1];
  const pairs=shuffle(pool).slice(0,n);const left=shuffle(pairs.map((p,i)=>({w:p[0],i}))),right=shuffle(pairs.map((p,i)=>({w:p[1],i})));
@@ -1700,7 +1778,7 @@ function matchRound(l){const MODES=l<=5?['rhy','opp']:l==6?['rhy','opp','syn']:l
 let G=null,R=null,miss=0,usedHint=false,busy=false,REPLAY_PTR=null;
 const api={win:()=>win(),setMiss:n=>{miss=n},lose:(g)=>lose(g),get miss(){return miss},hinted:()=>{usedHint=true}};
 function openGame(k){if(limitHit()){rest();return}if(GKEY[k].kind==='hunt')startGame(k);else evAsk(()=>startGame(k))}
-function startGame(k){G=GKEY[k];show('game');$('#gTitle').textContent=G.name;drawBuddy();nextRound();setTimeout(()=>buddySay(pick(['Let\'s play!','I am ready!','You can do it!'])),400)}
+function startGame(k){G=GKEY[k];bkRead='';show('game');$('#gTitle').textContent=G.name;drawBuddy();nextRound();setTimeout(()=>buddySay(pick(['Let\'s play!','I am ready!','You can do it!'])),400)}
 function mbar(st){const h=(st.hist||[]).slice(-5);return `<span class="pbar" style="display:inline-flex;vertical-align:middle">${Array.from({length:5},(_,i)=>`<i class="${h[i]==null?'':h[i]?'on':'off'}"></i>`).join('')}</span>`}
 function drawHead(){drawPow();evPill();const st=gs(G.key);$('#gLevel').innerHTML=`${ADV?`<b style="color:var(--add)">${ADV.kind==='visit'?'Visitor challenge':ADV.kind==='quest'?'Team quest':ADV.kind==='grand'?(ADV.boss?'⚡ Boss challenge':'Grand Quest'):'Adventure'} ${Math.min(ADV.n||12,ADV.q+1)} of ${ADV.n||12}</b> · `:''}Level ${st.lvl} of ${G.max}${R&&R.review?` · <span style="color:var(--add)">${R.review=='place'?'Warm-up check':R.review=='again'?'Try again':'Review'} (level ${R.lvl})</span>`:''} &nbsp;${mbar(st)}`}
 function makeRound(g,l,seed,replay,ptr){RNGF=rng(seed);REPLAY=replay;REPLAY_PTR=ptr==null?null:ptr;let r;try{r=g.make(l)}finally{RNGF=Math.random;REPLAY=false;if(REPLAY_PTR!=null){const st=gs('story');st.ptr=st._p;delete st._p}REPLAY_PTR=null}return r}
@@ -3319,7 +3397,7 @@ function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-
 /* =============== start =============== */
 const sky=$('#sky');for(let j=0;j<50;j++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
 addEventListener('resize',()=>{if(R&&R.redraw&&$('#game').classList.contains('on'))R.redraw()});
-window.__game={evoS,evOpen,evShow,evDue,evGain,evPts,evLook,evArt,EVID,EVP,get MAP(){return MAP},voPlan,geoLines,geoMark,advGames,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
+window.__game={evoS,evOpen,evShow,evDue,evGain,evPts,evLook,evArt,EVID,EVP,STORIES,storyArt,storySents,get MAP(){return MAP},voPlan,geoLines,geoMark,advGames,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
 drawHome();drawCoins();if(evDue()!=null)evShow(evDue());
 }
 </script>

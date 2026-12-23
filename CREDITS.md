@@ -21,3 +21,11 @@ The clips in `sfx/` were cut, mixed and pitched from these sources.
 - Swooshes, impacts, pop, bell and scratch (splash, whoosh, flip, flare, clunk, pop, ding, zap): samples from [Sonic Pi](https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples), all CC0
 
 The `buzz` clip was made for this game.
+
+# World games credits
+
+`world-data.js` is made by `tools/build-world-data.mjs` from:
+
+- Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT license.
+- Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain) through [world-atlas](https://github.com/topojson/world-atlas), ISC license.
+- Country names and continents: [countries-list](https://github.com/annexare/Countries) and [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries), both MIT license.

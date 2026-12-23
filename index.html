@@ -538,10 +538,10 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 #gcB{flex:1;width:100%;max-width:900px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 #gcB .panel{flex:none}.gdots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.gdots i{width:18px;height:18px;border-radius:50%;background:#ffffff40}.gdots i.y{background:var(--add)}.gdots i.n{background:#fff}
 .gtrip{flex:none;background:#fff;color:var(--dark);border-radius:22px;padding:12px 18px;font-size:22px}
-.gcs{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gcs .gcard{min-height:128px}
+.gcs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.gcs .gcard{min-height:112px}.gcs #gBook{grid-column:span 2}
 .gwt img{width:min(104px,100%);aspect-ratio:4/3;object-fit:cover;border-radius:7px;box-shadow:0 0 0 2px #0002}.gwt .ss{display:flex;gap:4px}.gwt .gstp{width:46px;height:46px}
 .gpgr{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.gpgr>img{width:min(230px,40vw);border-radius:12px;box-shadow:0 0 0 2px #0002,0 8px 18px #0003}
-#geoPg .gst{flex:none;height:min(34vh,300px)}
+#geoPg .gst{flex:none;height:min(27vh,250px)}
 #geoPg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:21px}#geoPg dt{opacity:.7}#geoPg dd{margin:0;font-weight:800}
 @media (max-width:700px){.gcs{grid-template-columns:1fr 1fr}}
 #game.plgeo .choices.c6{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}.choices.c6 .gfl{height:auto;width:100%}
@@ -550,6 +550,22 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 #geobook .wgrid{grid-template-columns:repeat(8,minmax(0,1fr))}#geobook .wt b{font-size:clamp(14px,1.55vw,19px);line-height:1.1;min-height:2.2em;display:grid;place-items:center}
 @media (orientation:portrait),(max-width:900px){#game.plgeo .choices.c6{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}#geobook .wgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#geobook .wt b{font-size:19px}}
 @media (orientation:portrait){#geoB,#game.plgeo #gBody{justify-content:center}.gst.wv{max-height:74vw}}
+.gov{position:absolute;left:50%;top:10px;translate:-50% 0;z-index:4;background:#fff;border-radius:20px;padding:8px;box-shadow:0 10px 24px #0006;transform-origin:0 0;transition:left .5s,translate .5s,scale .5s,opacity .3s}
+.gov.pic{aspect-ratio:4/3}.gov.sm{pointer-events:none}.gov.lt{left:10px;translate:0 0;scale:.42}.gov.rt{left:calc(100% - 10px);translate:-100% 0;scale:.42;transform-origin:100% 0}.gov.gone{opacity:0;pointer-events:none}
+.glmk{display:block;width:100%;height:100%;border-radius:13px;overflow:hidden}
+.gov.cl{width:min(720px,calc(100% - 20px));display:flex;flex-direction:column;gap:.2em;padding:8px 12px}.gov.cl button{display:flex;align-items:center;gap:.6em;text-align:left;font-size:inherit;line-height:1.2;color:var(--dark);background:none;padding:.22em 0}.gov.cl .ge{flex:none;width:2em;text-align:center;font-size:1.25em}.gov.cl .ge img{width:100%;border-radius:4px;box-shadow:0 0 0 1px #0003}.gov.cl .ge.no{width:1.6em;height:1.6em;line-height:1.7em;font-size:1em;border-radius:50%;background:#1d9bb0;color:#fff;font-weight:800}
+.greal{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:13px;opacity:0;transition:opacity .35s;pointer-events:none}.gov.real .greal{opacity:1}
+.gov [data-z]{cursor:pointer;fill:currentColor}.gov [data-z].dim{stroke:#fff;stroke-width:1.5}.gov [data-z].help{animation:gask2 .6s ease-in-out infinite alternate}@keyframes gask2{to{opacity:.45}}
+.gpots{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding-bottom:8px}.gpot{display:grid;justify-items:center;gap:3px;background:#fff;color:var(--dark);border-radius:20px;padding:8px 8px 6px;min-width:88px;font-size:16px;font-weight:800;line-height:1;box-shadow:0 5px 0 #b9c0e8}.gpot[hidden]{display:none}
+.gpot i{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 2px #0003,inset 0 -7px 0 #0002;display:grid;place-items:center;font-style:normal;font-size:30px}.gpot.on{outline:5px solid var(--add);transform:translateY(-5px)}.gpot.help{animation:glow 1s infinite}
+#game.plgeo .choices .ch.word{display:flex;align-items:center;justify-content:center;gap:12px}#game.plgeo .gst .plA{z-index:5}.gcn{display:block}.gfs{display:block;height:clamp(40px,7vh,64px);aspect-ratio:4/3;object-fit:cover;flex:none;border-radius:6px;box-shadow:0 0 0 2px #0002;pointer-events:none}
+#game.plgeo .choices.w6{grid-template-columns:repeat(3,minmax(0,1fr))}#game.plgeo .choices .ch.word{font-size:clamp(19px,2.3vw,26px);min-height:72px;line-height:1.1}
+.choices.lmks .ch{padding:7px;min-height:0;position:relative}#game.plgeo .choices.lmks .glmk{width:auto;max-width:100%;height:clamp(84px,16vh,140px);aspect-ratio:4/3;pointer-events:none}
+.gsr{display:flex;gap:6px}.glr{display:flex;gap:18px;align-items:center;font-size:21px}.glr .glmk{width:min(210px,34%);height:auto;aspect-ratio:4/3;flex:none}
+.gwt .ss{flex-wrap:nowrap;justify-content:center;gap:2px}.gwt .gstp{width:min(44px,24%);height:auto;aspect-ratio:1}
+@media (orientation:portrait){#game.plgeo .choices.lmks{grid-template-columns:1fr 1fr;max-width:560px}#game.plgeo .choices.c4:not(.flags):not(.lmks){grid-template-columns:1fr 1fr}}
+@media (orientation:landscape) and (max-height:760px){.gcs .gcard{min-height:92px;padding-top:8px;padding-bottom:8px}#geoB .gst{min-height:150px}#geoPg .gst{height:20vh}.gpgr>img{width:150px}.glr .glmk{width:150px}}
+@media (max-width:700px){.gcs{grid-template-columns:1fr 1fr}.gcs #gBook{grid-column:span 2}}
 /* growing critters */
 .evb{position:relative;display:block;height:24px;border-radius:999px;background:#0b123680;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff40}
 .evb i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(#a6ec6a,#58b83a);transition:width .7s cubic-bezier(.3,1.4,.5,1)}
@@ -602,7 +618,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
   <div class="top"><button class="icon" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg></button><div class="ttl"><h2>Pick a game</h2></div><div class="coins" data-coins></div></div>
   <div class="scroll"><h3>Math games</h3><div class="ggrid" id="gMath"></div><h3>Reading games</h3><div class="ggrid" id="gRead"></div>
     <h3>Português</h3><button class="gwide" data-go="pt" style="background:#2f9e44"><span class="gi">🇧🇷</span><span><b>Learn Portuguese words</b><small id="mPt"></small></span><i>▶</i></button>
-    <h3>World</h3><button class="gwide" data-go="geo" style="background:#1d9bb0"><span class="gi">🌍</span><span><b>Flags, maps and countries</b><small id="mGeo"></small></span><i>▶</i></button></div>
+    <h3>World</h3><button class="gwide" data-go="geo" style="background:#1d9bb0"><span class="gi">🌍</span><span><b>Flags, maps, capitals and landmarks</b><small id="mGeo"></small></span><i>▶</i></button></div>
 </section>
 
 <section class="screen" id="game">
@@ -789,6 +805,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 <div id="fx"></div>
 
 <script async src="world-data.js"></script>
+<script async src="world-art.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -2466,7 +2483,7 @@ const TALK=['Tell a grown-up how you solved the last question.','Find 3 round th
 let ADV=null;
 function advGames(){const now=Date.now();const sc=GAMES.map(g=>{const ss=S.stats[g.key]||{};let n=0,f=0;Object.values(ss).forEach(s=>{n+=s.n;f+=s.first});const due=(S.due||[]).filter(d=>d.g===g.key&&d.at<=now).length;
   return{k:g.key,kind:g.kind,w:(n>=3?1-f/n:.25)+Math.min(due,3)*.2+Math.random()*.3}}).sort((a,b)=>b.w-a.w);
- const out=[sc[0]];out.push(sc.find(x=>x.kind!==sc[0].kind));out.push(sc.find(x=>!out.includes(x)));const o=out.map(x=>x.k),pg=ptOpen().filter(k=>k!=='ps'&&k!=='pm');if(pg.length&&Math.random()<.5)o[2]=pg[Math.floor(Math.random()*pg.length)];if(ownedIds().length>=3&&Math.random()<1/3)o[1]='hc';return shuffle(o)}
+ const out=[sc[0]];out.push(sc.find(x=>x.kind!==sc[0].kind));out.push(sc.find(x=>!out.includes(x)));const o=out.map(x=>x.k),pg=ptOpen().filter(k=>k!=='ps'&&k!=='pm');const ex=[];if(pg.length&&Math.random()<.5)ex.push(pg[Math.floor(Math.random()*pg.length)]);if(geoS().ck&&window.WORLD&&window.WORLDART&&Math.random()<.5)ex.push(GEOG[Math.floor(Math.random()*GEOG.length)].key);if(ex.length)o[2]=ex[Math.floor(Math.random()*ex.length)];if(ownedIds().length>=3&&Math.random()<1/3)o[1]='hc';return shuffle(o)}
 const advDone=()=>day().adv>0;
 function limitHit(){return S.limit>0&&day().sec>=(S.limit+(day().extra|0))*60}
 function rest(){$('#restT').textContent=`You played ${Math.round(day().sec/60)} minutes today.`;const b=buddyId();$('#restArt').innerHTML=b!=null?art(b,tierOf(S.owned[b])):'';$('#restOv').classList.add('on');say('Time for a rest! See you tomorrow.')}
@@ -2927,7 +2944,7 @@ function drawParent(){$$('#ptabs button').forEach(b=>b.classList.toggle('on',b.d
 $$('#ptabs button').forEach(b=>b.onclick=()=>{ptab=b.dataset.t;resetArm=false;drawParent()});
 $('#parentClose').onclick=()=>{$('#parentOv').classList.remove('on');refresh()};
 
-/* =============== World: countries, flags and the map (shapes and flags are in world-data.js) =============== */
+/* =============== World: countries, flags and the map (shapes and flags are in world-data.js, landmark pictures in world-art.js) =============== */
 const GN=Object.fromEntries('us:the United States;br:Brazil;ca:Canada;mx:Mexico;fr:France;it:Italy;jp:Japan;eg:Egypt;gb:the United Kingdom;es:Spain;pt:Portugal;de:Germany;gr:Greece;nl:the Netherlands;ie:Ireland;ch:Switzerland;ar:Argentina;pe:Peru;cl:Chile;co:Colombia;cu:Cuba;jm:Jamaica;cr:Costa Rica;ec:Ecuador;cn:China;in:India;kr:South Korea;th:Thailand;vn:Vietnam;np:Nepal;tr:Turkey;ae:the United Arab Emirates;ke:Kenya;ma:Morocco;ng:Nigeria;gh:Ghana;et:Ethiopia;mg:Madagascar;za:South Africa;tz:Tanzania;au:Australia;nz:New Zealand;fj:Fiji;is:Iceland;no:Norway;se:Sweden;dk:Denmark;fi:Finland'.split(';').map(x=>x.split(':')));
 const gArtl=n=>(/^(Bahamas|Central African|Comoros|Democratic|Dominican|Falkland|Faroe|French Southern|Gambia|Isle of|Philippines|Republic|Solomon)/.test(n)?'the ':'')+n;
 const gThe=k=>GN[k],gNm=k=>GN[k].replace(/^the /,''),gCap=s=>s[0].toUpperCase()+s.slice(1);
@@ -2947,27 +2964,64 @@ de|Berlin|eu|three stripes: black, red and gold|Gummy bears were invented here.
 gr|Athens|eu|blue and white stripes, with a white cross in the corner|The first Olympic Games were held here.
 nl|Amsterdam|eu|three flat stripes: red, white and blue|There are more bikes than people here.
 ie|Dublin|eu|three tall stripes: green, white and orange|It is so green that people call it the Emerald Isle.
-ch|Bern|eu|red, with a white cross in the middle|Tall snowy mountains called the Alps cover much of it.`.split('\n').map(x=>{const[k,cap,ct,flag,fact]=x.split('|');return[k,{cap,ct,flag,fact}]}));
+ch|Bern|eu|red, with a white cross in the middle|Tall snowy mountains called the Alps cover much of it.
+ar|Buenos Aires|sa|light blue and white stripes, with a yellow sun in the middle|The tallest mountain in the Americas, Aconcagua, is here.
+pe|Lima|sa|three tall stripes: red, white and red|Thousands of kinds of potatoes grow here.
+cl|Santiago|sa|white and red, with a white star on a blue corner|The Atacama Desert here is one of the driest places on Earth.
+co|Bogotá|sa|a big yellow stripe, then blue, then red|It has more kinds of birds than any other country.
+cu|Havana|na|blue and white stripes, with a white star on a red triangle|The smallest bird in the world, the bee hummingbird, lives here.
+jm|Kingston|na|a yellow X, with green and black triangles|Usain Bolt, the fastest runner ever, comes from here.
+cr|San José|na|blue, white and red stripes, with the red one in the middle|Toucans, monkeys and tiny red frogs live in its rainforests.
+ec|Quito|sa|yellow, blue and red, with a big bird on top of a shield|You can stand on the equator, the middle line of the Earth, here.
+cn|Beijing|as|red, with five yellow stars|Paper, kites and fireworks were invented here.
+in|New Delhi|as|orange, white and green stripes, with a blue wheel in the middle|The game of chess began here long ago.
+kr|Seoul|as|white, with a red and blue circle and black lines around it|The sport taekwondo, with its high kicks, comes from here.
+th|Bangkok|as|red, white and blue stripes, with the blue one in the middle|Some markets here float on the water, and people shop from boats.
+vn|Hanoi|as|red, with one big yellow star|The biggest cave in the world is here.
+np|Kathmandu|as|two red triangles with a blue edge, a moon and a sun|Its flag is the only country flag that is not a square or a rectangle.
+tr|Ankara|as|red, with a white moon and a white star|Tulips grew here before they went to the Netherlands.
+ae|Abu Dhabi|as|green, white and black stripes, with a red bar on the side|It is made of seven parts called emirates.
+ke|Nairobi|af|black, red and green, with a shield and two spears|Lions, elephants and giraffes roam in its parks.
+ma|Rabat|af|red, with a green star in the middle|Part of the Sahara, a giant sandy desert, is here.
+ng|Abuja|af|three tall stripes: green, white and green|People here speak hundreds of different languages.
+gh|Accra|af|red, yellow and green stripes, with a black star|Lake Volta here is one of the biggest lakes ever made by people.
+et|Addis Ababa|af|green, yellow and red, with a star on a blue circle|The calendar here has thirteen months.
+mg|Antananarivo|af|a white bar on the side, with red on top of green|About half of all the kinds of chameleons in the world live here.
+za|Pretoria|af|six colors, with a green shape like a letter Y on its side|It has three capital cities: Pretoria, Cape Town and Bloemfontein.
+tz|Dodoma|af|green and blue, with a black and yellow stripe going up across it|Giant herds of zebras and wildebeest cross the Serengeti here.
+au|Canberra|oc|blue, with white stars and a small British flag in the corner|The Great Barrier Reef, the biggest coral reef in the world, is here.
+nz|Wellington|oc|blue, with four red stars and a small British flag in the corner|The kiwi, a round bird that cannot fly, lives here.
+fj|Suva|oc|light blue, with a shield and a small British flag in the corner|Bright fish swim in the coral reefs all around it.
+is|Reykjavik|eu|blue, with a red cross that has a white edge|In the middle of summer, it hardly gets dark at night.
+no|Oslo|eu|red, with a blue cross that has a white edge|In the far north, the sun does not set for weeks in summer.
+se|Stockholm|eu|blue, with a yellow cross|There is a hotel here made of ice and snow.
+dk|Copenhagen|eu|red, with a white cross|The man who wrote The Little Mermaid came from here.
+fi|Helsinki|eu|white, with a blue cross|You can visit Santa Claus in his village here.`.split('\n').map(x=>{const[k,cap,ct,flag,fact]=x.split('|');return[k,{cap,ct,flag,fact}]}));
 const GCT={na:['North America',255,92],sa:['South America',352,282],eu:['Europe',528,66],as:['Asia',735,112],af:['Africa',545,212],oc:['Oceania',856,325]};
-const GTR=[{n:'First Stops',c:'us br ca mx fr it jp eg'},{n:'Europe',c:'gb es pt de gr nl ie ch'},{n:'The Americas'},{n:'Asia'},{n:'Africa'},{n:'Far North and Far South'}].map(t=>({n:t.n,c:t.c?t.c.split(' '):null}));
-const GMAX=GTR.filter(t=>t.c).length;
+const GTR=[{n:'First Stops',c:'us br ca mx fr it jp eg'},{n:'Europe',c:'gb es pt de gr nl ie ch'},{n:'The Americas',c:'ar pe cl co cu jm cr ec'},{n:'Asia',c:'cn in kr th vn np tr ae'},{n:'Africa',c:'ke ma ng gh et mg za tz'},{n:'Far North and Far South',c:'au nz fj is no se dk fi'}].map(t=>({n:t.n,c:t.c.split(' ')}));
+const GMAX=GTR.length;
 /* flags that are easy to mix up */
-const GSIM={us:'gb fr nl',br:'pt jm tz',ca:'ch pe jp dk',mx:'it ie ng',fr:'nl it ie th',it:'ie mx fr ng',jp:'ch ca pe',eg:'nl de th',gb:'us au nz fj',es:'de pt co',pt:'es it ma br',de:'es eg gh co',gr:'gb us ar cu',nl:'fr th cr eg',ie:'it fr ng mx',ch:'dk ca jp no'};
+const GSIM={us:'gb fr nl',br:'pt jm tz',ca:'ch pe jp dk',mx:'it ie ng',fr:'nl it ie th',it:'ie mx fr ng',jp:'ch ca pe',eg:'nl de th',gb:'us au nz fj',es:'de pt co',pt:'es it ma br',de:'es eg gh co',gr:'gb us ar cu',nl:'fr th cr eg',ie:'it fr ng mx',ch:'dk ca jp no',
+ ar:'gr fi cr es',pe:'ca jp ng dk',cl:'us cu pe cr',co:'ec de es et',cu:'us cl cr za',jm:'za tz br gh',cr:'th nl us cu',ec:'co de es et',cn:'vn tr ma ch',in:'ie it ng ae',kr:'jp cl fi np',th:'cr nl fr gb',vn:'cn ma tr ch',np:'gb ch tr kr',tr:'cn vn ma ch',ae:'ke mg it eg',ke:'ae gh tz za',ma:'vn tr cn pt',ng:'ie it pe in',gh:'et ec jm de',et:'gh co ec ke',mg:'ae it pe in',za:'jm ke tz gh',tz:'jm za ke br',au:'nz fj gb us',nz:'au fj gb us',fj:'au nz gb us',is:'no gb fi dk',no:'is dk gb fi',se:'fi is no gr',dk:'ch no fi ca',fi:'se dk is gr'};
+const gSpoken=t=>t.replace('Washington, D.C.','Washington D C');
 /* one critter for each finished trip. All six are listed now so their numbers never change. */
 const GAB=MON.length;
 [['Globbit',8,'topstar','','flew around the world and came back smiling.'],['Castellop',2,'cape','#4057c8','sleeps in a different castle every night.'],['Llamaroo',0,'scarf','#e5484d','hums while it climbs tall mountains.'],['Lanternix',1,'bandana','#ffd23f','lights the way at night.'],['Baobabble',4,'flowers','#ff9f1c','tells stories under a giant tree.'],['Fjordling',5,'beanie','#2b8fd0','slides from icebergs into the sea.']]
  .forEach(([name,t,a,c,f],i)=>{const T=TYPES[t];MON.push({id:GAB+i,name,t,rar:3,pal:(i+1)%3,top:['cape','bandana'].includes(a)?T.tops[0]:'',tail:T.tails[0]||'',body:[[38,35],[40,32],[36,34]][i%3],eye:[0,1,3,1,0,4][i],mouth:(i+1)%4,pat:i%2,belly:1,acc:(ACC[a]||'').replace(/="C"/g,`="${c}"`),accB:ACCB[a]||'',fact:`${name} ${f}`,sp:'g'})});
 const geoBookHTML=card=>{const M=MON.slice(GAB,GAB+GMAX);return `<h3 style="grid-column:1/-1;margin:6px 0 0">World travelers ${M.filter(m=>S.owned[m.id]).length}/${M.length}</h3>`+M.map((m,i)=>card(m,'World trip '+(i+1))).join('')};
 
-/* what Max knows. c[country][skill] = {r: right first tries, d: days with one, m: misses, due}. Skills: f flag, m map */
+/* what Max knows. c[country][skill] = {r: right first tries, d: days with one, m: misses, due}. Skills: f flag, m map, c capital, l landmark, q clues (no stamp) */
+const GSK=k=>GLM[k]?['f','m','c','l']:['f','m','c'],GSN={f:'Flag',m:'Map',c:'Capital',l:'Landmark'},GALL=GTR.flatMap(t=>t.c);
+const geoCount=ks=>ks.reduce((a,k)=>a+GSK(k).filter(s=>geoTier(k,s)).length,0),geoSlots=ks=>ks.reduce((a,k)=>a+GSK(k).length,0);
 function geoS(){const g=S.geo=S.geo||{};g.c=g.c||{};g.t=g.t||1;g.tb=g.tb||[];g.na=g.na||[];g.q=g.q||{};return g}
 const geoC=(k,s)=>{const g=geoS(),c=g.c[k]=g.c[k]||{};return c[s]=c[s]||{r:0,d:[],m:0}};
 const geoGet=(k,s)=>(geoS().c[k]||{})[s]||{r:0,d:[],m:0};
 const geoTier=(k,s)=>{const n=geoGet(k,s).d.length;return n>=3?2:n?1:0};
 const geoKnown=k=>geoTier(k,'f')>0&&geoTier(k,'m')>0;
-const geoStamps=()=>GTR.slice(0,GMAX).flatMap(t=>t.c).reduce((a,k)=>a+(geoTier(k,'f')?1:0)+(geoTier(k,'m')?1:0),0);
+const geoStamps=()=>geoCount(GALL);
 const geoOpen=()=>GTR.slice(0,Math.min(GMAX,geoS().t)).flatMap(t=>t.c);
-const geoGold=t=>t.c.every(k=>geoTier(k,'f')===2&&geoTier(k,'m')===2);
+/* a trip is finished when every stamp in it is there. Gold is extra */
+const geoDone=t=>t.c.every(k=>GSK(k).every(s=>geoTier(k,s)));
 let geoLast=[];
 function geoPick(s,f){const g=geoS(),now=Date.now(),pool=geoOpen().filter(k=>!f||f(k)),nw=GTR[Math.min(GMAX,g.t)-1].c;
  const w=pool.map(k=>{if(geoLast.includes(k))return .02;const x=geoGet(k,s);let v=x.d.length>=3?1:x.r?3:4;if(x.due&&x.due<=now)v=9;else if(nw.includes(k)&&x.d.length<3)v+=2;return v});
@@ -2976,9 +3030,12 @@ function geoPick(s,f){const g=geoS(),now=Date.now(),pool=geoOpen().filter(k=>!f|
 function geoMark(k,s,first){const x=geoC(k,s),d=dkey(),was=geoTier(k,s);if(first){x.r++;if(!x.d.includes(d)&&x.d.length<3)x.d.push(d);if(x.due&&x.due<=Date.now())delete x.due}else{x.m++;const t=new Date();t.setHours(24,0,0,0);x.due=+t}
  geoTrips();const n=geoTier(k,s);return n>was?n:0}
 function geoTrips(){const g=geoS();while(g.t<GMAX&&GTR[g.t-1].c.filter(geoKnown).length>=4){g.t++;const n=g.t;setTimeout(()=>{toast(`New trip! ${GTR[n-1].n}`);SFX.fanfare()},1100)}
- GTR.slice(0,GMAX).forEach((t,i)=>{if(g.tb.includes(i)||!geoGold(t))return;g.tb.push(i);S.coins+=25;addLP(5);const id=GAB+i;S.owned[id]=(S.owned[id]|0)+1;g.na.push(id);setTimeout(()=>{toast(`Trip ${i+1} done! +25 coins and a new critter!`);confetti(60)},1500)})}
-function geoStamp(s,tier){const c=tier===2?'#c98a00':tier?(s==='f'?'#d2335c':'#2468b8'):'#b3b9d1',i=s==='f'?'<path d="M36 74V28M37 30h32l-8 11 8 11H37z" stroke-width="5" stroke-linejoin="round"/>':'<path d="M50 78C38 62 32 54 32 44a18 18 0 0 1 36 0c0 10-6 18-18 34z" stroke-width="5"/><circle cx="50" cy="44" r="6" stroke-width="5"/>';
- return `<svg class="gstp" viewBox="0 0 100 100" role="img" aria-label="${s==='f'?'Flag':'Map'} stamp: ${['not yet','stamped','gold'][tier]}"><circle cx="50" cy="50" r="46" fill="${tier===2?'#ffe27a':tier?'#fff':'none'}" stroke="${c}" stroke-width="5" ${tier?'':'stroke-dasharray="7 8"'}/>${tier?`<circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="2"/>`:''}<g fill="none" stroke="${c}" stroke-linecap="round">${i}</g></svg>`}
+ GTR.slice(0,GMAX).forEach((t,i)=>{if(g.tb.includes(i)||!geoDone(t))return;g.tb.push(i);S.coins+=25;addLP(5);const id=GAB+i;S.owned[id]=(S.owned[id]|0)+1;g.na.push(id);setTimeout(()=>{toast(`Trip ${i+1} done! +25 coins and a new critter!`);confetti(60)},1500)})}
+const GSI={f:['#d2335c','<path d="M36 74V28M37 30h32l-8 11 8 11H37z" stroke-width="5" stroke-linejoin="round"/>'],m:['#2468b8','<path d="M50 78C38 62 32 54 32 44a18 18 0 0 1 36 0c0 10-6 18-18 34z" stroke-width="5"/><circle cx="50" cy="44" r="6" stroke-width="5"/>'],
+ c:['#7a45c4','<path d="M50 26l7.500 15.500 17 2.300-12.400 11.900 3 16.900L50 64.500l-15.100 8.100 3-16.900-12.400-11.900 17-2.300z" stroke-width="5" stroke-linejoin="round"/>'],l:['#1d8a56','<path d="M28 74h44M32 66h36M28 42l22-15 22 15zM36 44v20M50 44v20M64 44v20" stroke-width="5" stroke-linejoin="round"/>']};
+function geoStamp(s,tier){const c=tier===2?'#c98a00':tier?GSI[s][0]:'#b3b9d1';
+ return `<svg class="gstp" viewBox="0 0 100 100" role="img" aria-label="${GSN[s]} stamp: ${['not yet','stamped','gold'][tier]}"><circle cx="50" cy="50" r="46" fill="${tier===2?'#ffe27a':tier?'#fff':'none'}" stroke="${c}" stroke-width="5" ${tier?'':'stroke-dasharray="7 8"'}/>${tier?`<circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="2"/>`:''}<g fill="none" stroke="${c}" stroke-linecap="round">${GSI[s][1]}</g></svg>`}
+const geoStampRow=k=>GSK(k).map(s=>geoStamp(s,geoTier(k,s))).join('');
 const gFlag=(k,c='gfl')=>`<img class="${c}" src="${WORLD.flags[k]}" alt="" draggable="false">`;
 
 /* ---- the map. One svg is built once and moved to wherever it is needed ---- */
@@ -2986,10 +3043,10 @@ let gMap=null;
 function geoMap(){if(!gMap){const d=document.createElement('div');d.innerHTML=`<svg class="gmap" aria-hidden="true">${WORLD.land.map(([k,c,p])=>`<path class="${c}" data-k="${k}" data-c="${c}" d="${p}"/>`).join('')}</svg>`;gMap=d.firstChild}
  gMap.classList.remove('soft');gMap.querySelectorAll('.hl,.bad,.ask').forEach(e=>e.classList.remove('hl','bad','ask'));return gMap}
 const gPath=k=>gMap.querySelector(`[data-k="${k}"]`);
-const GWV=[95,4,875,412];
+const GWV=[95,4,892,418];
 /* a window that shows some countries with room around them */
 function geoFit(ks,px=70,py=46,mw=190){const P=ks.map(k=>WORLD.pos[k]);let x0=Math.min(...P.map(p=>p.x))-px,x1=Math.max(...P.map(p=>p.x))+px,y0=Math.min(...P.map(p=>p.y))-py,y1=Math.max(...P.map(p=>p.y))+py*.6;if(x1-x0<mw){const c=(x0+x1)/2;x0=c-mw/2;x1=c+mw/2}return[x0,y0,x1-x0,y1-y0]}
-function geoAround(k){const p=WORLD.pos[k],[a,b,c,d]=p.b,w=Math.max(170,(c-a)*2.2),h=Math.max(92,(d-b)*1.7);return[(a+c)/2-w/2,(b+d)/2-h/2,w,h]}
+function geoAround(k){const p=WORLD.pos[k],[a,b,c,d]=p.b,tiny=c-a<14&&d-b<14,w=Math.max(tiny?110:170,(c-a)*2.2),h=Math.max(tiny?60:92,(d-b)*1.7);return[(a+c)/2-w/2,(b+d)/2-h/2,w,h]}
 const GPL='<svg class="gpl" viewBox="0 0 132 62"><path d="M8 16 28 34 12 44 2 30z" fill="#c9363f"/><path d="M10 34Q50 24 104 28q20 3 20 14T100 58H48Q22 54 10 34z" fill="#f04f55"/><path d="M14 38q40 12 108 6-3 14-22 14H48Q24 54 14 38z" fill="#c9363f"/><path d="M44 44h42l-14 12H34z" fill="#ffd23f"/><ellipse cx="126" cy="42" rx="4" ry="19" fill="#fff" opacity=".8"/><circle cx="125" cy="42" r="5" fill="#ffd23f"/></svg>';
 /* o: view [x,y,w,h], home (country the plane waits at, or none for the corner), soft, over(D) to add things on each draw */
 function geoStage(st,o){let D=null;st.classList.toggle('wv',o.view===GWV);st.innerHTML='<div class="gsea"></div>';const m=geoMap();if(o.soft)m.classList.add('soft');st.firstChild.appendChild(m);
@@ -3006,14 +3063,14 @@ function geoStage(st,o){let D=null;st.classList.toggle('wv',o.view===GWV);st.inn
    plWait(ms+40,()=>{const p=gPath(k);if(p){p.classList.remove('ask','bad');p.classList.add('hl');p.parentNode.appendChild(p)}api2.pin(k);plBurst(st,cx,cy,12,plSvg(PLEL[7]),{up:1,s:22,r:100});plJoy(A,2);geoS().at=k;done()})}};
  return api2}
 /* what every answer ends with: where it is, a fact after a miss, and any new stamp */
-function geoEnd(me,st,k,s){me.hold=true;let got=0;me.onWin=m=>{const g=geoS(),d=dkey();g.q[d]=(g.q[d]|0)+1;const old=dkey(new Date(Date.now()-20*864e5));Object.keys(g.q).forEach(x=>{if(x<old)delete g.q[x]});got=geoMark(k,s,m===0);me._m=m};
- me.after=()=>{const w=document.querySelector('#gBody .why');if(w)w.remove();const i=GI[k],m=me._m,line=`${gCap(gThe(k))} is in ${GCT[i.ct][0]}.`,c=document.createElement('div');c.className='gcard2';
-  c.innerHTML=`${gFlag(k,'')}<div><b>${esc(line)}</b>${m?`<br>${esc(i.fact)}`:got?`<br>${got===2?'Your stamp turned gold!':'New passport stamp!'}`:''}</div>${got&&!m?geoStamp(s,got):''}${m?'<button class="big">Next</button>':''}`;
+function geoEnd(me,st,k,s,o={}){me.hold=true;let got=0;me.onWin=m=>{const g=geoS(),d=dkey();g.q[d]=(g.q[d]|0)+1;const old=dkey(new Date(Date.now()-20*864e5));Object.keys(g.q).forEach(x=>{if(x<old)delete g.q[x]});got=geoMark(k,s,m===0);if(!GSN[s])got=0;me._m=m};
+ me.after=()=>{const w=document.querySelector('#gBody .why');if(w)w.remove();const i=GI[k],m=me._m,line=o.line||`${gCap(gThe(k))} is in ${GCT[i.ct][0]}.`,fact=o.fact||i.fact,c=document.createElement('div');c.className='gcard2';
+  c.innerHTML=`${gFlag(k,'')}<div><b>${esc(line)}</b>${m?`<br>${esc(fact)}`:got?`<br>${got===2?'Your stamp turned gold!':'New passport stamp!'}`:''}</div>${got&&!m?geoStamp(s,got):''}${m?'<button class="big">Next</button>':''}`;
   const go=()=>{if(R===me&&me.next){const n=me.next;me.next=null;n()}};
   plWait(300,()=>{if(R!==me)return;st.appendChild(c);if(got&&!m)plWait(400,()=>PLS.boom&&snd('clunk'));const b=c.querySelector('button');if(b)b.onclick=()=>{ac();SFX.tap();go()}});
   let t=m?0:setTimeout(go,got?3800:3200);
   /* when the voice is on, wait until it has finished the sentence */
-  setTimeout(()=>{if(R===me)say(m?`${line} ${i.fact}`:line,false,d=>{if(!m&&R===me){clearTimeout(t);t=setTimeout(go,Math.max(got?2500:1900,d*1000+600))}})},1300)}}
+  setTimeout(()=>{if(R===me)say(gSpoken(m?`${line} ${fact}`:line),false,d=>{if(!m&&R===me){clearTimeout(t);t=setTimeout(go,Math.max(got?2500:1900,d*1000+600))}})},1300)}}
 const gAsk=(html,spk=true)=>`<div class="panel"><div class="gask">${spk?'<button class="ptspk" id="ptSpk" aria-label="Hear it">🔊</button>':''}<span>${html}</span></div><div id="msg"></div></div>`;
 function geoSpk(t){const b=$('#gBody #ptSpk'),me=R;if(b)b.onclick=()=>{ac();say(t,true)};setTimeout(()=>{if(R===me&&!miss)say(t)},450)}
 function geoChoices(n){const c=$('#gBody .choices');c.classList.add('flags');if(n===6)c.classList.add('c6');else if(n===3)c.classList.add('c3');else c.classList.add('c4')}
@@ -3059,27 +3116,178 @@ function gwRound(l){const k=geoPick('m'),i=GI[k];
     const r=st.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,D=G2.D,b=WORLD.pos[k].b,p0=D.P(b[0],b[1]),p1=D.P(b[2],b[3]),small=Math.max(p1[0]-p0[0],p1[1]-p0[1])<70,[cx,cy]=D.C(k);
     if((t&&t.dataset.k===k)||(small&&Math.hypot(x-cx,y-cy)<44)){win1();return}if(!t)return;const id=t.dataset.k,nm=(WORLD.land.find(q=>q[0]===id)||[])[3];if(bad.has(id))return;t.classList.add('bad');if(nm)G2.label(id,nm,x,y-30);wrong(id,nm?`That is ${GN[id]||gArtl(nm)}.`:'Not there. Look again!',nm||'an island')};
    me.cheat=win1}}}
-const GEOG=[{key:'gf',name:'Flag Finder',kind:'geo',icon:'🚩',bg:'#d94f70',max:5,make:gfRound},{key:'gw',name:'Where in the World?',kind:'geo',icon:'🗺️',bg:'#1d9bb0',max:5,make:gwRound}];
+/* ---- landmarks (pictures are in world-art.js) and clues ---- */
+const GLM=Object.fromEntries(`us|the Statue of Liberty|She is green because she is made of copper, which changes color.
+br|Christ the Redeemer|This statue stands on top of a mountain in Rio de Janeiro.
+ca|the CN Tower|You can walk on a glass floor high up in this tower.
+mx|Chichén Itzá|The Maya people built this pyramid. It has 365 steps.
+fr|the Eiffel Tower|It gets a little taller on hot summer days.
+it|the Colosseum|Long ago, thousands of people came here to watch shows.
+jp|Mount Fuji|This tall mountain is a volcano.
+eg|the Pyramids of Giza|Kings of old Egypt were buried in them.
+gb|Big Ben|Big Ben is really the name of the giant bell inside.
+es|the Sagrada Família|People have been building this church for more than 140 years.
+pt|the Belém Tower|It guarded the river when explorers sailed away.
+de|the Brandenburg Gate|A statue of four horses stands on top.
+gr|the Parthenon|It was built for the goddess Athena, long, long ago.
+nl|the Kinderdijk windmills|These windmills pumped water off the land.
+pe|Machu Picchu|The Inca people built this city high in the mountains.
+cl|the Easter Island statues|There are almost one thousand of these stone statues.
+cn|the Great Wall|It is the longest wall in the world.
+in|the Taj Mahal|An emperor built it to remember his wife.
+tr|the Hagia Sophia|It is almost fifteen hundred years old.
+ae|the Burj Khalifa|It is the tallest building in the world.
+za|Table Mountain|The top is flat, just like a table.
+mg|the Avenue of the Baobabs|These giant trees save water in their thick trunks.
+tz|Mount Kilimanjaro|It is the tallest mountain in Africa.
+au|the Sydney Opera House|Its roof looks like the sails of a boat.`.split('\n').map(x=>{const[k,n,fact]=x.split('|');return[k,{n,fact,many:/^(eg|nl|cl)$/.test(k)}]}));
+const gLmIn=k=>`${gCap(GLM[k].n)} ${GLM[k].many?'are':'is'} in ${gThe(k)}.`;
+const gLand=(k,vb='0 0 240 180')=>`<svg class="glmk" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${WORLDART[k].svg}</svg>`;
+/* where I am | picture | something I have */
+const GCL=Object.fromEntries(`us|I am between Canada and Mexico.|🗽|My Statue of Liberty holds up a torch.
+br|I am the biggest country in South America.|🌳|I have most of the Amazon rainforest.
+ca|I am the biggest country in North America.|🍁|I am famous for maple syrup.
+mx|I am just south of the United States.|🌮|Tacos come from here.
+fr|Spain and Italy are my neighbors.|🥖|People here love a long bread called a baguette.
+it|I look like a tall boot.|🍕|Pizza was invented here.
+jp|I am made of thousands of islands.|🍣|Sushi is a famous food here.
+eg|The Nile River runs through me.|🐪|My giant pyramids are very, very old.
+gb|I am made of four parts, and one is Scotland.|🕰️|Big Ben is my famous clock tower.
+es|Portugal and France are my neighbors.|💃|A dance called flamenco comes from here.
+pt|Spain is my only neighbor.|⛵|Long ago, my explorers sailed around the world.
+de|I share borders with nine countries.|🐻|Gummy bears were invented here.
+gr|I have thousands of islands in the Mediterranean Sea.|🏅|The first Olympic Games were held here.
+nl|A lot of my land is lower than the sea.|🌷|I am famous for tulips and windmills.
+ie|I am an island next to Great Britain.|🍀|Leprechaun stories come from here.
+ch|I have no ocean, but I have big snowy mountains.|🧀|I am famous for chocolate and cheese.
+ar|I am the second biggest country in South America.|🎶|A dance called the tango comes from here.
+pe|Ecuador is north of me, and Chile is south of me.|🦙|Llamas walk by Machu Picchu, my old stone city.
+cl|I am long and thin, next to the Pacific Ocean.|🗿|The giant stone heads on Easter Island are mine.
+co|I am where South America meets Central America.|💎|I am famous for green gems called emeralds.
+cu|I am the biggest island in the Caribbean Sea.|🚗|Colorful old cars drive on my streets.
+jm|I am an island just south of Cuba.|🎵|Reggae music comes from here.
+cr|I am between Nicaragua and Panama.|🦥|Sloths hang in my rainforest trees.
+ec|My name comes from the equator.|🐢|Giant tortoises live on my Galápagos Islands.
+cn|I am very big, and Mongolia is north of me.|🐼|Giant pandas live in my forests.
+in|More people live here than in any other country.|🐅|I have more wild tigers than any other country.
+kr|My only land border is with North Korea.|🌶️|A spicy food called kimchi comes from here.
+th|Some people say I look like an elephant's head on the map.|🐘|The elephant is my national animal.
+vn|I am shaped like a long letter S.|🍜|A noodle soup called pho comes from here.
+np|I am between India and China.|🏔️|The top of Mount Everest is on my border.
+tr|I am partly in Asia and partly in Europe.|🎈|Hot air balloons fly over my pointy rocks.
+ae|I am a desert country next to Saudi Arabia and Oman.|🏙️|The tallest building in the world is here.
+ke|The equator runs through me, and Tanzania is south of me.|🏃|Many of the best marathon runners come from here.
+ma|I am the African country closest to Spain.|🍵|People here love sweet mint tea.
+ng|More people live here than in any other country in Africa.|🎬|My movies are called Nollywood movies.
+gh|I am in West Africa, next to Ivory Coast.|🍫|Cocoa beans from my farms are made into chocolate.
+et|I am in East Africa, and I have no ocean.|☕|The first coffee plants grew here.
+mg|I am a huge island in the Indian Ocean.|🌴|Wild lemurs come from here.
+za|I am at the very bottom of Africa.|🐧|Penguins live on some of my beaches.
+tz|Kenya is north of me, and the Indian Ocean is beside me.|⛰️|The tallest mountain in Africa is here.
+au|I am the biggest country in Oceania.|🦘|Kangaroos and koalas live here.
+nz|I have two big islands, called North Island and South Island.|🐑|I have many more sheep than people.
+fj|I am made of more than 300 islands in the Pacific Ocean.|🏉|Rugby is my favorite sport.
+is|I am an island close to the Arctic Circle.|🌋|I have many volcanoes and hot springs.
+no|I am next to Sweden, and I have a very long coast.|🚢|Ships sail between my tall cliffs, called fjords.
+se|I am between Norway and Finland.|🍓|Meatballs with sweet berry jam are a famous food here.
+dk|I am just north of Germany.|🧱|LEGO bricks were invented here.
+fi|I am between Sweden and Russia.|♨️|People here love to sit in hot saunas.`.split('\n').map(x=>{const[k,at,e,has]=x.split('|');return[k,{at,e,has}]}));
+/* other open countries for the wrong answers; near: from the same continent when there are enough */
+function geoNear(k,n,near){const o=shuffle(geoOpen().filter(x=>x!==k));return(near?o.sort((a,b)=>(GI[b].ct===GI[k].ct)-(GI[a].ct===GI[k].ct)):o).slice(0,n)}
+const geoName=(x,flag)=>`${flag?gFlag(x,'gfs'):''}<span class="gcn">${esc(gCap(gThe(x)))}</span>`;
+/* a card in the middle of the map. After a right answer it moves into a corner, away from the country, and the plane flies */
+function geoCard(me,st,k,s,html,cls,o){const c=document.createElement('div');c.className='gov '+cls;c.innerHTML=html;
+ const fit=D=>{st.appendChild(c);if(cls!=='cl'){c.style.height=Math.min(D.H-20,D.W*.5)+'px';return}if(D.W>D.H*1.5){const m=D.z*1.3+150,w=Math.min(720,D.W-m-14);c.style.width=w+'px';c.style.left=Math.max(D.W/2,m+w/2)+'px'}else c.style.width=c.style.left='';let f=26;c.style.fontSize=f+'px';while(f>15&&c.offsetHeight>D.H-12)c.style.fontSize=--f+'px'};
+ const G2=geoStage(st,{view:GWV,over:fit});geoEnd(me,st,k,s,o);
+ return{c,G2,go(done){c.classList.add('sm',WORLD.pos[k].x<540?'rt':'lt');G2.fly(k,done)}}}
+
+/* Capital Match */
+function gcRound(l){const k=geoPick('c'),i=GI[k],rev=l>3,n=[3,4,4,4,6][l-1],is=x=>`${GI[x].cap} is the capital of ${gThe(x)}.`,ask=rev?`${i.cap} is the capital of which country?`:`What is the capital of ${gThe(k)}?`;
+ return{q:'',place:'geo',k,choices:shuffle([k,...geoNear(k,n-1,l===3||l===5)]).map(x=>({h:rev?geoName(x,l===4):esc(GI[x].cap),ok:x===k,w:1,k:x})),say:gSpoken(ask),txt:ask,tag:rev?'Capital to country':'Country to capital',
+  why:()=>rev?`${esc(i.cap)} is in <b>${GCT[i.ct][0]}</b>.`:`The capital of ${esc(gThe(k))} starts with <b>${esc(i.cap[0])}</b>.`,
+  wrap:(q,ch)=>gAsk(rev?`<b>${esc(i.cap)}</b> is the capital of which country?`:`${gFlag(k,'')}</span><span>What is the capital of <b>${esc(gThe(k))}</b>?`)+'<div class="gst"></div>'+ch,
+  init(){const me=this,st=$('#gBody .gst');$('#gBody .choices').classList.add(n===6?'w6':n===3?'c3':'c4');const G2=geoStage(st,{view:GWV,home:geoS().at||'us'});geoEnd(me,st,k,'c',{line:is(k)});geoSpk(gSpoken(ask));
+   me.act=(c,ok,hit,free)=>{if(ok){G2.fly(k,hit);return}hit();plSay(is(c.k));say(gSpoken(is(c.k)));plWait(450,free)}}}}
+
+/* Landmark Spotter */
+function gZoom(v,to,ms){const a=v.getAttribute('viewBox').split(' ').map(Number),t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/ms),e=1-(1-p)**3;v.setAttribute('viewBox',a.map((x,i)=>x+(to[i]-x)*e).join(' '));if(p<1&&v.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function gPart(k,w){const[x,y]=WORLDART[k].at,h=w*.75;return[Math.max(0,Math.min(240-w,x-w/2)),Math.max(0,Math.min(180-h,y-h/2)),w,h]}
+function glRound(l){const k=geoPick('l',x=>GLM[x]),L=GLM[k],o={line:gLmIn(k),fact:L.fact};
+ if(l===3){const ask=`Which landmark is in ${gThe(k)}?`;
+  return{q:'',place:'geo',k,choices:shuffle([k,...shuffle(geoOpen().filter(x=>x!==k&&GLM[x])).slice(0,3)]).map(x=>({h:gLand(x)+`<span class="vh">${esc(GLM[x].n)}</span>`,ok:x===k,k:x})),say:ask,txt:ask,tag:'Country to landmark',why:()=>`Look for <b>${esc(L.n)}</b>.`,
+   wrap:(q,ch)=>gAsk(`${gFlag(k,'')}</span><span>Which landmark is in <b>${esc(gThe(k))}</b>?`)+'<div class="gst"></div>'+ch,
+   init(){const me=this,st=$('#gBody .gst');$('#gBody .choices').classList.add('c4','lmks');const G2=geoStage(st,{view:GWV,home:geoS().at||'us'});geoEnd(me,st,k,'l',o);geoSpk(ask);
+    me.act=(c,ok,hit,free)=>{if(ok){G2.fly(k,hit);return}hit();const t=`${GLM[c.k].many?'Those are':'That is'} ${GLM[c.k].n}.`;plSay(t);say(t);plWait(450,free)}}}}
+ const n=[3,4,0,4,6][l-1],w=l===4?[78,140,240]:l===5?[56,110,240]:null,ask='Which country is this landmark in?';
+ return{q:'',place:'geo',k,choices:shuffle([k,...geoNear(k,n-1,l>3)]).map(x=>({h:geoName(x,n<6),ok:x===k,w:1,k:x})),say:ask,txt:`${L.n}: which country?`,tag:w?'Small piece':'Whole picture',why:()=>`This landmark is in <b>${GCT[GI[k].ct][0]}</b>.`,
+  wrap:(q,ch)=>gAsk(esc(ask))+'<div class="gst"></div>'+ch,
+  init(){const me=this,st=$('#gBody .gst');$('#gBody .choices').classList.add(n===6?'w6':n===3?'c3':'c4');const C=geoCard(me,st,k,'l',gLand(k,w?gPart(k,w[0]).join(' '):undefined),'pic',o),v=C.c.firstChild;geoSpk(ask);
+   me.act=(c,ok,hit,free)=>{if(ok){if(w)gZoom(v,[0,0,240,180],500);plWait(w?900:350,()=>C.go(hit));return}hit();if(w)gZoom(v,miss>=2?[0,0,240,180]:gPart(k,w[1]),700);const t=`This landmark is not in ${gThe(c.k)}.`;plSay(t);say(t);plWait(450,free)}}}}
+
+/* Country Clues */
+function guRound(l){const k=geoPick('q'),i=GI[k],c=GCL[k],ct=['🌍',`I am in ${GCT[i.ct][0]}.`],at=['🧭',c.at],has=[c.e,c.has],cap=['⭐',`My capital is ${i.cap}.`],fl=['🚩',`My flag is ${i.flag}.`];
+ const cl=[[['F','This is my flag.'],has],[ct,at,has],[at,has,fl],[ct,at,fl,cap],[ct,at,has,cap]][l-1],pics=l<3,n=[3,4,4,4,6][l-1],ask='Which country am I?',all=[...cl.map(x=>x[1]),ask].join(' ');
+ return{q:'',place:'geo',k,choices:shuffle([k,...geoNear(k,n-1,l>2)]).map(x=>({h:geoName(x,l===2),ok:x===k,w:1,k:x})),say:gSpoken(all),txt:`clues for ${gNm(k)}`,tag:pics?'Clues with pictures':'Text clues',why:()=>l===4?`Here is one more clue. ${esc(c.has)}`:`Here is one more clue. My flag is ${esc(i.flag)}.`,
+  wrap:(q,ch)=>gAsk(`<b>${ask}</b>`)+'<div class="gst"></div>'+ch,
+  init(){const me=this,st=$('#gBody .gst');$('#gBody .choices').classList.add(n===6?'w6':n===3?'c3':'c4');
+   const C=geoCard(me,st,k,'q',cl.map((x,j)=>`<button data-j="${j}"><span class="ge${pics?'':' no'}">${pics?(x[0]==='F'?gFlag(k,''):x[0]):j+1}</span><span>${esc(x[1])}</span></button>`).join(''),'cl');geoSpk(gSpoken(all));
+   C.c.querySelectorAll('button').forEach(b=>b.onclick=()=>{ac();say(gSpoken(cl[+b.dataset.j][1]),true)});
+   me.act=(x,ok,hit,free)=>{if(ok){C.c.classList.add('gone');C.G2.fly(k,hit);return}hit();const t=`I am not ${gThe(x.k)}.`;plSay(t);say(t);plWait(450,free)}}}}
+
+/* Flag Painter. A flag is a list of [color, shape]; every shape of one color is painted together */
+const GPC={r:['red','#e02f3f'],b:['blue','#2050b0'],w:['white','#ffffff'],g:['green','#159a50'],y:['yellow','#ffce2e'],o:['orange','#ff8a24'],k:['black','#1d1f2b'],l:['light blue','#74b4e8']};
+const GFP=(()=>{const R=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h${-w}z"/>`,A=R(0,0,240,180),O=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,V=(...c)=>c.map((q,i)=>[q,R(i*80,0,80,180)]),H=(...c)=>c.map((q,i)=>[q,R(0,i*60,240,60)]),
+ X=(x,y,r,t=0)=>`<path d="M${Array.from({length:10},(_,i)=>{const a=(i*36-90+t)*Math.PI/180,q=i%2?r*.382:r;return(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('L')}z"/>`,
+ N=(a,b,c)=>[[a,A],[b,R(66,0,c?48:36,180)+R(0,c?66:72,240,c?48:36)],...(c?[[c,R(78,0,24,180)+R(0,78,240,24)]]:[])],
+ leaf='<path transform="scale(.375)" d="M0 0h150.2v480H0zm489.9 0H640v480H489.9zM326.2 374l-3-59.7a6.6 6.6 0 0 1 7.6-6.8l59.5 10.4-8-22.1a5 5 0 0 1 1.3-5l65.2-52.8-14.8-7a4.5 4.5 0 0 1-2.4-5.5l13-39.6-37.6 8a4.5 4.5 0 0 1-5-2.6l-7.3-17.1-29.3 31.4a4.5 4.5 0 0 1-7.7-4l14.1-72.8-22.6 13.1a4.5 4.5 0 0 1-6.3-1.9L320 95l-23 45.1a4.5 4.5 0 0 1-6.3 2l-22.6-13.2 14.1 72.9a4.5 4.5 0 0 1-7.7 3.9l-29.3-31.4-7.2 17a4.5 4.5 0 0 1-5 2.7l-37.6-8 12.9 39.6a4.5 4.5 0 0 1-2.4 5.5l-14.7 6.9 65.2 52.7a5 5 0 0 1 1.4 5l-8 22.2 59.4-10.4a6.6 6.6 0 0 1 7.7 6.8l-3.1 59.7z"/>',
+ rows=(n,odd)=>Array.from({length:n},(_,i)=>i%2===odd?R(0,i*180/n,240,180/n):'').join('');
+ return{fr:V('b','w','r'),it:V('g','w','r'),ie:V('g','w','o'),pe:V('r','w','r'),ng:V('g','w','g'),de:H('k','r','y'),nl:H('r','w','b'),jp:[['w',A],['r',O(120,90,54)]],ch:[['r',A],['w',R(102,36,36,108)+R(66,72,108,36)]],
+  us:[['r',rows(13,0)],['w',rows(13,1)],['b',R(0,0,112,97)],['w',[0,1,2,3].map(y=>[0,1,2,3,4].map(x=>X(14+x*21,14+y*23,8)).join('')).join('')]],
+  ca:[['w',A],['r',leaf]],br:[['g',A],['y','<path d="M120 20 220 90 120 160 20 90z"/>'],['b',O(120,90,39)]],es:[['r',R(0,0,240,45)+R(0,135,240,45)],['y',R(0,45,240,90)]],gr:[['b',rows(9,0)],['w',rows(9,1)],['b',R(0,0,100,100)],['w',R(40,0,20,100)+R(0,40,100,20)]],
+  ar:[['l',R(0,0,240,60)+R(0,120,240,60)],['w',R(0,60,240,60)],['y',O(120,90,20)]],co:[['y',R(0,0,240,90)],['b',R(0,90,240,45)],['r',R(0,135,240,45)]],cr:[['b',R(0,0,240,30)+R(0,150,240,30)],['w',R(0,30,240,30)+R(0,120,240,30)],['r',R(0,60,240,60)]],th:[['r',R(0,0,240,30)+R(0,150,240,30)],['w',R(0,30,240,30)+R(0,120,240,30)],['b',R(0,60,240,60)]],
+  cl:[['w',R(90,0,150,90)],['b',R(0,0,90,90)],['r',R(0,90,240,90)],['w',X(45,45,24)]],cu:[['b',rows(5,0)],['w',rows(5,1)],['r','<path d="M0 0 156 90 0 180z"/>'],['w',X(52,90,30)]],jm:[['g','<path d="M0 0h240L120 90zM0 180h240L120 90z"/>'],['k','<path d="M0 0l120 90L0 180zM240 0 120 90l120 90z"/>'],['y','<path d="M0 0h26l94 72 94-72h26v18l-96 72 96 72v18h-26l-94-72-94 72H0v-18l96-72L0 18z"/>']],
+  cn:[['r',A],['y',X(48,46,28)+X(96,18,10,20)+X(114,38,10,45)+X(114,64,10)+X(96,84,10,20)]],in:[['o',R(0,0,240,60)],['w',R(0,60,240,60)],['g',R(0,120,240,60)],['b','<path fill-rule="evenodd" d="M120 66a24 24 0 1 0 .01 0zM120 71a19 19 0 1 1-.01 0z"/>'+O(120,90,5)+Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 120 90)" d="M119 90h2V70h-2z"/>`).join('')]],vn:[['r',A],['y',X(120,94,56)]],
+  tr:[['r',A],['w','<path d="M123 129.5a45 45 0 1 1 0-79 36 36 0 1 0 0 79z"/>'+X(145,90,23,-90)]],ae:[['g',R(80,0,160,60)],['w',R(80,60,160,60)],['k',R(80,120,160,60)],['r',R(0,0,80,180)]],ma:[['r',A],['g','<path d="M120 67.3 106.7 108.4 141.6 83H98.4L133.3 108.4z" fill="none" stroke="currentColor" stroke-width="6"/>']],
+  gh:[['r',R(0,0,240,60)],['y',R(0,60,240,60)],['g',R(0,120,240,60)],['k',X(120,93,32)]],mg:[['w',R(0,0,80,180)],['r',R(80,0,160,90)],['g',R(80,90,160,90)]],tz:[['g','<path d="M0 0h240L0 180z"/>'],['l','<path d="M240 0v180H0z"/>'],['y','<path d="M0 180v-60L160 0h80v60L80 180z"/>'],['k','<path d="M0 180v-43L182 0h58v43L58 180z"/>']],
+  se:N('b','y'),dk:N('r','w'),fi:N('w','b'),no:N('r','w','b'),is:N('b','w','r')}})();
+function gpRound(l){const k=geoPick('f',x=>GFP[x]),F=GFP[k],cols=[...new Set(F.map(x=>x[0]))],all=Object.keys(GPC),blank=new Set(l<3?[cols[Math.floor(rand()*cols.length)]]:l===3?shuffle(cols).slice(0,Math.max(1,Math.min(2,cols.length-1))):cols);
+ /* the pots always hold the missing colors, then other colors of this flag, then the rest */
+ const n=l===1?3:l===5?8:l===4?Math.min(8,cols.length+2):5,pots=shuffle([...blank,...shuffle(all.filter(x=>!cols.includes(x))),...cols.filter(x=>!blank.has(x))].slice(0,Math.max(n,blank.size))),ask=`Paint the flag of ${gThe(k)}.`,o1=blank.size===1;
+ return{place:'geo',k,say:ask,txt:ask,tag:l<3?'One color missing':l===3?'Two colors missing':'Whole flag',why:()=>`The flag of ${esc(gThe(k))} is <b>${esc(GI[k].flag)}</b>.`,
+  mount(el){const me=this,left=new Set(blank);let sel='',lock=false,wait=false;el.innerHTML=gAsk(`Paint the flag of <b>${esc(gThe(k))}</b>`)+`<div class="gst"></div><div class="gpots">${pots.map(c=>`<button class="gpot" data-p="${c}" aria-label="${GPC[c][0]}"><i style="background:${GPC[c][1]}"></i><span>${GPC[c][0]}</span></button>`).join('')}<button class="gpot peek" hidden aria-label="Peek at the flag"><i>👀</i><span>peek</span></button></div>`;
+   const st=el.querySelector('.gst'),msg=el.querySelector('#msg'),GREY=['#dde2f0','#c6cee3','#b0bad5','#9aa6c6'];msg.textContent=o1?'Which color is missing?':'Tap a color, then tap the flag.';
+   const C=geoCard(me,st,k,'f',`<svg class="glmk" viewBox="0 0 240 180" preserveAspectRatio="none">${F.map(([c,s])=>`<g data-z="${c}">${s}</g>`).join('')}</svg>${gFlag(k,'greal')}`,'pic');
+   const col=(z,c,dim)=>C.c.querySelectorAll(`[data-z="${z}"]`).forEach(g=>{g.classList.toggle('dim',!!dim);g.style.color=c;g.style.fill=c}),show1=z=>left.has(z)?col(z,GREY[cols.indexOf(z)%4],true):col(z,GPC[z][1]);cols.forEach(show1);
+   const pot=c=>el.querySelector(`[data-p="${c}"]`),help=()=>{const z=[...left][0];el.querySelectorAll('.gpot.help').forEach(b=>b.classList.remove('help'));if(z){pot(z).classList.add('help');if(!o1)C.c.querySelectorAll('[data-z]').forEach(g=>g.classList.toggle('help',g.dataset.z===z))}};
+   const paint=z=>{if(lock||wait||!left.has(z))return;if(!sel){msg.textContent='Tap a color first!';msg.style.color='';plAnim(el.querySelector('.gpots'),[{transform:'none'},{transform:'translateY(-8px)'},{transform:'none'}],350);return}
+    col(z,GPC[sel][1]);if(sel===z){left.delete(z);SFX.tap();msg.textContent=left.size?`${left.size} more to paint!`:'';if(miss>=2)help();if(!left.size)done();return}
+    wait=true;const bad=sel;api.lose(GPC[bad][0]);const t='That color does not go there.';plSay(t);say(t);el.querySelector('.peek').hidden=false;plWait(700,()=>{if(R!==me)return;wait=false;show1(z);if(miss>=2){api.hinted();help()}})};
+   const done=()=>{lock=true;el.querySelectorAll('.gpot').forEach(b=>b.disabled=true);C.c.classList.add('real');plWait(900,()=>{if(R===me)C.go(()=>{if(R===me)api.win()})})};
+   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(lock||wait)return;ac();sel=b.dataset.p;el.querySelectorAll('.gpot').forEach(x=>x.classList.toggle('on',x===b));if(o1)paint([...left][0]);else SFX.tap()});
+   C.c.querySelectorAll('[data-z]').forEach(g=>g.onclick=()=>{ac();paint(g.dataset.z)});
+   el.querySelector('.peek').onclick=()=>{if(lock)return;ac();SFX.tap();api.hinted();C.c.classList.add('real');plWait(1600,()=>{if(!lock)C.c.classList.remove('real')})};
+   geoSpk(ask);me.cheat=()=>{const z=[...left][0];if(!z||wait)return;sel=z;paint(z);if(left.size)me.cheat()}}}}
+const GEOG=[{key:'gf',name:'Flag Finder',kind:'geo',icon:'🚩',bg:'#d94f70',max:5,make:gfRound},{key:'gw',name:'Where in the World?',kind:'geo',icon:'🗺️',bg:'#1d9bb0',max:5,make:gwRound},{key:'gc',name:'Capital Match',kind:'geo',icon:'⭐',bg:'#7a45c4',max:5,make:gcRound},{key:'gl',name:'Landmark Spotter',kind:'geo',icon:'🏛️',bg:'#1d8a56',max:5,make:glRound},{key:'gu',name:'Country Clues',kind:'geo',icon:'🕵️',bg:'#c25a12',max:5,make:guRound},{key:'gp',name:'Flag Painter',kind:'geo',icon:'🎨',bg:'#2468b8',max:5,make:gpRound}];
 GEOG.forEach(g=>GKEY[g.key]=g);
 PLBG.geo=()=>`<svg class="bgs" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="plg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6fc4"/><stop offset=".6" stop-color="#7cc4ee"/><stop offset="1" stop-color="#d8f1fb"/></linearGradient></defs><rect width="1200" height="900" fill="url(#plg9)"/>${plCloud(150,120,1.3)}${plCloud(980,90,1.1)}${plCloud(60,520,1.200)}${plCloud(1130,480,1.300)}${plCloud(300,840,1.6)}${plCloud(880,850,1.8)}</svg>`;
 
 /* ---- screens ---- */
-function geoReady(el,f){if(window.WORLD)return true;el.innerHTML='<div class="gask" style="margin:auto">Opening the map…</div>';let n=0;const t=setInterval(()=>{if(window.WORLD){clearInterval(t);if(el.closest('.screen.on'))f()}else if(++n>60){clearInterval(t);el.innerHTML='<div class="gask" style="margin:auto">The map did not load. Check the internet and try again.</div>'}},250);return false}
+function geoReady(el,f){if(window.WORLD&&window.WORLDART)return true;el.innerHTML='<div class="gask" style="margin:auto">Opening the map…</div>';let n=0;const t=setInterval(()=>{if(window.WORLD&&window.WORLDART){clearInterval(t);if(el.closest('.screen.on'))f()}else if(++n>60){clearInterval(t);el.innerHTML='<div class="gask" style="margin:auto">The map did not load. Check the internet and try again.</div>'}},250);return false}
 function drawGeo(){const B=$('#geoB'),g=geoS();$('#geoSub').textContent='';if(!geoReady(B,drawGeo))return;
  if(!g.ck){B.innerHTML=`<div class="gst"></div><div class="panel" style="flex:none"><h2 style="text-shadow:none;text-align:center">Show me what you know!</h2><div style="font-size:22px;text-align:center">Find some flags. Get passport stamps for the ones you know.</div><button class="big" id="gGo">Start</button></div>`;geoStage(B.querySelector('.gst'),{view:GWV,home:'us'});$('#gGo').onclick=()=>{ac();SFX.tap();startGeoCheck()};return}
- const ti=Math.min(GMAX,g.t)-1,T=GTR[ti],kn=T.c.filter(geoKnown).length,ts=T.c.reduce((a,k)=>a+(geoTier(k,'f')?1:0)+(geoTier(k,'m')?1:0),0),all=GTR.slice(0,GMAX).flatMap(t=>t.c),st=geoStamps();
+ const ti=Math.min(GMAX,g.t)-1,T=GTR[ti],kn=T.c.filter(geoKnown).length,ts=geoCount(T.c),tn=geoSlots(T.c),st=geoStamps();
  $('#geoSub').textContent=`${st} passport stamps`;
- B.innerHTML=`<div class="gst"></div><div class="gtrip"><b>Trip ${ti+1}: ${T.n}</b><div class="ubar"><i style="width:${ts/16*100}%"></i></div><div class="small">${ts} of 16 stamps on this trip. ${g.t<GMAX?`Get both stamps in ${Math.max(1,4-kn)} more ${kn===3?'country':'countries'} to open the next trip!`:'Get every stamp gold to meet a new critter!'} Play on 3 different days to turn a stamp gold.</div></div>
- <div class="gcs">${GEOG.map(x=>`<button class="gcard" data-pg="${x.key}" style="background:${x.bg}"><span class="gi">${x.icon}</span><span class="gn">${x.name}</span><span class="gl">Level ${gs(x.key).lvl} of ${x.max}</span></button>`).join('')}<button class="gcard" id="gBook" style="background:#7a55c9"><span class="gi">📔</span><span class="gn">My Passport</span><span class="gl">${st} of ${all.length*2} stamps</span></button></div>`;
- geoStage(B.querySelector('.gst'),{view:GWV,home:g.at||'us'});all.forEach(k=>{if(geoTier(k,'f')||geoTier(k,'m'))gPath(k).classList.add('hl')});
+ B.innerHTML=`<div class="gst"></div><div class="gtrip"><b>Trip ${ti+1}: ${T.n}</b><div class="ubar"><i style="width:${ts/tn*100}%"></i></div><div class="small">${ts} of ${tn} stamps on this trip. ${g.t<GMAX?`Get the flag and map stamps of ${Math.max(1,4-kn)} more ${kn===3?'country':'countries'} to open the next trip!`:'Get every stamp to meet a new critter!'} Play on 3 different days to turn a stamp gold.</div></div>
+ <div class="gcs">${GEOG.map(x=>`<button class="gcard" data-pg="${x.key}" style="background:${x.bg}"><span class="gi">${x.icon}</span><span class="gn">${x.name}</span><span class="gl">Level ${gs(x.key).lvl} of ${x.max}</span></button>`).join('')}<button class="gcard" id="gBook" style="background:#7a55c9"><span class="gi">📔</span><span class="gn">My Passport</span><span class="gl">${st} of ${geoSlots(GALL)} stamps</span></button></div>`;
+ geoStage(B.querySelector('.gst'),{view:GWV,home:g.at||'us'});GALL.forEach(k=>{if(GSK(k).some(s=>geoTier(k,s)))gPath(k).classList.add('hl')});
  B.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{ac();SFX.tap();openGame(b.dataset.pg)});$('#gBook').onclick=()=>{ac();SFX.tap();show('geobook')};
  if(g.na.length){const id=g.na.shift();save();const m=MON[id];$('#detArt').innerHTML=art(id,0);$('#detName').textContent=m.name;$('#detInfo').innerHTML=`<div style="font-weight:800">New World traveler!</div><p>${esc(m.fact)}</p><p>You finished a whole trip. Great flying!</p>`;$('#detBuddy').style.display='none';SFX.fanfare();confetti(60);$('#detOv').classList.add('on')}}
 function drawGeoBook(){const B=$('#gbG');if(!geoReady(B,drawGeoBook))return;const g=geoS();
  $('#gbSub').textContent='Tap a country to visit its page';
- B.innerHTML=GTR.map((t,i)=>`<h3>${i+1}. ${t.n} ${g.tb.includes(i)?'🏅':''}</h3>`+(!t.c?'<div class="small" style="padding:0 0 8px">Coming soon!</div>':i>=g.t?'<div class="small" style="padding:0 0 8px">🔒 Opens when you have both stamps in 4 countries of the trip before</div>':`<div class="wgrid">${t.c.map(k=>`<button class="wt gwt" data-c="${k}">${gFlag(k,'')}<b>${esc(gNm(k))}</b><span class="ss">${geoStamp('f',geoTier(k,'f'))}${geoStamp('m',geoTier(k,'m'))}</span></button>`).join('')}</div>`)).join('');
+ B.innerHTML=GTR.map((t,i)=>`<h3>${i+1}. ${t.n} ${g.tb.includes(i)?'🏅':''}</h3>`+(i>=g.t?'<div class="small" style="padding:0 0 8px">🔒 Opens when you have the flag and map stamps of 4 countries on the trip before</div>':`<div class="wgrid">${t.c.map(k=>`<button class="wt gwt" data-c="${k}">${gFlag(k,'')}<b>${esc(gNm(k))}</b><span class="ss">${geoStampRow(k)}</span></button>`).join('')}</div>`)).join('');
  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ac();SFX.tap();geoPage(b.dataset.c)})}
-function geoPage(k){const i=GI[k],t=`${gCap(gThe(k))}. The capital is ${i.cap.replace(', D.C.',' D C')}. ${i.fact}`;$('#geoOv').classList.add('on');
- $('#geoPg').innerHTML=`<div class="gpgr">${gFlag(k,'')}<div style="flex:1;min-width:260px"><h2>${esc(gCap(gThe(k)))}</h2><dl><dt>Capital</dt><dd>${esc(i.cap)}</dd><dt>Continent</dt><dd>${GCT[i.ct][0]}</dd></dl></div>${geoStamp('f',geoTier(k,'f'))}${geoStamp('m',geoTier(k,'m'))}</div><div style="font-size:22px">${esc(i.fact)}</div><div class="gst"></div><div class="row"><button class="big alt" id="gpS">🔊 Read to me</button><button class="big" id="gpX">Close</button></div>`;
+function geoPage(k){const i=GI[k],L=GLM[k],t=gSpoken(`${gCap(gThe(k))}. The capital is ${i.cap}. ${i.fact}${L?` ${gLmIn(k)} ${L.fact}`:''}`);$('#geoOv').classList.add('on');
+ $('#geoPg').innerHTML=`<div class="gpgr">${gFlag(k,'')}<div style="flex:1;min-width:260px"><h2>${esc(gCap(gThe(k)))}</h2><dl><dt>Capital</dt><dd>${esc(i.cap)}</dd><dt>Continent</dt><dd>${GCT[i.ct][0]}</dd></dl></div><div class="gsr">${geoStampRow(k)}</div></div><div style="font-size:22px">${esc(i.fact)}</div>${L?`<div class="glr">${gLand(k)}<div><b>${esc(gCap(L.n))}</b><br>${esc(L.fact)}</div></div>`:''}<div class="gst"></div><div class="row"><button class="big alt" id="gpS">🔊 Read to me</button><button class="big" id="gpX">Close</button></div>`;
  const G2=geoStage($('#geoPg .gst'),{view:geoAround(k),plane:false});gPath(k).classList.add('hl');gPath(k).parentNode.appendChild(gPath(k));
  $('#gpS').onclick=()=>{ac();say(t,true)};$('#gpX').onclick=()=>{SFX.tap();try{speechSynthesis.cancel()}catch(e){}$('#geoOv').classList.remove('on')}}
 
@@ -3099,21 +3307,22 @@ function startGeoCheck(){if(limitHit()){rest();return}show('geochk');const g=geo
 
 /* every line World can say, for tools/voice: run __game.geoLines().join('\n') in the browser console */
 function geoLines(){const K=GTR.slice(0,GMAX).flatMap(t=>t.c),L=[],C=gCap;
- K.forEach(k=>{const i=GI[k],t=gThe(k);L.push(`Find the flag of ${t}.`,`Where is ${t}?`,`Which continent is ${t} in?`,`${C(t)} is in ${GCT[i.ct][0]}.`,`${C(t)} is somewhere else.`,`${C(t)}.`,`The capital is ${i.cap.replace(', D.C.',' D C')}.`,i.fact)});
+ K.forEach(k=>{const i=GI[k],t=gThe(k);L.push(`Find the flag of ${t}.`,`Where is ${t}?`,`Which continent is ${t} in?`,`${C(t)} is in ${GCT[i.ct][0]}.`,`${C(t)} is somewhere else.`,`${C(t)}.`,`The capital is ${i.cap}.`,i.fact,`What is the capital of ${t}?`,`${i.cap} is the capital of which country?`,`${i.cap} is the capital of ${t}.`,`Which landmark is in ${t}?`,`This landmark is not in ${t}.`,`I am not ${t}.`,`Paint the flag of ${t}.`,`I am in ${GCT[i.ct][0]}.`,`My capital is ${i.cap}.`,`My flag is ${i.flag}.`,GCL[k].at,GCL[k].has);
+  if(GLM[k])L.push(gLmIn(k),GLM[k].fact,`${GLM[k].many?'Those are':'That is'} ${GLM[k].n}.`)});
  [...new Set([...K,...K.flatMap(k=>GSIM[k].split(' '))])].forEach(k=>L.push(`That is the flag of ${gThe(k)}.`,`That flag is not from ${gThe(k)}.`,`This is the flag of ${gThe(k)}.`));
  WORLD.land.forEach(l=>{if(l[3])L.push(`That is ${GN[l[0]]||gArtl(l[3])}.`)});Object.values(GCT).forEach(c=>L.push(`That is ${c[0]}.`));for(let n=1;n<=16;n++)L.push(`You knew ${n} flag${n>1?'s':''}!`);
- L.push('Which country has this flag?','Which country is pink on the map?','Not there. Look again!','Let\'s go exploring!');MON.slice(GAB).forEach(m=>L.push(`${m.name}.`,m.fact,`Hi! I'm ${m.name}!`,`${m.name} is now Shiny!`,`${m.name} is now Golden!`,`${m.name} is your best friend!`));HOW.forEach(h=>L.push(h[1]));return[...new Set(L)]}
-function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-6*864e5)),q=Object.keys(g.q).filter(d=>d>=wk).reduce((a,d)=>a+g.q[d],0),all=GTR.slice(0,GMAX).flatMap(t=>t.c),T=['–','Stamped','Gold'];
- const mi=K.map(k=>[k,geoGet(k,'f').m+geoGet(k,'m').m]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8),d=(mi[0]||[K.find(k=>!geoKnown(k))||K[new Date().getDate()%K.length]])[0];
+ L.push('Which country has this flag?','Which country is pink on the map?','Which country is this landmark in?','Which country am I?','This is my flag.','That color does not go there.','Not there. Look again!','Let\'s go exploring!');MON.slice(GAB).forEach(m=>L.push(`${m.name}.`,m.fact,`Hi! I'm ${m.name}!`,`${m.name} is now Shiny!`,`${m.name} is now Golden!`,`${m.name} is your best friend!`));HOW.forEach(h=>L.push(h[1]));return[...new Set(L.map(gSpoken))]}
+function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-6*864e5)),q=Object.keys(g.q).filter(d=>d>=wk).reduce((a,d)=>a+g.q[d],0),all=GALL,T=['–','Stamped','Gold'],ms=k=>['f','m','c','l','q'].reduce((a,s)=>a+geoGet(k,s).m,0);
+ const mi=K.map(k=>[k,ms(k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8),d=(mi[0]||[K.find(k=>!geoKnown(k))||K[new Date().getDate()%K.length]])[0];
  return `<h2>World</h2><p><b>${all.filter(geoKnown).length}</b> of ${all.length} countries known · trip ${Math.min(GMAX,g.t)} of ${GMAX} open · <b>${q}</b> questions this week</p>
- <p class="small">Each country has a flag stamp and a map stamp, earned with a right first try. A country is "known" once it has both. A stamp turns gold after a right first try on 3 different days. The next trip opens when he knows 4 of the 8 countries. Missed countries come back the next day. A trip with every stamp gold gives 25 coins and a World traveler critter.</p>
- <h3>Ask him at dinner</h3><p>Which country's flag is ${esc(GI[d].flag)}? <span class="small">(${esc(gNm(d))}. ${esc(GI[d].fact)})</span></p>
+ <p class="small">Each country has a flag, a map and a capital stamp, and 24 countries also have a landmark stamp. A stamp is earned with a right first try and turns gold after a right first try on 3 different days. A country is "known" once it has the flag and map stamps. The next trip opens when he knows 4 of the 8 countries. Missed countries come back the next day. A trip with every stamp gives 25 coins and a World traveler critter. The daily Adventure sometimes has World questions.</p>
+ <h3>Ask him at dinner</h3><p>What is the capital of ${esc(gThe(d))}? <span class="small">(${esc(GI[d].cap)}.)</span></p><p>Which country's flag is ${esc(GI[d].flag)}? <span class="small">(${esc(gNm(d))}. ${esc(GI[d].fact)})</span></p>
  ${mi.length?`<h3>Countries he misses most</h3><p>${mi.map(x=>`${esc(gNm(x[0]))} (${x[1]})`).join(', ')}</p>`:''}
- <h3>By country</h3><div class="tscroll"><table><thead><tr><th>Country</th><th>Flag</th><th>Map</th><th class="n">Misses</th></tr></thead><tbody>${GTR.slice(0,GMAX).map((t,i)=>`<tr><td colspan="4"><b>${i+1}. ${t.n}${i>=g.t?' 🔒':''}</b></td></tr>`+t.c.map(k=>`<tr><td>${esc(gNm(k))}</td><td>${T[geoTier(k,'f')]}</td><td>${T[geoTier(k,'m')]}</td><td class="n">${geoGet(k,'f').m+geoGet(k,'m').m}</td></tr>`).join('')).join('')}</tbody></table></div>`}
+ <h3>By country</h3><div class="tscroll"><table><thead><tr><th>Country</th><th>Flag</th><th>Map</th><th>Capital</th><th>Landmark</th><th class="n">Misses</th></tr></thead><tbody>${GTR.slice(0,GMAX).map((t,i)=>`<tr><td colspan="6"><b>${i+1}. ${t.n}${i>=g.t?' 🔒':''}</b></td></tr>`+t.c.map(k=>`<tr><td>${esc(gNm(k))}</td>${['f','m','c','l'].map(s=>`<td>${s==='l'&&!GLM[k]?'':T[geoTier(k,s)]}</td>`).join('')}<td class="n">${ms(k)}</td></tr>`).join('')).join('')}</tbody></table></div>`}
 /* =============== start =============== */
 const sky=$('#sky');for(let j=0;j<50;j++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
 addEventListener('resize',()=>{if(R&&R.redraw&&$('#game').classList.contains('on'))R.redraw()});
-window.__game={evoS,evOpen,evShow,evDue,evGain,evPts,evLook,evArt,EVID,EVP,voPlan,geoLines,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
+window.__game={evoS,evOpen,evShow,evDue,evGain,evPts,evLook,evArt,EVID,EVP,voPlan,geoLines,geoMark,advGames,geoS,GEOG,geoOpen,geoPick,drawGeo,startGeoCheck,startGrand,resumeGrand,questPick,usePow,HUNTG,huntS,huntBuild,TRB,PTG,PW,PTU,ptS,pickWord,drawPT,sayPT,ptMark,pwLearned,AB,addLP,unlN,UNL,PROB,svPages,get SV(){return SV},sceneStory,CHAL,get chI(){return chI},newChal,drawWorld,openCare,startQuest,finishQuest,care,visitNow,startVisit,seasonOn,specHTML,weekIdx,tapWords,SPELL,startAdv,get ADV(){return ADV},day,weekHTML,gArt,gCount,addGuard,buy,MON,GAMES,PACKS,art,newScene,startMk,viewStory,makeStory,gallery,scenePNG,get SC(){return SC},get S(){return S},get R(){return R},openGame,rollRar,genSym,SYML};
 drawHome();drawCoins();if(evDue()!=null)evShow(evDue());
 }
 </script>

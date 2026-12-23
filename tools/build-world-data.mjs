@@ -21,4 +21,5 @@ for(const f of F){const a2=f.id&&iso.numericToAlpha2(f.id),w=a2&&L[a2];if(f.prop
 const flags={};for(const k of all){const s=fs.readFileSync(`node_modules/flag-icons/flags/4x3/${k}.svg`,'utf8');let o=optimize(s,{multipass:true,floatPrecision:1}).data;if(o.length>9000){const b=await sharp(Buffer.from(s),{density:144}).resize(480).webp({quality:88}).toBuffer();flags[k]='data:image/webp;base64,'+b.toString('base64')}else{flags[k]='data:image/svg+xml,'+encodeURIComponent(o).replace(/%20/g,' ').replace(/%3D/g,'=').replace(/%3A/g,':').replace(/%2F/g,'/').replace(/%2C/g,',')}}
 const miss=all.filter(k=>!C[k]);console.log('missing',miss,'flags',JSON.stringify(flags).length,'map',JSON.stringify(land).length,land.length);
 for(const k of all)console.log(k,C[k]&&[C[k].x,C[k].y].join(','),flags[k].length);
+C.no.x=519;C.no.y=61.5; // the middle of the map shape is right on the border with Sweden
 fs.writeFileSync('out.js','/* World games: flags (flag-icons, MIT) and map shapes (Natural Earth through world-atlas). Made by a build script; sources in CREDITS.md. */\nwindow.WORLD='+JSON.stringify({trips,flags,pos:C,land})+';\n');

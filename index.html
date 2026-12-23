@@ -557,8 +557,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .gtr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .gpin{position:absolute;width:64px;height:76px;margin:-74px 0 0 -32px;z-index:2;filter:drop-shadow(0 5px 4px #0004);transform-origin:50% 100%;animation:pop .3s}
 .gpin svg{width:100%;height:100%;display:block}.gpin:active{transform:scale(.92)}.gpin.off{opacity:.35;pointer-events:none}.gpin.help{animation:gbob .5s ease-in-out infinite alternate}@keyframes gbob{to{transform:translateY(-10px)}}
-.gfp{position:absolute;z-index:2;width:66px;margin:-74px 0 0 -4px;pointer-events:none;transform-origin:0 100%;animation:pop .3s}
-.gfp img{display:block;width:62px;border:3px solid #fff;border-radius:6px;box-shadow:0 4px 8px #0005}.gfp:before{content:"";position:absolute;left:0;top:0;width:5px;height:74px;background:#6b4a2b;border-radius:4px}.gfp img{margin-left:3px}
+.gspot{position:absolute;z-index:2;width:44px;height:26px;margin:-13px 0 0 -22px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #a65b00;pointer-events:none;animation:gspot 1s ease-out infinite}@keyframes gspot{from{transform:scale(.5)}to{transform:scale(1.5);opacity:0}}
+.gcard2.sd{font-size:14px;line-height:1.15;gap:8px;padding:8px 10px}.gcard2.sd img{width:44px}.gcard2.sd .gstp{width:48px;height:48px}.gcard2.sd .big{min-height:44px;font-size:18px;padding:0 12px}
+.gfy.lo .plBub{left:112%;bottom:22%}.gfy.lo.fl .plBub{left:auto;right:112%}.gfy.lo .plBub:after{display:none}
 .glab{position:absolute;z-index:2;translate:-50% -50%;background:#16204f;color:#fff;border-radius:999px;font-weight:800;font-size:clamp(17px,2vw,22px);line-height:1;padding:9px 15px 7px;white-space:nowrap}
 button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0 #b9c0e8}button.glab.off{background:#dfe3f2;opacity:.6;pointer-events:none}button.glab.help{animation:glow 1s infinite}
 .gfy .gpl{position:absolute;left:-16%;bottom:-13%;width:132%;height:62%}.gfy.lf .gpl{transform:scaleX(-1)}
@@ -3118,31 +3119,41 @@ let gMap=null;
 function geoMap(){if(!gMap){const d=document.createElement('div');d.innerHTML=`<svg class="gmap" aria-hidden="true">${WORLD.land.map(([k,c,p])=>`<path class="${c}" data-k="${k}" data-c="${c}" d="${p}"/>`).join('')}</svg>`;gMap=d.firstChild}
  gMap.classList.remove('soft');gMap.querySelectorAll('.hl,.bad,.ask').forEach(e=>e.classList.remove('hl','bad','ask'));return gMap}
 const gPath=k=>gMap.querySelector(`[data-k="${k}"]`);
-const GWV=[95,4,892,418];
+const GWV=[88,-26,936,448];
 /* a window that shows some countries with room around them */
 function geoFit(ks,px=70,py=46,mw=190){const P=ks.map(k=>WORLD.pos[k]);let x0=Math.min(...P.map(p=>p.x))-px,x1=Math.max(...P.map(p=>p.x))+px,y0=Math.min(...P.map(p=>p.y))-py,y1=Math.max(...P.map(p=>p.y))+py*.6;if(x1-x0<mw){const c=(x0+x1)/2;x0=c-mw/2;x1=c+mw/2}return[x0,y0,x1-x0,y1-y0]}
 function geoAround(k){const p=WORLD.pos[k],[a,b,c,d]=p.b,tiny=c-a<14&&d-b<14,w=Math.max(tiny?110:170,(c-a)*2.2),h=Math.max(tiny?60:92,(d-b)*1.7);return[(a+c)/2-w/2,(b+d)/2-h/2,w,h]}
 const GPL='<svg class="gpl" viewBox="0 0 132 62"><path d="M8 16 28 34 12 44 2 30z" fill="#c9363f"/><path d="M10 34Q50 24 104 28q20 3 20 14T100 58H48Q22 54 10 34z" fill="#f04f55"/><path d="M14 38q40 12 108 6-3 14-22 14H48Q24 54 14 38z" fill="#c9363f"/><path d="M44 44h42l-14 12H34z" fill="#ffd23f"/><ellipse cx="126" cy="42" rx="4" ry="19" fill="#fff" opacity=".8"/><circle cx="125" cy="42" r="5" fill="#ffd23f"/></svg>';
 /* o: view [x,y,w,h], home (country the plane waits at, or none for the corner), soft, over(D) to add things on each draw */
 function geoStage(st,o){let D=null;st.classList.toggle('wv',o.view===GWV);st.innerHTML='<div class="gsea"></div>';const m=geoMap();if(o.soft)m.classList.add('soft');st.firstChild.appendChild(m);
- const draw=()=>{const W=st.clientWidth||900,H=st.clientHeight||300,[x,y,w,h]=o.view,s=Math.min(W/w,H/h),vx=x+w/2-W/2/s,vy=y+h/2-H/2/s;m.setAttribute('viewBox',`${vx} ${vy} ${W/s} ${H/s}`);
-  [...st.children].forEach(e=>{if(e!==st.firstChild)e.remove()});const P=(a,b)=>[(a-vx)*s,(b-vy)*s],C=k=>P(WORLD.pos[k].x,WORLD.pos[k].y);D={W,H,s,P,C,vx,vy};
-  if(o.plane!==false){const z=D.z=Math.max(64,Math.min(112,H*.3,W*.14));let q=[z*.75,H-z*.35];if(o.home){const c=C(o.home);q=[Math.max(z*.7,Math.min(W-z*.7,c[0])),Math.max(Math.min(z+48,H-8),Math.min(H-8,c[1]))]}D.A=plActor(st,plWho(),q[0],q[1],z,'me');D.A.classList.add('gfy');D.A.firstChild.insertAdjacentHTML('beforeend',GPL)}
+ const view=()=>{const W=st.clientWidth||900,H=st.clientHeight||300,[x,y,w,h]=o.view,s=Math.min(W/w,H/h),vx=x+w/2-W/2/s,vy=y+h/2-H/2/s;m.setAttribute('viewBox',`${vx} ${vy} ${W/s} ${H/s}`);const P=(a,b)=>[(a-vx)*s,(b-vy)*s],C=k=>P(WORLD.pos[k].x,WORLD.pos[k].y);D={W,H,s,P,C,vx,vy,z:Math.max(56,Math.min(94,H*.25,W*.12)),A:D&&D.A}};
+ /* the plane's belly touches the middle of the country */
+ const spot=k=>{const[cx,cy]=D.C(k),z=D.z;return[Math.max(z*.45,Math.min(D.W-z*.45,cx)),Math.max(z*.4,Math.min(D.H-z*.2,cy-z*.2))]},low=()=>D.A.classList.toggle('lo',D.A._y<D.z*.7+44);
+ const draw=()=>{view();[...st.children].forEach(e=>{if(e!==st.firstChild)e.remove()});
+  if(o.plane!==false){const z=D.z,q=o.home?spot(o.home):[z*.75,D.H-z*.35];D.A=plActor(st,plWho(),q[0],q[1],z,'me');D.A.classList.add('gfy');D.A.firstChild.insertAdjacentHTML('beforeend',GPL);low()}
   if(o.over)o.over(D)};
  plWatch(st,draw);if(!D)draw();
  const api2={get D(){return D},
-  pin(k){const[c,y]=D.C(k),e=document.createElement('div');e.className='gfp';e.innerHTML=gFlag(k,'');e.style.left=c+'px';e.style.top=y+'px';st.appendChild(e)},
+  ring(k){const[x,y]=D.C(k),e=st.querySelector('.gspot')||document.createElement('div');e.className='gspot';e.style.left=x+'px';e.style.top=y+'px';if(!e.parentNode)st.appendChild(e)},
   label(k,t,x,y){const e=document.createElement('div');e.className='glab';e.textContent=t;st.appendChild(e);const w=e.offsetWidth/2+6;e.style.left=Math.max(w,Math.min(D.W-w,x))+'px';e.style.top=Math.max(24,Math.min(D.H-24,y))+'px';return e},
-  fly(k,done){st._act=true;plHush();const d=D,A=d.A,[cx,cy]=d.C(k),side=cx>d.W*.62?-1:1,x=Math.max(d.z*.6,Math.min(d.W-d.z*.6,cx+side*d.z*.72)),y=Math.max(d.z*1.05,Math.min(d.H-8,cy+d.z*.45)),x0=A._x,y0=A._y,dist=Math.hypot(x-x0,y-y0),ms=Math.max(500,Math.min(1300,dist*1.7)),h=Math.min(70,dist*.2);
-   A.classList.toggle('lf',x<x0);PLS.whoosh();const t=document.createElement('div');t.innerHTML=`<svg class="gtr"><path d="M${x0} ${y0-d.z*.3}Q${(x0+x)/2} ${(y0+y)/2-d.z*.3-h*2} ${x} ${y-d.z*.3}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round" opacity=".9"/></svg>`;st.appendChild(t.firstChild);plHop(A,x,y,h,ms);
-   plWait(ms+40,()=>{const p=gPath(k);if(p){p.classList.remove('ask','bad');p.classList.add('hl');p.parentNode.appendChild(p)}api2.pin(k);plBurst(st,cx,cy,12,plSvg(PLEL[7]),{up:1,s:22,r:100});plJoy(A,2);geoS().at=k;done()})}};
- return api2}
+  fly(k,done){st._act=true;plHush();const{A,z}=D,[cx,cy]=D.C(k),[x,y]=spot(k),x0=A._x,y0=A._y,dist=Math.hypot(x-x0,y-y0),ms=Math.max(500,Math.min(1300,dist*1.7)),h=Math.min(70,dist*.2),b0=y0+z*.2;
+   A.classList.toggle('lf',x<x0);PLS.whoosh();const t=document.createElement('div');t.innerHTML=`<svg class="gtr"><path d="M${x0} ${b0}Q${(x0+cx)/2} ${(b0+cy)/2-h*2} ${cx} ${cy}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round" opacity=".9"/></svg>`;st.appendChild(t.firstChild);plHop(A,x,y,h,ms);low();
+   plWait(ms+40,()=>{const p=gPath(k);if(p){p.classList.remove('ask','bad');p.classList.add('hl');p.parentNode.appendChild(p)}api2.ring(k);plBurst(st,cx,cy,12,plSvg(PLEL[7]),{up:1,s:22,r:100});plJoy(A,2);geoS().at=k;
+    /* when the stage changes size after the landing (help text goes away, the iPad turns), everything moves with the map */
+    const settle=()=>{if(!A.isConnected||!st.clientWidth||Math.abs(st.clientWidth-D.W)+Math.abs(st.clientHeight-D.H)<2)return;view();const g=st.querySelector('.gtr');if(g)g.remove();const[a,b]=spot(k),q=D.z;A._x=a;A._y=b;A._s=q;A.style.cssText=`left:${a-q/2}px;top:${b-q*.9}px;width:${q}px;height:${q}px`;low();api2.ring(k);const c=st.querySelector('.gcard2');if(c)geoCardAt(st,c,D,k)};
+    settle();try{new ResizeObserver(settle).observe(st)}catch(e){}done()})}};
+ return st._geo=api2}
+/* the info card sits at the bottom, or at the top when it would cover the country */
+function geoCardAt(st,c,D,k){const[x,y]=D.C(k),s=st.querySelector('.gov.sm');c.style.cssText='';c.classList.remove('sd');if(y+24<D.H-12-c.offsetHeight||Math.abs(x-D.W/2)>c.offsetWidth/2+D.z*.6)return;c.style.bottom='auto';c.style.top='12px';
+ /* a phone on its side has no room above or below: use the side away from the country */
+ if(y-D.z<24+c.offsetHeight){c.classList.add('sd');c.style.maxWidth=D.W*.42+'px';c.style.translate='0 0';c.style.left=x>D.W/2?'12px':D.W*.58-12+'px';return}
+ if(s){const w=D.W-s.offsetWidth*.42-34;c.style.maxWidth=w+'px';c.style.translate='0 0';c.style.left=(s.classList.contains('lt')?D.W-12-Math.min(w,c.offsetWidth):12)+'px'}}
 /* what every answer ends with: where it is, a fact after a miss, and any new stamp */
 function geoEnd(me,st,k,s,o={}){me.hold=true;let got=0;me.onWin=m=>{const g=geoS(),d=dkey();g.q[d]=(g.q[d]|0)+1;const old=dkey(new Date(Date.now()-20*864e5));Object.keys(g.q).forEach(x=>{if(x<old)delete g.q[x]});got=geoMark(k,s,m===0);if(!GSN[s])got=0;me._m=m};
  me.after=()=>{const w=document.querySelector('#gBody .why');if(w)w.remove();const i=GI[k],m=me._m,line=o.line||`${gCap(gThe(k))} is in ${GCT[i.ct][0]}.`,fact=o.fact||i.fact,c=document.createElement('div');c.className='gcard2';
   c.innerHTML=`${gFlag(k,'')}<div><b>${esc(line)}</b>${m?`<br>${esc(fact)}`:got?`<br>${got===2?'Your stamp turned gold!':'New passport stamp!'}`:''}</div>${got&&!m?geoStamp(s,got):''}${m?'<button class="big">Next</button>':''}`;
   const go=()=>{if(R===me&&me.next){const n=me.next;me.next=null;n()}};
-  plWait(300,()=>{if(R!==me)return;st.appendChild(c);if(got&&!m)plWait(400,()=>PLS.boom&&snd('clunk'));const b=c.querySelector('button');if(b)b.onclick=()=>{ac();SFX.tap();go()}});
+  plWait(300,()=>{if(R!==me)return;st.appendChild(c);if(st._geo)geoCardAt(st,c,st._geo.D,k);if(got&&!m)plWait(400,()=>PLS.boom&&snd('clunk'));const b=c.querySelector('button');if(b)b.onclick=()=>{ac();SFX.tap();go()}});
   let t=m?0:setTimeout(go,got?3800:3200);
   /* when the voice is on, wait until it has finished the sentence */
   setTimeout(()=>{if(R===me)say(gSpoken(m?`${line} ${fact}`:line),false,d=>{if(!m&&R===me){clearTimeout(t);t=setTimeout(go,Math.max(got?2500:1900,d*1000+600))}})},1300)}}

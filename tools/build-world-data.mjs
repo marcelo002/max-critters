@@ -16,7 +16,7 @@ for(const f of F){const a2=f.id&&iso.numericToAlpha2(f.id),w=a2&&L[a2];if(f.prop
  let P=polys(f.geometry).map(c=>({c,a:geoArea({type:'Polygon',coordinates:c})})).sort((a,b)=>b.a-a.a);const main={type:'Polygon',coordinates:P[0].c},mc=geoCentroid(main);
  const far=['fr','nl','gb','es','pt','no'].includes(k)?P.filter(p=>geoDistance(geoCentroid({type:'Polygon',coordinates:p.c}),mc)>.45):[];P=P.filter(p=>!far.includes(p));
  for(const p of far){const d=path({type:'Polygon',coordinates:p.c});if(d)land.push([k+'_far',(q=>k==='fr'&&q[0]<-30&&q[1]<7?'sa':'')(geoCentroid({type:'Polygon',coordinates:p.c})),d])}
- const d=path({type:'MultiPolygon',coordinates:P.map(p=>p.c)});if(!d)continue;land.push([k,ct,d,k==='tr'?'Turkey':w?w.name:f.properties.name]);
+ const d=path({type:'MultiPolygon',coordinates:P.map(p=>p.c)});if(!d)continue;land.push([k,ct,d,k==='tr'?'Turkey':w?w.name:f.properties.name.replace('N. ','Northern ')]);
  if(all.includes(k)){const c=path.centroid(main).map(v=>+v.toFixed(1)),b=path.bounds(main).flat().map(v=>+v.toFixed(1));C[k]={x:c[0],y:c[1],b}}}
 const flags={};for(const k of all){const s=fs.readFileSync(`node_modules/flag-icons/flags/4x3/${k}.svg`,'utf8');let o=optimize(s,{multipass:true,floatPrecision:1}).data;if(o.length>9000){const b=await sharp(Buffer.from(s),{density:144}).resize(480).webp({quality:88}).toBuffer();flags[k]='data:image/webp;base64,'+b.toString('base64')}else{flags[k]='data:image/svg+xml,'+encodeURIComponent(o).replace(/%20/g,' ').replace(/%3D/g,'=').replace(/%3A/g,':').replace(/%2F/g,'/').replace(/%2C/g,',')}}
 const miss=all.filter(k=>!C[k]);console.log('missing',miss,'flags',JSON.stringify(flags).length,'map',JSON.stringify(land).length,land.length);

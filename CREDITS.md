@@ -1,4 +1,10 @@
-# Sound credits
+# Sound and voice credits
+
+## Voices
+
+The clips in `voice/` were made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0): Bella (`af_bella`) reads English and Dora (`pf_dora`) reads Brazilian Portuguese. `voice/en.json` and `voice/pt.json` list every phrase that has a clip. A new line in the game needs new clips, or the iPad's own voice reads it.
+
+## Sounds
 
 The clips in `sfx/` were cut, mixed and pitched from these sources.
 

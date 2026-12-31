@@ -599,11 +599,16 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 .gov [data-z]{cursor:pointer;fill:currentColor}.gov [data-z].dim{stroke:#fff;stroke-width:1.5}.gov [data-z].help{animation:gask2 .6s ease-in-out infinite alternate}@keyframes gask2{to{opacity:.45}}
 .gpots{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding-bottom:8px}.gpot{display:grid;justify-items:center;gap:3px;background:#fff;color:var(--dark);border-radius:20px;padding:8px 8px 6px;min-width:88px;font-size:16px;font-weight:800;line-height:1;box-shadow:0 5px 0 #b9c0e8}.gpot[hidden]{display:none}
 .gpot i{width:54px;height:54px;border-radius:50%;box-shadow:inset 0 0 0 2px #0003,inset 0 -7px 0 #0002;display:grid;place-items:center;font-style:normal;font-size:30px}.gpot.on{outline:5px solid var(--add);transform:translateY(-5px)}.gpot.help{animation:glow 1s infinite}
-#game.plgeo .choices .ch.word{display:flex;align-items:center;justify-content:center;gap:12px}#game.plgeo .gst .plA{z-index:5}.gcn{display:block}.gfs{display:block;height:clamp(40px,7vh,64px);aspect-ratio:4/3;object-fit:cover;flex:none;border-radius:6px;box-shadow:0 0 0 2px #0002;pointer-events:none}
+@media (orientation:portrait){.gpots{gap:10px 8px}.gpot{min-width:0;width:calc((100% - 72px)/8);max-width:92px;font-size:14px}}#game.plgeo .choices .ch.word{display:flex;align-items:center;justify-content:center;gap:12px}#game.plgeo .gst .plA{z-index:5}.gpots.off{visibility:hidden}.gov.sm.q{scale:.21}
+.ghalf{position:relative;display:inline-block;line-height:0}.ghalf i{position:absolute;left:50%;top:0;right:0;bottom:0;background:#16204f;color:#fff;border-radius:0 8px 8px 0;display:grid;place-items:center;font-style:normal;font-size:34px;line-height:1;transition:opacity .4s}.ghalf.all i{opacity:0}
+#game.plgeo .choices.c8{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none;gap:10px}#game.plgeo .choices.c8 .ch{padding:8px}.choices.c8 .gfl{height:auto;width:100%}
+#geobook .gmh{font-size:20px;opacity:.85}.gmo{background:#ffffff26;color:#fff;box-shadow:none}.gmo i{font-style:normal;font-size:44px;font-weight:800}
+.gcn{display:block}.gfs{display:block;height:clamp(40px,7vh,64px);aspect-ratio:4/3;object-fit:cover;flex:none;border-radius:6px;box-shadow:0 0 0 2px #0002;pointer-events:none}
 #game.plgeo .choices.w6{grid-template-columns:repeat(3,minmax(0,1fr))}#game.plgeo .choices .ch.word{font-size:clamp(19px,2.3vw,26px);min-height:72px;line-height:1.1}
 .choices.lmks .ch{padding:7px;min-height:0;position:relative}#game.plgeo .choices.lmks .glmk{width:auto;max-width:100%;height:clamp(84px,16vh,140px);aspect-ratio:4/3;pointer-events:none}
 .gsr{display:flex;gap:6px}.glr{display:flex;gap:18px;align-items:center;font-size:21px}.glr .glmk{width:min(210px,34%);height:auto;aspect-ratio:4/3;flex:none}
 .gwt .ss{flex-wrap:nowrap;justify-content:center;gap:2px}.gwt .gstp{width:min(44px,24%);height:auto;aspect-ratio:1}
+@media (orientation:portrait),(max-width:900px){#game.plgeo .choices.c8{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (orientation:portrait){#game.plgeo .choices.lmks{grid-template-columns:1fr 1fr;max-width:560px}#game.plgeo .choices.c4:not(.flags):not(.lmks){grid-template-columns:1fr 1fr}}
 @media (orientation:landscape) and (max-height:760px){.gcs .gcard{min-height:92px;padding-top:8px;padding-bottom:8px}#geoB .gst{min-height:150px}#geoPg .gst{height:20vh}.gpgr>img{width:150px}.glr .glmk{width:150px}}
 @media (max-width:700px){.gcs{grid-template-columns:1fr 1fr}.gcs #gBook{grid-column:span 2}}
@@ -844,6 +849,7 @@ button.glab{min-height:46px;background:#fff;color:var(--dark);box-shadow:0 5px 0
 <script async src="world-data.js"></script>
 <script async src="story-art.js"></script>
 <script async src="world-art.js"></script>
+<script async src="world-flags.js"></script>
 <script src="map.js"></script>
 <script>
 {
@@ -1924,7 +1930,7 @@ function drawHome(){if(MAP)MAP.leave();evHome();drawVisit();const ab=$('#advBtn'
 let MAP=null,mapGo=false;
 function drawMenu(){if(!MAP)MAP=critterMap({get S(){return S},GAMES,PTG,GEOG,MON,esc,gs,toast,save,show,coins:()=>drawCoins(),critter:plArt,buddy:plWho,owned:ownedIds,tap:()=>{ac();SFX.tap()},good:()=>SFX.good(),bad:()=>SFX.bad(),
   words:()=>[PW.filter(pwLearned).length,PW.length],stamps:()=>[geoStamps(),geoSlots(GALL)],lock:g=>g.kind==='pt'&&ptS().u<g.need?`Opens after unit ${g.need-1}`:'',
-  play:g=>{if(g.hub||(g.kind==='geo'&&(!window.WORLD||!window.WORLDART||!geoS().ck))){show(g.hub?g.key:'geo');return}if(g.kind==='pt')ptPlay(g.key);else openGame(g.key);mapGo=true}});
+  play:g=>{if(g.hub||(g.kind==='geo'&&(!geoLoaded()||!geoS().ck))){show(g.hub?g.key:'geo');return}if(g.kind==='pt')ptPlay(g.key);else openGame(g.key);mapGo=true}});
  MAP.draw()}
 
 /* =============== packs =============== */
@@ -2642,7 +2648,7 @@ const TALK=['Tell a grown-up how you solved the last question.','Find 3 round th
 let ADV=null;
 function advGames(){const now=Date.now();const sc=GAMES.map(g=>{const ss=S.stats[g.key]||{};let n=0,f=0;Object.values(ss).forEach(s=>{n+=s.n;f+=s.first});const due=(S.due||[]).filter(d=>d.g===g.key&&d.at<=now).length;
   return{k:g.key,kind:g.kind,w:(n>=3?1-f/n:.25)+Math.min(due,3)*.2+Math.random()*.3}}).sort((a,b)=>b.w-a.w);
- const out=[sc[0]];out.push(sc.find(x=>x.kind!==sc[0].kind));out.push(sc.find(x=>!out.includes(x)));const o=out.map(x=>x.k),pg=ptOpen().filter(k=>k!=='ps'&&k!=='pm');const ex=[];if(pg.length&&Math.random()<.5)ex.push(pg[Math.floor(Math.random()*pg.length)]);if(geoS().ck&&window.WORLD&&window.WORLDART&&Math.random()<.5)ex.push(GEOG[Math.floor(Math.random()*GEOG.length)].key);if(ex.length)o[2]=ex[Math.floor(Math.random()*ex.length)];if(ownedIds().length>=3&&Math.random()<1/3)o[1]='hc';return shuffle(o)}
+ const out=[sc[0]];out.push(sc.find(x=>x.kind!==sc[0].kind));out.push(sc.find(x=>!out.includes(x)));const o=out.map(x=>x.k),pg=ptOpen().filter(k=>k!=='ps'&&k!=='pm');const ex=[];if(pg.length&&Math.random()<.5)ex.push(pg[Math.floor(Math.random()*pg.length)]);if(geoS().ck&&geoLoaded()&&Math.random()<.5)ex.push(GEOG[Math.floor(Math.random()*GEOG.length)].key);if(ex.length)o[2]=ex[Math.floor(Math.random()*ex.length)];if(ownedIds().length>=3&&Math.random()<1/3)o[1]='hc';return shuffle(o)}
 const advDone=()=>day().adv>0;
 function limitHit(){return S.limit>0&&day().sec>=(S.limit+(day().extra|0))*60}
 function rest(){$('#restT').textContent=`You played ${Math.round(day().sec/60)} minutes today.`;const b=buddyId();$('#restArt').innerHTML=b!=null?art(b,tierOf(S.owned[b])):'';$('#restOv').classList.add('on');say('Time for a rest! See you tomorrow.')}
@@ -3157,6 +3163,160 @@ no|Oslo|eu|red, with a blue cross that has a white edge|In the far north, the su
 se|Stockholm|eu|blue, with a yellow cross|There is a hotel here made of ice and snow.
 dk|Copenhagen|eu|red, with a white cross|The man who wrote The Little Mermaid came from here.
 fi|Helsinki|eu|white, with a blue cross|You can visit Santa Claus in his village here.`.split('\n').map(x=>{const[k,cap,ct,flag,fact]=x.split('|');return[k,{cap,ct,flag,fact}]}));
+/* the rest of the world, for the flag games: code | name | capital (blank where there is none to teach) | continent | 1 famous to 3 rare | what the flag looks like | a fact */
+const GXI=`al|Albania|Tirana|eu|2|red, with a black eagle that has two heads
+ad|Andorra|Andorra la Vella|eu|3|blue, yellow and red stripes, with a shield in the middle
+at|Austria|Vienna|eu|1|red, white and red stripes|The composer Mozart was born here.
+by|Belarus|Minsk|eu|3|red and green, with a red and white pattern on the side
+be|Belgium|Brussels|eu|1|three tall stripes: black, yellow and red|It is famous for waffles and chocolate.
+ba|Bosnia and Herzegovina|Sarajevo|eu|3|blue, with a yellow triangle and a line of white stars
+bg|Bulgaria|Sofia|eu|2|white, green and red stripes
+hr|Croatia|Zagreb|eu|1|red, white and blue stripes, with a checkered shield|The necktie comes from here.
+cy|Cyprus|Nicosia|eu|2|white, with an orange island and two green branches
+cz|Czechia|Prague|eu|2|white and red, with a blue triangle on the side
+ee|Estonia|Tallinn|eu|2|blue, black and white stripes
+hu|Hungary|Budapest|eu|2|red, white and green stripes|The Rubik's Cube was invented here.
+lv|Latvia|Riga|eu|3|dark red, with a white stripe in the middle
+li|Liechtenstein|Vaduz|eu|3|blue and red, with a gold crown
+lt|Lithuania|Vilnius|eu|3|yellow, green and red stripes
+lu|Luxembourg|Luxembourg|eu|3|red, white and light blue stripes|It is a small country, and every bus and train ride is free.
+mt|Malta|Valletta|eu|2|white and red, with a small cross in the corner
+md|Moldova|Chisinau|eu|3|blue, yellow and red, with an eagle in the middle
+mc|Monaco|Monaco|eu|2|red on top and white below|Race cars zoom through its streets every year.
+me|Montenegro|Podgorica|eu|3|red, with a gold edge and a gold eagle
+mk|North Macedonia|Skopje|eu|2|red, with a big yellow sun
+pl|Poland|Warsaw|eu|1|white on top and red below|Marie Curie, a famous scientist, was born here.
+ro|Romania|Bucharest|eu|2|three tall stripes: blue, yellow and red
+ru|Russia|Moscow|eu|1|white, blue and red stripes|It is the biggest country in the world.
+sm|San Marino|San Marino|eu|3|white and light blue, with a green wreath and three towers|It is a tiny country with Italy all around it.
+rs|Serbia|Belgrade|eu|3|red, blue and white stripes, with an eagle on a shield
+sk|Slovakia|Bratislava|eu|3|white, blue and red stripes, with a white cross on a red shield
+si|Slovenia|Ljubljana|eu|3|white, blue and red stripes, with a mountain on a small shield
+ua|Ukraine|Kyiv|eu|1|blue on top and yellow below|Its flag looks like a blue sky over a yellow field.
+va|Vatican City|Vatican City|eu|2|yellow and white, with two crossed keys|It is the smallest country in the world, and the Pope lives here.
+dz|Algeria|Algiers|af|1|green and white, with a red moon and star|It is the biggest country in Africa.
+ao|Angola|Luanda|af|2|red and black, with half a gear and a star in yellow
+bj|Benin|Porto-Novo|af|3|a green side, with yellow on top of red
+bw|Botswana|Gaborone|af|2|light blue, with a black stripe that has white edges|More elephants live here than in any other country.
+bf|Burkina Faso|Ouagadougou|af|3|red and green, with a yellow star
+bi|Burundi|Gitega|af|3|a white X, with red and green parts and three red stars
+cv|Cape Verde|Praia|af|2|blue, with white and red stripes and a circle of yellow stars
+cm|Cameroon|Yaoundé|af|2|green, red and yellow, with a yellow star
+cf|the Central African Republic|Bangui|af|3|blue, white, green and yellow stripes, with a red stripe going down
+td|Chad|N'Djamena|af|3|three tall stripes: blue, yellow and red
+km|the Comoros|Moroni|af|3|four stripes and a green triangle with a moon and four stars
+cg|the Republic of the Congo|Brazzaville|af|3|green and red, with a yellow stripe going up across it
+cd|the Democratic Republic of the Congo|Kinshasa|af|2|bright blue, with a red stripe going up across it and a yellow star
+ci|Ivory Coast|Yamoussoukro|af|2|three tall stripes: orange, white and green
+dj|Djibouti|Djibouti|af|3|light blue and green, with a red star on a white triangle|A salty lake here is the lowest place in Africa.
+gq|Equatorial Guinea||af|3|green, white and red stripes, with a blue triangle and a tree|Part of this country is on islands.
+er|Eritrea|Asmara|af|3|a big red triangle with a gold branch, and green and blue parts
+sz|Eswatini|Mbabane|af|3|blue, yellow and dark red stripes, with a shield and spears
+ga|Gabon|Libreville|af|3|green, yellow and blue stripes
+gm|the Gambia|Banjul|af|3|red, blue and green stripes with thin white lines
+gn|Guinea|Conakry|af|3|three tall stripes: red, yellow and green
+gw|Guinea-Bissau|Bissau|af|3|a red side with a black star, and yellow on top of green
+ls|Lesotho|Maseru|af|3|blue, white and green stripes, with a black hat|South Africa is all around it.
+lr|Liberia|Monrovia|af|2|red and white stripes, with one white star on a blue corner
+ly|Libya|Tripoli|af|2|red, black and green stripes, with a white moon and star
+mw|Malawi|Lilongwe|af|3|black, red and green stripes, with half a red sun
+ml|Mali|Bamako|af|3|three tall stripes: green, yellow and red
+mr|Mauritania|Nouakchott|af|3|green, with a yellow moon and star and two red stripes
+mu|Mauritius|Port Louis|af|2|four stripes: red, blue, yellow and green|The dodo, a bird that is gone now, lived here.
+mz|Mozambique|Maputo|af|2|green, black and yellow stripes, with a red triangle and a star
+na|Namibia|Windhoek|af|2|blue and green, with a red stripe going up across it and a yellow sun
+ne|Niger|Niamey|af|3|orange, white and green stripes, with an orange circle
+rw|Rwanda|Kigali|af|2|blue, yellow and green stripes, with a sun in the corner|Mountain gorillas live here.
+st|São Tomé and Príncipe|São Tomé|af|3|green and yellow, with a red triangle and two black stars
+sn|Senegal|Dakar|af|2|green, yellow and red, with a green star in the middle
+sc|Seychelles|Victoria|af|2|five colors spreading out from one corner
+sl|Sierra Leone|Freetown|af|3|green, white and blue stripes
+so|Somalia|Mogadishu|af|2|light blue, with one white star
+ss|South Sudan|Juba|af|3|black, red and green stripes, with a yellow star on a blue triangle
+sd|Sudan|Khartoum|af|3|red, white and black stripes, with a green triangle|It has more pyramids than Egypt.
+tg|Togo|Lomé|af|3|green and yellow stripes, with a white star on a red corner
+tn|Tunisia|Tunis|af|1|red, with a red moon and star in a white circle
+ug|Uganda|Kampala|af|2|black, yellow and red stripes, with a bird in the middle
+zm|Zambia|Lusaka|af|3|green, with an orange eagle over red, black and orange bars
+zw|Zimbabwe|Harare|af|2|green, yellow, red and black stripes, with a gold bird on a red star
+af|Afghanistan|Kabul|as|2|three tall stripes: black, red and green, with a white picture in the middle
+am|Armenia|Yerevan|as|3|red, blue and orange stripes
+az|Azerbaijan|Baku|as|3|light blue, red and green stripes, with a white moon and star
+bh|Bahrain|Manama|as|2|red, with a white side that has five points
+bd|Bangladesh|Dhaka|as|1|green, with a big red circle|Bengal tigers live in its forests.
+bt|Bhutan|Thimphu|as|1|yellow and orange, with a white dragon|There is a dragon on its flag.
+bn|Brunei|Bandar Seri Begawan|as|3|yellow, with white and black stripes and a red picture
+kh|Cambodia|Phnom Penh|as|1|blue and red, with a white temple|The biggest temple in the world, Angkor Wat, is here.
+ge|Georgia|Tbilisi|as|2|white, with one big red cross and four small ones
+id|Indonesia||as|1|red on top and white below|It has more than seventeen thousand islands.
+ir|Iran|Tehran|as|2|green, white and red stripes, with a red sign in the middle
+iq|Iraq|Baghdad|as|2|red, white and black stripes, with green writing
+il|Israel||as|1|white, with two blue stripes and a blue star|People float easily in the very salty Dead Sea here.
+jo|Jordan|Amman|as|2|black, white and green stripes, with a white star on a red triangle
+kz|Kazakhstan|Astana|as|1|light blue, with a yellow sun and an eagle under it|The first person to go to space took off from here.
+kw|Kuwait|Kuwait City|as|2|green, white and red stripes, with a black shape on the side
+kg|Kyrgyzstan|Bishkek|as|3|red, with a yellow sun
+la|Laos|Vientiane|as|2|red and blue stripes, with a white circle in the middle
+lb|Lebanon|Beirut|as|1|red, white and red stripes, with a green tree|There is a cedar tree on its flag.
+my|Malaysia|Kuala Lumpur|as|1|red and white stripes, with a yellow moon and star on a blue corner|The biggest flower in the world grows in its rainforest.
+mv|the Maldives|Malé|as|2|red, with a white moon on a green box
+mn|Mongolia|Ulaanbaatar|as|2|red, blue and red, with a yellow sign on the side
+mm|Myanmar|Naypyidaw|as|3|yellow, green and red stripes, with a big white star
+kp|North Korea|Pyongyang|as|1|blue and red, with a red star in a white circle
+om|Oman|Muscat|as|3|a red side, with white, red and green stripes
+pk|Pakistan|Islamabad|as|1|dark green, with a white side and a white moon and star|The second tallest mountain in the world is here.
+ph|the Philippines|Manila|as|1|blue and red, with a yellow sun on a white triangle|It is made of more than seven thousand islands.
+qa|Qatar|Doha|as|2|dark red, with a white side that has nine points
+sa|Saudi Arabia|Riyadh|as|1|green, with white writing and a sword|It is the biggest country with no rivers.
+sg|Singapore|Singapore|as|1|red and white, with a white moon and five stars|It is a whole country in one city.
+lk|Sri Lanka||as|1|a gold lion with a sword, next to green and orange stripes|There is a lion on its flag.
+sy|Syria|Damascus|as|2|green, white and black stripes, with three red stars
+tj|Tajikistan|Dushanbe|as|3|red, white and green stripes, with a yellow crown and stars
+tl|Timor-Leste|Dili|as|3|red, with a yellow and a black triangle and a white star
+tm|Turkmenistan|Ashgabat|as|3|green, with a red carpet pattern and a white moon
+uz|Uzbekistan|Tashkent|as|2|light blue, white and green stripes, with a moon and many stars
+ye|Yemen|Sanaa|as|3|red, white and black stripes
+ps|Palestine||as|2|black, white and green stripes, with a red triangle|Olive trees have grown here for thousands of years.
+ag|Antigua and Barbuda|Saint John's|na|3|a yellow sun on black, blue and white, with red on both sides
+bs|the Bahamas|Nassau|na|1|blue, yellow and blue stripes, with a black triangle|Pigs swim in the sea at one of its beaches.
+bb|Barbados|Bridgetown|na|2|blue and yellow, with a black trident in the middle
+bz|Belize|Belmopan|na|2|blue, with thin red edges and a big white circle
+dm|Dominica|Roseau|na|3|green, with a parrot in a red circle|There is a parrot on its flag.
+do|the Dominican Republic|Santo Domingo|na|1|a white cross, with blue and red boxes
+sv|El Salvador|San Salvador|na|3|blue, white and blue stripes, with a green wreath in the middle
+gd|Grenada|Saint George's|na|3|yellow and green triangles, with a red edge and yellow stars
+gt|Guatemala|Guatemala City|na|2|light blue, white and light blue tall stripes, with a green bird
+ht|Haiti|Port-au-Prince|na|2|blue on top of red, with a white box in the middle
+hn|Honduras|Tegucigalpa|na|2|blue, white and blue stripes, with five blue stars
+ni|Nicaragua|Managua|na|3|blue, white and blue stripes, with a triangle in the middle
+pa|Panama|Panama City|na|1|four boxes, with one blue star and one red star|Big ships cross from one ocean to the other here.
+kn|Saint Kitts and Nevis|Basseterre|na|3|green and red, with two white stars on a black stripe
+lc|Saint Lucia|Castries|na|3|light blue, with a black and yellow triangle
+vc|Saint Vincent and the Grenadines|Kingstown|na|3|blue, yellow and green, with three green diamonds
+tt|Trinidad and Tobago|Port of Spain|na|1|red, with a black stripe that has white edges
+bo|Bolivia|Sucre|sa|1|red, yellow and green stripes, with a picture in the middle|A salt desert here looks like a giant mirror when it rains.
+gy|Guyana|Georgetown|sa|2|green, with a yellow arrow and a red triangle
+py|Paraguay|Asunción|sa|1|red, white and blue stripes, with a small circle in the middle
+sr|Suriname|Paramaribo|sa|2|green, white and red stripes, with a yellow star
+uy|Uruguay|Montevideo|sa|1|white and blue stripes, with a yellow sun in the corner|The first soccer World Cup was played here.
+ve|Venezuela|Caracas|sa|1|yellow, blue and red stripes, with a curve of white stars|The tallest waterfall in the world is here.
+ki|Kiribati|South Tarawa|oc|2|a yellow bird over a sun and ocean waves
+mh|the Marshall Islands|Majuro|oc|3|blue, with orange and white rays and a white star
+fm|Micronesia|Palikir|oc|3|light blue, with four white stars
+nr|Nauru||oc|3|blue, with a thin yellow line and a white star under it|It is the smallest island country in the world.
+pw|Palau|Ngerulmud|oc|2|light blue, with a yellow circle
+pg|Papua New Guinea|Port Moresby|oc|1|red and black, with a yellow bird and white stars|People here speak more than eight hundred languages.
+ws|Samoa|Apia|oc|2|red, with white stars on a blue corner
+sb|the Solomon Islands|Honiara|oc|3|blue and green, with a yellow line and five white stars
+to|Tonga|Nuku'alofa|oc|2|red, with a red cross in a white corner
+tv|Tuvalu|Funafuti|oc|3|light blue, with yellow stars and a small British flag in the corner
+vu|Vanuatu|Port Vila|oc|3|red and green, with a black triangle and a yellow Y on its side`;
+const GX={};GXI.split('\n').forEach(x=>{const[k,n,cap,ct,t,flag,fact]=x.split('|');GN[k]=n;GX[k]=+t;GI[k]={cap,ct,flag,fact:fact||`The capital is ${cap}.`}});
+/* the flags and places of these countries come from world-flags.js */
+function geoLoaded(){if(!window.WORLD||!window.WORLDART||!window.WORLDFLAGS)return false;if(!WORLD.more){WORLD.more=1;Object.assign(WORLD.flags,WORLDFLAGS.flags);Object.entries(WORLDFLAGS.pos).forEach(([k,p])=>WORLD.pos[k]={...p,b:[p.x-9,p.y-6,p.x+9,p.y+6]})}return true}
+/* on two continents: both answers are right */
+const GC2={ru:'as',tr:'eu',kz:'eu',az:'eu',ge:'eu'};
+const geoIn=k=>`${gCap(gThe(k))} is in ${GC2[k]?'both Europe and Asia':GCT[GI[k].ct][0]}.`;
 const GCT={na:['North America',255,92],sa:['South America',352,282],eu:['Europe',528,66],as:['Asia',735,112],af:['Africa',545,212],oc:['Oceania',856,325]};
 const GTR=[{n:'First Stops',c:'us br ca mx fr it jp eg'},{n:'Europe',c:'gb es pt de gr nl ie ch'},{n:'The Americas',c:'ar pe cl co cu jm cr ec'},{n:'Asia',c:'cn in kr th vn np tr ae'},{n:'Africa',c:'ke ma ng gh et mg za tz'},{n:'Far North and Far South',c:'au nz fj is no se dk fi'}].map(t=>({n:t.n,c:t.c.split(' ')}));
 const GMAX=GTR.length;
@@ -3171,7 +3331,7 @@ const GAB=MON.length;
 const geoBookHTML=card=>{const M=MON.slice(GAB,GAB+GMAX);return `<h3 style="grid-column:1/-1;margin:6px 0 0">World travelers ${M.filter(m=>S.owned[m.id]).length}/${M.length}</h3>`+M.map((m,i)=>card(m,'World trip '+(i+1))).join('')};
 
 /* what Max knows. c[country][skill] = {r: right first tries, d: days with one, m: misses, due}. Skills: f flag, m map, c capital, l landmark, q clues (no stamp) */
-const GSK=k=>GLM[k]?['f','m','c','l']:['f','m','c'],GSN={f:'Flag',m:'Map',c:'Capital',l:'Landmark'},GALL=GTR.flatMap(t=>t.c);
+const GSK=k=>GX[k]?['f']:GLM[k]?['f','m','c','l']:['f','m','c'],GSN={f:'Flag',m:'Map',c:'Capital',l:'Landmark'},GALL=GTR.flatMap(t=>t.c);
 const geoCount=ks=>ks.reduce((a,k)=>a+GSK(k).filter(s=>geoTier(k,s)).length,0),geoSlots=ks=>ks.reduce((a,k)=>a+GSK(k).length,0);
 function geoS(){const g=S.geo=S.geo||{};g.c=g.c||{};g.t=g.t||1;g.tb=g.tb||[];g.na=g.na||[];g.q=g.q||{};return g}
 const geoC=(k,s)=>{const g=geoS(),c=g.c[k]=g.c[k]||{};return c[s]=c[s]||{r:0,d:[],m:0}};
@@ -3183,9 +3343,13 @@ const geoOpen=()=>GTR.slice(0,Math.min(GMAX,geoS().t)).flatMap(t=>t.c);
 /* a trip is finished when every stamp in it is there. Gold is extra */
 const geoDone=t=>t.c.every(k=>GSK(k).every(s=>geoTier(k,s)));
 let geoLast=[];
-function geoPick(s,f){const g=geoS(),now=Date.now(),pool=geoOpen().filter(k=>!f||f(k)),nw=GTR[Math.min(GMAX,g.t)-1].c;
- const w=pool.map(k=>{if(geoLast.includes(k))return .02;const x=geoGet(k,s);let v=x.d.length>=3?1:x.r?3:4;if(x.due&&x.due<=now)v=9;else if(nw.includes(k)&&x.d.length<3)v+=2;return v});
- let r=rand()*w.reduce((a,b)=>a+b,0),i=0;for(;i<pool.length-1;i++){r-=w[i];if(r<=0)break}geoLast.push(pool[i]);if(geoLast.length>4)geoLast.shift();return pool[i]}
+/* a country does not come back until about two thirds of the others have had a turn; one missed on an earlier day may come sooner */
+function geoPick(s,f,from){const g=geoS(),now=Date.now(),pool=(from||geoOpen()).filter(k=>!f||f(k)),nw=GTR[Math.min(GMAX,g.t)-1].c,R0=g.rec=g.rec||{},seen=(R0[s]||[]).filter(k=>pool.includes(k)),old=new Set(seen.slice(-Math.floor(pool.length*.65))),last=seen.slice(-8);
+ const w=pool.map(k=>{const x=geoGet(k,s),due=x.due&&x.due<=now&&!last.includes(k);if(geoLast.includes(k)||(old.has(k)&&!due))return .0001;if(due)return pool.length/5;if(nw.includes(k)&&!x.r)return Math.max(4,pool.length/8);return x.d.length>=3?1:x.r?2:4});
+ let r=rand()*w.reduce((a,b)=>a+b,0),i=0;for(;i<pool.length-1;i++){r-=w[i];if(r<=0)break}const k=pool[i];geoLast.push(k);if(geoLast.length>4)geoLast.shift();R0[s]=[...(R0[s]||[]).filter(x=>x!==k),k].slice(-160);return k}
+/* the flag games use more of the world as the level goes up */
+const geoFlags=l=>[...new Set([...(l>1?GALL:geoOpen()),...Object.keys(GX).filter(k=>GX[k]<=(l<3?1:l===3?2:3))])];
+const geoFound=()=>Object.keys(GI).filter(k=>geoTier(k,'f')).length;
 /* returns 1 for a new stamp and 2 when a stamp turns gold */
 function geoMark(k,s,first){const x=geoC(k,s),d=dkey(),was=geoTier(k,s);if(first){x.r++;if(!x.d.includes(d)&&x.d.length<3)x.d.push(d);if(x.due&&x.due<=Date.now())delete x.due}else{x.m++;const t=new Date();t.setHours(24,0,0,0);x.due=+t}
  geoTrips();const n=geoTier(k,s);return n>was?n:0}
@@ -3234,7 +3398,7 @@ function geoCardAt(st,c,D,k){const[x,y]=D.C(k),s=st.querySelector('.gov.sm');c.s
  if(s){const w=D.W-s.offsetWidth*.42-34;c.style.maxWidth=w+'px';c.style.translate='0 0';c.style.left=(s.classList.contains('lt')?D.W-12-Math.min(w,c.offsetWidth):12)+'px'}}
 /* what every answer ends with: where it is, a fact after a miss, and any new stamp */
 function geoEnd(me,st,k,s,o={}){me.hold=true;let got=0;me.onWin=m=>{const g=geoS(),d=dkey();g.q[d]=(g.q[d]|0)+1;const old=dkey(new Date(Date.now()-20*864e5));Object.keys(g.q).forEach(x=>{if(x<old)delete g.q[x]});got=geoMark(k,s,m===0);if(!GSN[s])got=0;me._m=m};
- me.after=()=>{const w=document.querySelector('#gBody .why');if(w)w.remove();const i=GI[k],m=me._m,line=o.line||`${gCap(gThe(k))} is in ${GCT[i.ct][0]}.`,fact=o.fact||i.fact,c=document.createElement('div');c.className='gcard2';
+ me.after=()=>{const w=document.querySelector('#gBody .why');if(w)w.remove();const i=GI[k],m=me._m,line=o.line||geoIn(k),fact=o.fact||i.fact,c=document.createElement('div');c.className='gcard2';
   c.innerHTML=`${gFlag(k,'')}<div><b>${esc(line)}</b>${m?`<br>${esc(fact)}`:got?`<br>${got===2?'Your stamp turned gold!':'New passport stamp!'}`:''}</div>${got&&!m?geoStamp(s,got):''}${m?'<button class="big">Next</button>':''}`;
   const go=()=>{if(R===me&&me.next){const n=me.next;me.next=null;n()}};
   plWait(300,()=>{if(R!==me)return;st.appendChild(c);if(st._geo)geoCardAt(st,c,st._geo.D,k);if(got&&!m)plWait(400,()=>PLS.boom&&snd('clunk'));const b=c.querySelector('button');if(b)b.onclick=()=>{ac();SFX.tap();go()}});
@@ -3243,20 +3407,21 @@ function geoEnd(me,st,k,s,o={}){me.hold=true;let got=0;me.onWin=m=>{const g=geoS
   setTimeout(()=>{if(R===me)say(gSpoken(m?`${line} ${fact}`:line),false,d=>{if(!m&&R===me){clearTimeout(t);t=setTimeout(go,Math.max(got?2500:1900,d*1000+600))}})},1300)}}
 const gAsk=(html,spk=true)=>`<div class="panel"><div class="gask">${spk?'<button class="ptspk" id="ptSpk" aria-label="Hear it">🔊</button>':''}<span>${html}</span></div><div id="msg"></div></div>`;
 function geoSpk(t){const b=$('#gBody #ptSpk'),me=R;if(b)b.onclick=()=>{ac();say(t,true)};setTimeout(()=>{if(R===me&&!miss)say(t)},450)}
-function geoChoices(n){const c=$('#gBody .choices');c.classList.add('flags');if(n===6)c.classList.add('c6');else if(n===3)c.classList.add('c3');else c.classList.add('c4')}
+function geoChoices(n){const c=$('#gBody .choices');c.classList.add('flags');if(n===8)c.classList.add('c8');else if(n===6)c.classList.add('c6');else if(n===3)c.classList.add('c3');else c.classList.add('c4')}
 
 /* Flag Finder */
-function gfRound(l){const k=geoPick('f'),n=[3,4,6,4,6][l-1],open=geoOpen(),sim=GSIM[k].split(' ');let o;
- if(l<=2)o=shuffle(open.filter(x=>x!==k&&!sim.includes(x)&&!GSIM[x].split(' ').includes(k))).slice(0,n-1);
- else if(l===3)o=[...shuffle(sim.filter(x=>open.includes(x))).slice(0,2)];
- else o=shuffle(sim).slice(0,l===4?2:4);
- for(const x of shuffle(open))if(o.length<n-1&&x!==k&&!o.includes(x))o.push(x);
- const opts=shuffle([k,...o]),read=l===4,ask=read?'Which country has this flag?':`Find the flag of ${gThe(k)}.`;
- return{q:'',place:'geo',k,choices:opts.map(x=>read?{h:esc(gCap(gThe(x))),ok:x===k,w:1,k:x}:{h:gFlag(x)+`<span class="vh">${esc(gNm(x))}</span>`,ok:x===k,k:x}),say:ask,txt:read?`flag of ${gNm(k)}: which country?`:ask,tag:read?'Flag to name':'Name to flag',
+function gfRound(l){const pool=geoFlags(l),k=geoPick('f',null,pool),n=[3,4,6,4,6,6,6,8][l-1],read=l===4||l===6||l===7,half=l===7,F=WORLDFLAGS,no=(L,x)=>L.includes(k+x)||L.includes(x+k);
+ const sim=F.sim[k].split(' ').filter(x=>!no(F.twin,x)&&!(half&&no(F.half,x))),near=l<3?[]:l===3?shuffle(sim.filter(x=>pool.includes(x))).slice(0,2):shuffle(sim).slice(0,[2,4,3,2,8][l-4]),o=near.slice(0,n-1);
+ for(const x of shuffle(pool))if(o.length<n-1&&x!==k&&!o.includes(x)&&!no(F.twin,x)&&!(half&&no(F.half,x))&&!(l<3&&sim.includes(x)))o.push(x);
+ const opts=shuffle([k,...o]),ask=read?'Which country has this flag?':`Find the flag of ${gThe(k)}.`;
+ return{q:'',place:'geo',k,choices:opts.map(x=>read?{h:esc(gCap(gThe(x))),ok:x===k,w:1,k:x}:{h:gFlag(x)+`<span class="vh">${esc(gNm(x))}</span>`,ok:x===k,k:x}),say:ask,txt:read?`flag of ${gNm(k)}: which country?`:ask,tag:half?'Half a flag':read?'Flag to name':l===8?'Look-alike flags':'Name to flag',
   why:()=>`The flag of ${esc(gThe(k))} is <b>${esc(GI[k].flag)}</b>.`,
-  wrap:(q,ch)=>gAsk(read?`${gFlag(k,'')}`:`Find the flag of <b>${esc(gThe(k))}</b>`).replace(read?'</span></div>':'\0',read?'</span><span>Which country has this flag?</span></div>':'')+'<div class="gst"></div>'+ch,
-  init(){const me=this,st=$('#gBody .gst');if(!read)geoChoices(n);else $('#gBody .choices').classList.add('c4');const G2=geoStage(st,{view:GWV,home:geoS().at||'us'});geoEnd(me,st,k,'f');geoSpk(ask);
-   me.act=(c,ok,hit,free)=>{if(ok){G2.fly(k,hit);return}hit();const t=read?`That flag is not from ${gThe(c.k)}.`:`That is the flag of ${gThe(c.k)}.`;plSay(t);say(t);plAnim(G2.D.A,[{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(8deg)'},{transform:'none'}],420);plWait(450,free)}}}}
+  wrap:(q,ch)=>gAsk(read?`${half?`<span class="ghalf">${gFlag(k,'')}<i>?</i></span>`:gFlag(k,'')}</span><span>Which country has this flag?`:`Find the flag of <b>${esc(gThe(k))}</b>`)+'<div class="gst"></div>'+ch,
+  init(){const me=this,st=$('#gBody .gst'),show1=()=>{const e=$('#gBody .ghalf');if(e)e.classList.add('all')};if(!read)geoChoices(n);else $('#gBody .choices').classList.add(n===6?'w6':'c4');const G2=geoStage(st,{view:GWV,home:geoS().at||'us'});geoEnd(me,st,k,'f');geoSpk(ask);
+   me.act=(c,ok,hit,free)=>{if(ok){show1();G2.fly(k,hit);return}hit();if(miss>=2)show1();const t=read?`That flag is not from ${gThe(c.k)}.`:`That is the flag of ${gThe(c.k)}.`;plSay(t);say(t);plAnim(G2.D.A,[{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(8deg)'},{transform:'none'}],420);plWait(450,free)}}}}
+
+/* the six continent names on the map, as buttons */
+function geoConts(st,D,off,tap){Object.entries(GCT).forEach(([c,[n,x,y]])=>{const[a,b]=D.P(x,y),e=document.createElement('button');e.className='glab'+(off.has(c)?' off':'');e.dataset.c=c;e.textContent=n;e.style.left=a+'px';e.style.top=b+'px';e.onclick=ev=>{ev.stopPropagation();ac();tap(c)};st.appendChild(e)})}
 
 /* Where in the World? */
 const GPIN=plSvg('<path d="M32 74C14 50 5 41 5 27a27 27 0 0 1 54 0c0 14-9 23-27 47z" fill="#ff4f7b" stroke="#fff" stroke-width="4"/><circle cx="32" cy="27" r="12" fill="#fff"/>','0 0 64 76');
@@ -3276,9 +3441,9 @@ function gwRound(l){const k=geoPick('m'),i=GI[k];
    const help=()=>{api.hinted();if(l===1)st.querySelectorAll('button.glab').forEach(b=>b.classList.toggle('help',b.dataset.c===i.ct));else if(l===5){if(!st.querySelector('.gpin'))addPin(k,true)}else st.querySelectorAll('.gpin').forEach(b=>b.classList.toggle('help',b.dataset.k===k))};
    const addPin=(x,h)=>{const[a,b]=G2.D.C(x),e=document.createElement('button');e.className='gpin'+(h?' help':'')+(bad.has(x)?' off':'');e.dataset.k=x;e.setAttribute('aria-label','Pin');e.innerHTML=GPIN;e.style.left=a+'px';e.style.top=b+'px';e.onclick=ev=>{ev.stopPropagation();ac();tapC(x)};st.appendChild(e)};
    const tapC=x=>{if(x===k){win1();return}if(bad.has(x))return;const p=st.querySelector(`.gpin[data-k="${x}"]`);if(p)p.classList.add('off');const[a,b]=G2.D.C(x);G2.label(x,gCap(gNm(x)),a,b+18);wrong(x,`That is ${gThe(x)}.`,gNm(x))};
-   const tapK=c=>{if(c===i.ct){win1();return}if(bad.has(c))return;const b=st.querySelector(`button.glab[data-c="${c}"]`);if(b)b.classList.add('off');wrong(c,`That is ${GCT[c][0]}.`,GCT[c][0])};
+   const tapK=c=>{if(c===i.ct||c===GC2[k]){win1();return}if(bad.has(c))return;const b=st.querySelector(`button.glab[data-c="${c}"]`);if(b)b.classList.add('off');wrong(c,`That is ${GCT[c][0]}.`,GCT[c][0])};
    let G2=null;const over=D=>{if(!G2){setTimeout(()=>{if(G2&&R===me&&!lock)over(G2.D)},0);return}
-    if(l===1)Object.entries(GCT).forEach(([c,[n,x,y]])=>{const[a,b]=D.P(x,y),e=document.createElement('button');e.className='glab'+(bad.has(c)?' off':'');e.dataset.c=c;e.textContent=n;e.style.left=a+'px';e.style.top=b+'px';e.onclick=ev=>{ev.stopPropagation();ac();tapK(c)};st.appendChild(e)});
+    if(l===1)geoConts(st,D,bad,tapK);
     if(pins)shuffle(pins).forEach(x=>addPin(x));if(miss>=2)help()};
    G2=geoStage(st,{view:l===1?GWV:pins?geoFit(pins):geoAround(k),soft:l>1,over});geoEnd(me,st,k,'m');geoSpk(ask);
    if(l===1||l===5)st.firstChild.onclick=e=>{if(lock)return;ac();const t=e.target.closest('path');
@@ -3368,8 +3533,7 @@ const geoName=(x,flag)=>`${flag?gFlag(x,'gfs'):''}<span class="gcn">${esc(gCap(g
 /* a card in the middle of the map. After a right answer it moves into a corner, away from the country, and the plane flies */
 function geoCard(me,st,k,s,html,cls,o){const c=document.createElement('div');c.className='gov '+cls;c.innerHTML=html;
  const fit=D=>{st.appendChild(c);if(cls!=='cl'){c.style.height=Math.min(D.H-20,D.W*.5)+'px';return}if(D.W>D.H*1.5){const m=D.z*1.3+150,w=Math.min(720,D.W-m-14);c.style.width=w+'px';c.style.left=Math.max(D.W/2,m+w/2)+'px'}else c.style.width=c.style.left='';let f=26;c.style.fontSize=f+'px';while(f>15&&c.offsetHeight>D.H-12)c.style.fontSize=--f+'px'};
- const G2=geoStage(st,{view:GWV,over:fit});geoEnd(me,st,k,s,o);
- return{c,G2,go(done){c.classList.add('sm',WORLD.pos[k].x<540?'rt':'lt');G2.fly(k,done)}}}
+ let C=null;C={c,G2:geoStage(st,{view:GWV,over:D=>{fit(D);if(C&&C.more)C.more(D)}}),go(done){if(!c.classList.contains('sm'))c.classList.add('sm',WORLD.pos[k].x<540?'rt':'lt');C.G2.fly(k,done)}};geoEnd(me,st,k,s,o);return C}
 
 /* Capital Match */
 function gcRound(l){const k=geoPick('c'),i=GI[k],rev=l>3,n=[3,4,4,4,6][l-1],is=x=>`${GI[x].cap} is the capital of ${gThe(x)}.`,ask=rev?`${i.cap} is the capital of which country?`:`What is the capital of ${gThe(k)}?`;
@@ -3411,6 +3575,7 @@ const GFP=(()=>{const R=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h${-w}z"/>`,A=R
  N=(a,b,c)=>[[a,A],[b,R(66,0,c?48:36,180)+R(0,c?66:72,240,c?48:36)],...(c?[[c,R(78,0,24,180)+R(0,78,240,24)]]:[])],
  leaf='<path transform="scale(.375)" d="M0 0h150.2v480H0zm489.9 0H640v480H489.9zM326.2 374l-3-59.7a6.6 6.6 0 0 1 7.6-6.8l59.5 10.4-8-22.1a5 5 0 0 1 1.3-5l65.2-52.8-14.8-7a4.5 4.5 0 0 1-2.4-5.5l13-39.6-37.6 8a4.5 4.5 0 0 1-5-2.6l-7.3-17.1-29.3 31.4a4.5 4.5 0 0 1-7.7-4l14.1-72.8-22.6 13.1a4.5 4.5 0 0 1-6.3-1.9L320 95l-23 45.1a4.5 4.5 0 0 1-6.3 2l-22.6-13.2 14.1 72.9a4.5 4.5 0 0 1-7.7 3.9l-29.3-31.4-7.2 17a4.5 4.5 0 0 1-5 2.7l-37.6-8 12.9 39.6a4.5 4.5 0 0 1-2.4 5.5l-14.7 6.9 65.2 52.7a5 5 0 0 1 1.4 5l-8 22.2 59.4-10.4a6.6 6.6 0 0 1 7.7 6.8l-3.1 59.7z"/>',
  rows=(n,odd)=>Array.from({length:n},(_,i)=>i%2===odd?R(0,i*180/n,240,180/n):'').join('');
+ const D=(a,b)=>[[a,R(0,0,240,90)],[b,R(0,90,240,90)]],T=x=>`<path d="M0 0 ${x} 90 0 180z"/>`,M=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s}) translate(-101 -90)" d="M123 129.5a45 45 0 1 1 0-79 36 36 0 1 0 0 79z"/>`;
  return{fr:V('b','w','r'),it:V('g','w','r'),ie:V('g','w','o'),pe:V('r','w','r'),ng:V('g','w','g'),de:H('k','r','y'),nl:H('r','w','b'),jp:[['w',A],['r',O(120,90,54)]],ch:[['r',A],['w',R(102,36,36,108)+R(66,72,108,36)]],
   us:[['r',rows(13,0)],['w',rows(13,1)],['b',R(0,0,112,97)],['w',[0,1,2,3].map(y=>[0,1,2,3,4].map(x=>X(14+x*21,14+y*23,8)).join('')).join('')]],
   ca:[['w',A],['r',leaf]],br:[['g',A],['y','<path d="M120 20 220 90 120 160 20 90z"/>'],['b',O(120,90,39)]],es:[['r',R(0,0,240,45)+R(0,135,240,45)],['y',R(0,45,240,90)]],gr:[['b',rows(9,0)],['w',rows(9,1)],['b',R(0,0,100,100)],['w',R(40,0,20,100)+R(0,40,100,20)]],
@@ -3419,34 +3584,53 @@ const GFP=(()=>{const R=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h${-w}z"/>`,A=R
   cn:[['r',A],['y',X(48,46,28)+X(96,18,10,20)+X(114,38,10,45)+X(114,64,10)+X(96,84,10,20)]],in:[['o',R(0,0,240,60)],['w',R(0,60,240,60)],['g',R(0,120,240,60)],['b','<path fill-rule="evenodd" d="M120 66a24 24 0 1 0 .01 0zM120 71a19 19 0 1 1-.01 0z"/>'+O(120,90,5)+Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 120 90)" d="M119 90h2V70h-2z"/>`).join('')]],vn:[['r',A],['y',X(120,94,56)]],
   tr:[['r',A],['w','<path d="M123 129.5a45 45 0 1 1 0-79 36 36 0 1 0 0 79z"/>'+X(145,90,23,-90)]],ae:[['g',R(80,0,160,60)],['w',R(80,60,160,60)],['k',R(80,120,160,60)],['r',R(0,0,80,180)]],ma:[['r',A],['g','<path d="M120 67.3 106.7 108.4 141.6 83H98.4L133.3 108.4z" fill="none" stroke="currentColor" stroke-width="6"/>']],
   gh:[['r',R(0,0,240,60)],['y',R(0,60,240,60)],['g',R(0,120,240,60)],['k',X(120,93,32)]],mg:[['w',R(0,0,80,180)],['r',R(80,0,160,90)],['g',R(80,90,160,90)]],tz:[['g','<path d="M0 0h240L0 180z"/>'],['l','<path d="M240 0v180H0z"/>'],['y','<path d="M0 180v-60L160 0h80v60L80 180z"/>'],['k','<path d="M0 180v-43L182 0h58v43L58 180z"/>']],
+  at:H('r','w','r'),pl:D('w','r'),ua:D('b','y'),id:D('r','w'),mc:D('r','w'),be:V('k','y','r'),hu:H('r','w','g'),bg:H('w','g','r'),ro:V('b','y','r'),td:V('b','y','r'),ee:H('b','k','w'),lt:H('y','g','r'),lu:H('r','w','l'),ru:H('w','b','r'),ye:H('r','w','k'),ml:V('g','y','r'),gn:V('r','y','g'),ci:V('o','w','g'),
+  cm:[...V('g','r','y'),['y',X(120,92,24)]],sn:[...V('g','y','r'),['g',X(120,92,26)]],bf:[...D('r','g'),['y',X(120,92,30)]],mm:[...H('y','g','r'),['w',X(120,98,64)]],sy:[...H('g','w','k'),['r',X(60,91,20)+X(120,91,20)+X(180,91,20)]],ne:[...H('o','w','g'),['o',O(120,90,25)]],
+  cz:[...D('w','r'),['b',T(134)]],sd:[...H('r','w','k'),['g',T(118)]],ps:[...H('k','w','g'),['r',T(124)]],jo:[...H('k','w','g'),['r',T(180)],['w',X(56,90,11)]],kw:[...H('g','w','r'),['k','<path d="M0 0 82 60v60L0 180z"/>']],bj:[['g',R(0,0,112,180)],['y',R(112,0,128,90)],['r',R(112,90,128,90)]],gw:[['r',R(0,0,86,180)],['y',R(86,0,154,90)],['g',R(86,90,154,90)],['k',X(42,90,28)]],
+  bw:[['l',R(0,0,240,67)+R(0,113,240,67)],['w',R(0,67,240,46)],['k',R(0,73,240,34)]],gm:[['r',R(0,0,240,60)],['w',R(0,60,240,60)],['b',R(0,70,240,40)],['g',R(0,120,240,60)]],mu:['r','b','y','g'].map((q,i)=>[q,R(0,i*45,240,45)]),so:[['l',A],['w',X(120,94,46)]],pw:[['l',A],['y',O(100,88,50)]],fm:[['l',A],['w',X(120,40,18)+X(120,144,18)+X(66,92,18)+X(174,92,18)]],bd:[['g',A],['r',O(118,90,60)]],
+  la:[['r',R(0,0,240,45)+R(0,135,240,45)],['b',R(0,45,240,90)],['w',O(120,90,38)]],sr:[['g',R(0,0,240,36)+R(0,144,240,36)],['w',R(0,36,240,18)+R(0,126,240,18)],['r',R(0,54,240,72)],['y',X(120,93,34)]],tt:[['r',A],['w','<path d="M0 0h70l170 180h-70z"/>'],['k','<path d="M12 0h46l170 180h-46z"/>']],cg:[['g','<path d="M0 0h164L0 164z"/>'],['y','<path d="M164 0h76L76 180H0v-16z"/>'],['r','<path d="M240 0v180H76z"/>']],
+  tg:[['g',rows(5,0)],['y',rows(5,1)],['r',R(0,0,108,108)],['w',X(54,56,30)]],lr:[['r',rows(11,0)],['w',rows(11,1)],['b',R(0,0,82,82)],['w',X(41,43,28)]],pa:[['w',R(0,0,120,90)+R(120,90,120,90)],['r',R(120,0,120,90)],['b',R(0,90,120,90)],['b',X(60,47,24)],['r',X(180,137,24)]],hn:[['b',R(0,0,240,60)+R(0,120,240,60)],['w',R(0,60,240,60)],['b',[[120,91],[70,76],[170,76],[70,106],[170,106]].map(q=>X(q[0],q[1],10)).join('')]],
+  ve:[['y',R(0,0,240,60)],['b',R(0,60,240,60)],['r',R(0,120,240,60)],['w',Array.from({length:8},(_,i)=>{const a=(200+i*20)*Math.PI/180;return X(120+52*Math.cos(a),126+52*Math.sin(a),8)}).join('')]],nr:[['b',A],['y',R(0,82,240,15)],['w',X(60,136,28)]],ws:[['r',A],['b',R(0,0,120,90)],['w',X(60,20,10)+X(60,70,12)+X(38,44,10)+X(82,38,10)+X(72,54,6)]],to:[['r',A],['w',R(0,0,94,74)],['r',R(38,12,18,50)+R(22,28,50,18)]],
+  dz:[['g',R(0,0,120,180)],['w',R(120,0,120,180)],['r',M(112,90,1)+X(140,90,20,-90)]],tn:[['r',A],['w',O(120,90,45)],['r',M(119,90,.75)+X(130,90,19,-90)]],pk:[['w',R(0,0,54,180)],['g',R(54,0,186,180)],['w',M(126,90,.95)+X(160,66,16,20)]],ly:[['r',R(0,0,240,45)],['k',R(0,45,240,90)],['g',R(0,135,240,45)],['w',M(112,90,.5)+X(134,90,12,-90)]],mv:[['r',A],['g',R(46,45,148,90)],['w',M(124,90,.68)]],
+  sg:[...D('r','w'),['w',M(52,45,.75)+X(82,26,8)+X(98,38,8)+X(92,58,8)+X(72,58,8)+X(66,38,8)]],lc:[['l',A],['w','<path d="M120 18 178 164H62z"/>'],['k','<path d="M120 36 170 164H70z"/>'],['y','<path d="M120 94 178 164H62z"/>']],tl:[['r',A],['y',T(182)],['k',T(122)],['w',X(42,90,28,-15)]],il:[['w',A],['b',R(0,18,240,22)+R(0,140,240,22)+'<path d="M120 54 151 108H89zM120 126 89 72h62z" fill="none" stroke="currentColor" stroke-width="6"/>']],
+  sc:[['b','<path d="M0 0h80L0 180z"/>'],['y','<path d="M80 0h80L0 180z"/>'],['r','<path d="M160 0h80v60L0 180z"/>'],['w','<path d="M240 60v60L0 180z"/>'],['g','<path d="M240 120v60H0z"/>']],
   se:N('b','y'),dk:N('r','w'),fi:N('w','b'),no:N('r','w','b'),is:N('b','w','r')}})();
-function gpRound(l){const k=geoPick('f',x=>GFP[x]),F=GFP[k],cols=[...new Set(F.map(x=>x[0]))],all=Object.keys(GPC),blank=new Set(l<3?[cols[Math.floor(rand()*cols.length)]]:l===3?shuffle(cols).slice(0,Math.max(1,Math.min(2,cols.length-1))):cols);
+function gpRound(l){const k=geoPick('f',x=>GFP[x],geoFlags(Math.max(3,l))),F=GFP[k],cols=[...new Set(F.map(x=>x[0]))],all=Object.keys(GPC),blank=new Set(l<3?[cols[Math.floor(rand()*cols.length)]]:l===3?shuffle(cols).slice(0,Math.max(1,Math.min(2,cols.length-1))):cols);
  /* the pots always hold the missing colors, then other colors of this flag, then the rest */
- const n=l===1?3:l===5?8:l===4?Math.min(8,cols.length+2):5,pots=shuffle([...blank,...shuffle(all.filter(x=>!cols.includes(x))),...cols.filter(x=>!blank.has(x))].slice(0,Math.max(n,blank.size))),ask=`Paint the flag of ${gThe(k)}.`,o1=blank.size===1;
- return{place:'geo',k,say:ask,txt:ask,tag:l<3?'One color missing':l===3?'Two colors missing':'Whole flag',why:()=>`The flag of ${esc(gThe(k))} is <b>${esc(GI[k].flag)}</b>.`,
-  mount(el){const me=this,left=new Set(blank);let sel='',lock=false,wait=false;el.innerHTML=gAsk(`Paint the flag of <b>${esc(gThe(k))}</b>`)+`<div class="gst"></div><div class="gpots">${pots.map(c=>`<button class="gpot" data-p="${c}" aria-label="${GPC[c][0]}"><i style="background:${GPC[c][1]}"></i><span>${GPC[c][0]}</span></button>`).join('')}<button class="gpot peek" hidden aria-label="Peek at the flag"><i>👀</i><span>peek</span></button></div>`;
-   const st=el.querySelector('.gst'),msg=el.querySelector('#msg'),GREY=['#dde2f0','#c6cee3','#b0bad5','#9aa6c6'];msg.textContent=o1?'Which color is missing?':'Tap a color, then tap the flag.';
+ const n=l===1?3:l>4?8:l===4?Math.min(8,cols.length+2):5,pots=shuffle([...blank,...shuffle(all.filter(x=>!cols.includes(x))),...cols.filter(x=>!blank.has(x))].slice(0,Math.max(n,blank.size))),ask=`Paint the flag of ${gThe(k)}.`,o1=blank.size===1,bad6={};
+ /* level 6: every color is wrong at the start */
+ if(l===6){const o=shuffle(all);cols.forEach((z,i)=>bad6[z]=o.find(x=>x!==z&&!Object.values(bad6).includes(x)))}
+ return{place:'geo',k,say:l===6?`Every color is wrong! ${ask}`:ask,txt:ask,tag:l<3?'One color missing':l===3?'Two colors missing':l===6?'Fix the flag':'Whole flag',why:()=>`The flag of ${esc(gThe(k))} is <b>${esc(GI[k].flag)}</b>.`,
+  mount(el){const me=this,left=new Set(blank);let sel='',lock=false,wait=false,quizOn=false,auto=false;el.innerHTML=gAsk(`Paint the flag of <b>${esc(gThe(k))}</b>`)+`<div class="gst"></div><div class="gpots">${pots.map(c=>`<button class="gpot" data-p="${c}" aria-label="${GPC[c][0]}"><i style="background:${GPC[c][1]}"></i><span>${GPC[c][0]}</span></button>`).join('')}<button class="gpot peek" hidden aria-label="Peek at the flag"><i>👀</i><span>peek</span></button></div>`;
+   const st=el.querySelector('.gst'),msg=el.querySelector('#msg'),GREY=['#dde2f0','#c6cee3','#b0bad5','#9aa6c6'];msg.textContent=l===6?'Every color is wrong! Fix the flag.':o1?'Which color is missing?':'Tap a color, then tap the flag.';
    const C=geoCard(me,st,k,'f',`<svg class="glmk" viewBox="0 0 240 180" preserveAspectRatio="none">${F.map(([c,s])=>`<g data-z="${c}">${s}</g>`).join('')}</svg>${gFlag(k,'greal')}`,'pic');
-   const col=(z,c,dim)=>C.c.querySelectorAll(`[data-z="${z}"]`).forEach(g=>{g.classList.toggle('dim',!!dim);g.style.color=c;g.style.fill=c}),show1=z=>left.has(z)?col(z,GREY[cols.indexOf(z)%4],true):col(z,GPC[z][1]);cols.forEach(show1);
+   const col=(z,c,dim)=>C.c.querySelectorAll(`[data-z="${z}"]`).forEach(g=>{g.classList.toggle('dim',!!dim);g.style.color=c;g.style.fill=c}),show1=z=>left.has(z)?col(z,l===6?GPC[bad6[z]][1]:GREY[cols.indexOf(z)%4],l<6):col(z,GPC[z][1]);cols.forEach(show1);
    const pot=c=>el.querySelector(`[data-p="${c}"]`),help=()=>{const z=[...left][0];el.querySelectorAll('.gpot.help').forEach(b=>b.classList.remove('help'));if(z){pot(z).classList.add('help');if(!o1)C.c.querySelectorAll('[data-z]').forEach(g=>g.classList.toggle('help',g.dataset.z===z))}};
    const paint=z=>{if(lock||wait||!left.has(z))return;if(!sel){msg.textContent='Tap a color first!';msg.style.color='';plAnim(el.querySelector('.gpots'),[{transform:'none'},{transform:'translateY(-8px)'},{transform:'none'}],350);return}
     col(z,GPC[sel][1]);if(sel===z){left.delete(z);SFX.tap();msg.textContent=left.size?`${left.size} more to paint!`:'';if(miss>=2)help();if(!left.size)done();return}
     wait=true;const bad=sel;api.lose(GPC[bad][0]);const t='That color does not go there.';plSay(t);say(t);el.querySelector('.peek').hidden=false;plWait(700,()=>{if(R!==me)return;wait=false;show1(z);if(miss>=2){api.hinted();help()}})};
-   const done=()=>{lock=true;el.querySelectorAll('.gpot').forEach(b=>b.disabled=true);C.c.classList.add('real');plWait(900,()=>{if(R===me)C.go(()=>{if(R===me)api.win()})})};
+   const done=()=>{lock=true;el.querySelectorAll('.gpot').forEach(b=>b.disabled=true);C.c.classList.add('real');plWait(900,()=>{if(R===me)quiz()})};
+   /* the flag is done: now, where is it? A miss here does not touch the flag stamp; a right first try is worth one more coin */
+   const quiz=()=>{quizOn=true;const q=`Which continent is ${gThe(k)} in?`,ct=GI[k].ct,off=new Set();let qm=0,over1=false;const w=el.querySelector('.why');if(w)w.remove();el.querySelector('.gpots').classList.add('off');el.querySelector('.gask>span').innerHTML=`Which continent is <b>${esc(gThe(k))}</b> in?`;msg.textContent='Tap it on the map!';msg.style.color='';$('#gBody #ptSpk').onclick=()=>{ac();say(q,true)};say(q);
+    C.c.classList.add('sm','lt','q');
+    const tap=c=>{if(over1||off.has(c))return;const b=st.querySelector(`button.glab[data-c="${c}"]`);if(c===ct||c===GC2[k]){over1=true;SFX.tap();st.querySelectorAll('button.glab').forEach(e=>e.remove());geoMark(k,'n',!qm);me.coins=(miss===0?3:miss===1?2:1)+(qm?0:1);C.go(()=>{if(R===me)api.win()});return}
+     qm++;off.add(c);if(b)b.classList.add('off');SFX.bad();const t=`That is ${GCT[c][0]}.`;msg.textContent=t+' Try again!';msg.style.color='#c2410c';say(t);S.log.unshift({t:Date.now(),g:G.key,l:R.lvl||l,q,a:GCT[c][0]});if(S.log.length>60)S.log.length=60;if(qm>=2)glow()};
+    const glow=()=>st.querySelectorAll('button.glab').forEach(b=>b.classList.toggle('help',b.dataset.c===ct));
+    C.more=D=>{if(over1)return;geoConts(st,D,off,tap);if(qm>=2)glow()};C.more(C.G2.D);st.firstChild.onclick=e=>{const p=e.target.closest('path');if(p&&p.dataset.c){ac();tap(p.dataset.k===k?ct:p.dataset.k==='ru'?'eu':p.dataset.c)}};if(auto)plWait(300,()=>tap(ct));me.quiz=tap};
    el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(lock||wait)return;ac();sel=b.dataset.p;el.querySelectorAll('.gpot').forEach(x=>x.classList.toggle('on',x===b));if(o1)paint([...left][0]);else SFX.tap()});
    C.c.querySelectorAll('[data-z]').forEach(g=>g.onclick=()=>{ac();paint(g.dataset.z)});
    el.querySelector('.peek').onclick=()=>{if(lock)return;ac();SFX.tap();api.hinted();C.c.classList.add('real');plWait(1600,()=>{if(!lock)C.c.classList.remove('real')})};
-   geoSpk(ask);me.cheat=()=>{const z=[...left][0];if(!z||wait)return;sel=z;paint(z);if(left.size)me.cheat()}}}}
-const GEOG=[{key:'gf',name:'Flag Finder',kind:'geo',icon:'🚩',bg:'#d94f70',max:5,make:gfRound},{key:'gw',name:'Where in the World?',kind:'geo',icon:'🗺️',bg:'#1d9bb0',max:5,make:gwRound},{key:'gc',name:'Capital Match',kind:'geo',icon:'⭐',bg:'#7a45c4',max:5,make:gcRound},{key:'gl',name:'Landmark Spotter',kind:'geo',icon:'🏛️',bg:'#1d8a56',max:5,make:glRound},{key:'gu',name:'Country Clues',kind:'geo',icon:'🕵️',bg:'#c25a12',max:5,make:guRound},{key:'gp',name:'Flag Painter',kind:'geo',icon:'🎨',bg:'#2468b8',max:5,make:gpRound}];
+   geoSpk(ask);me.cheat=()=>{auto=true;if(quizOn){me.quiz(GI[k].ct);return}const z=[...left][0];if(!z||wait)return;sel=z;paint(z);if(left.size)me.cheat()}}}}
+const GEOG=[{key:'gf',name:'Flag Finder',kind:'geo',icon:'🚩',bg:'#d94f70',max:8,make:gfRound},{key:'gw',name:'Where in the World?',kind:'geo',icon:'🗺️',bg:'#1d9bb0',max:5,make:gwRound},{key:'gc',name:'Capital Match',kind:'geo',icon:'⭐',bg:'#7a45c4',max:5,make:gcRound},{key:'gl',name:'Landmark Spotter',kind:'geo',icon:'🏛️',bg:'#1d8a56',max:5,make:glRound},{key:'gu',name:'Country Clues',kind:'geo',icon:'🕵️',bg:'#c25a12',max:5,make:guRound},{key:'gp',name:'Flag Painter',kind:'geo',icon:'🎨',bg:'#2468b8',max:6,make:gpRound}];
 GEOG.forEach(g=>GKEY[g.key]=g);
 PLBG.geo=()=>`<svg class="bgs" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="plg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6fc4"/><stop offset=".6" stop-color="#7cc4ee"/><stop offset="1" stop-color="#d8f1fb"/></linearGradient></defs><rect width="1200" height="900" fill="url(#plg9)"/>${plCloud(150,120,1.3)}${plCloud(980,90,1.1)}${plCloud(60,520,1.200)}${plCloud(1130,480,1.300)}${plCloud(300,840,1.6)}${plCloud(880,850,1.8)}</svg>`;
 
 /* ---- screens ---- */
-function geoReady(el,f){if(window.WORLD&&window.WORLDART)return true;el.innerHTML='<div class="gask" style="margin:auto">Opening the map…</div>';let n=0;const t=setInterval(()=>{if(window.WORLD&&window.WORLDART){clearInterval(t);if(el.closest('.screen.on'))f()}else if(++n>60){clearInterval(t);el.innerHTML='<div class="gask" style="margin:auto">The map did not load. Check the internet and try again.</div>'}},250);return false}
+function geoReady(el,f){if(geoLoaded())return true;el.innerHTML='<div class="gask" style="margin:auto">Opening the map…</div>';let n=0;const t=setInterval(()=>{if(geoLoaded()){clearInterval(t);if(el.closest('.screen.on'))f()}else if(++n>60){clearInterval(t);el.innerHTML='<div class="gask" style="margin:auto">The map did not load. Check the internet and try again.</div>'}},250);return false}
 function drawGeo(){const B=$('#geoB'),g=geoS();$('#geoSub').textContent='';if(!geoReady(B,drawGeo))return;
  if(!g.ck){B.innerHTML=`<div class="gst"></div><div class="panel" style="flex:none"><h2 style="text-shadow:none;text-align:center">Show me what you know!</h2><div style="font-size:22px;text-align:center">Find some flags. Get passport stamps for the ones you know.</div><button class="big" id="gGo">Start</button></div>`;geoStage(B.querySelector('.gst'),{view:GWV,home:'us'});$('#gGo').onclick=()=>{ac();SFX.tap();startGeoCheck()};return}
  const ti=Math.min(GMAX,g.t)-1,T=GTR[ti],kn=T.c.filter(geoKnown).length,ts=geoCount(T.c),tn=geoSlots(T.c),st=geoStamps();
- $('#geoSub').textContent=`${st} passport stamps`;
+ $('#geoSub').textContent=`${st} passport stamps · ${geoFound()} of ${Object.keys(GI).length} flags`;
  B.innerHTML=`<div class="gst"></div><div class="gtrip"><b>Trip ${ti+1}: ${T.n}</b><div class="ubar"><i style="width:${ts/tn*100}%"></i></div><div class="small">${ts} of ${tn} stamps on this trip. ${g.t<GMAX?`Get the flag and map stamps of ${Math.max(1,4-kn)} more ${kn===3?'country':'countries'} to open the next trip!`:'Get every stamp to meet a new critter!'} Play on 3 different days to turn a stamp gold.</div></div>
  <div class="gcs">${GEOG.map(x=>`<button class="gcard" data-pg="${x.key}" style="background:${x.bg}"><span class="gi">${x.icon}</span><span class="gn">${x.name}</span><span class="gl">Level ${gs(x.key).lvl} of ${x.max}</span></button>`).join('')}<button class="gcard" id="gBook" style="background:#7a55c9"><span class="gi">📔</span><span class="gn">My Passport</span><span class="gl">${st} of ${geoSlots(GALL)} stamps</span></button></div>`;
  geoStage(B.querySelector('.gst'),{view:GWV,home:g.at||'us'});GALL.forEach(k=>{if(GSK(k).some(s=>geoTier(k,s)))gPath(k).classList.add('hl')});
@@ -3454,11 +3638,13 @@ function drawGeo(){const B=$('#geoB'),g=geoS();$('#geoSub').textContent='';if(!g
  if(g.na.length){const id=g.na.shift();save();const m=MON[id];$('#detArt').innerHTML=art(id,0);$('#detName').textContent=m.name;$('#detInfo').innerHTML=`<div style="font-weight:800">New World traveler!</div><p>${esc(m.fact)}</p><p>You finished a whole trip. Great flying!</p>`;$('#detBuddy').style.display='none';SFX.fanfare();confetti(60);$('#detOv').classList.add('on')}}
 function drawGeoBook(){const B=$('#gbG');if(!geoReady(B,drawGeoBook))return;const g=geoS();
  $('#gbSub').textContent='Tap a country to visit its page';
- B.innerHTML=GTR.map((t,i)=>`<h3>${i+1}. ${t.n} ${g.tb.includes(i)?'🏅':''}</h3>`+(i>=g.t?'<div class="small" style="padding:0 0 8px">🔒 Opens when you have the flag and map stamps of 4 countries on the trip before</div>':`<div class="wgrid">${t.c.map(k=>`<button class="wt gwt" data-c="${k}">${gFlag(k,'')}<b>${esc(gNm(k))}</b><span class="ss">${geoStampRow(k)}</span></button>`).join('')}</div>`)).join('');
+ B.innerHTML=GTR.map((t,i)=>`<h3>${i+1}. ${t.n} ${g.tb.includes(i)?'🏅':''}</h3>`+(i>=g.t?'<div class="small" style="padding:0 0 8px">🔒 Opens when you have the flag and map stamps of 4 countries on the trip before</div>':`<div class="wgrid">${t.c.map(k=>`<button class="wt gwt" data-c="${k}">${gFlag(k,'')}<b>${esc(gNm(k))}</b><span class="ss">${geoStampRow(k)}</span></button>`).join('')}</div>`)).join('')+geoMore();
  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ac();SFX.tap();geoPage(b.dataset.c)})}
-function geoPage(k){const i=GI[k],L=GLM[k],t=gSpoken(`${gCap(gThe(k))}. The capital is ${i.cap}. ${i.fact}${L?` ${gLmIn(k)} ${L.fact}`:''}`);$('#geoOv').classList.add('on');
- $('#geoPg').innerHTML=`<div class="gpgr">${gFlag(k,'')}<div style="flex:1;min-width:260px"><h2>${esc(gCap(gThe(k)))}</h2><dl><dt>Capital</dt><dd>${esc(i.cap)}</dd><dt>Continent</dt><dd>${GCT[i.ct][0]}</dd></dl></div><div class="gsr">${geoStampRow(k)}</div></div><div style="font-size:22px">${esc(i.fact)}</div>${L?`<div class="glr">${gLand(k)}<div><b>${esc(gCap(L.n))}</b><br>${esc(L.fact)}</div></div>`:''}<div class="gst"></div><div class="row"><button class="big alt" id="gpS">🔊 Read to me</button><button class="big" id="gpX">Close</button></div>`;
- const G2=geoStage($('#geoPg .gst'),{view:geoAround(k),plane:false});gPath(k).classList.add('hl');gPath(k).parentNode.appendChild(gPath(k));
+/* flags of the other countries that Max has found */
+function geoMore(){const K=Object.keys(GX),n=K.filter(k=>geoTier(k,'f')).length;return`<h3>More flags of the world: ${n} of ${K.length}</h3><div class="small" style="padding:0 0 8px">Find them in Flag Finder and Flag Painter</div>`+Object.keys(GCT).map(c=>{const A=K.filter(k=>GI[k].ct===c),F=A.filter(k=>geoTier(k,'f')),r=A.length-F.length;return`<h3 class="gmh">${GCT[c][0]}</h3><div class="wgrid">${F.map(k=>`<button class="wt gwt" data-c="${k}">${gFlag(k,'')}<b>${esc(gNm(k))}</b><span class="ss">${geoStampRow(k)}</span></button>`).join('')}${r?`<div class="wt gwt gmo"><i>?</i><b>${r} more to find</b></div>`:''}</div>`}).join('')}
+function geoPage(k){const i=GI[k],L=GLM[k],capL=i.cap?`The capital is ${i.cap}.`:'',f1=i.fact===capL?'':i.fact,t=gSpoken(`${gCap(gThe(k))}. ${capL} ${f1}${L?` ${gLmIn(k)} ${L.fact}`:''}`);$('#geoOv').classList.add('on');
+ $('#geoPg').innerHTML=`<div class="gpgr">${gFlag(k,'')}<div style="flex:1;min-width:260px"><h2>${esc(gCap(gThe(k)))}</h2><dl>${i.cap?`<dt>Capital</dt><dd>${esc(i.cap)}</dd>`:''}<dt>Continent</dt><dd>${GCT[i.ct][0]}</dd></dl></div><div class="gsr">${geoStampRow(k)}</div></div><div style="font-size:22px">${esc(f1)}</div>${L?`<div class="glr">${gLand(k)}<div><b>${esc(gCap(L.n))}</b><br>${esc(L.fact)}</div></div>`:''}<div class="gst"></div><div class="row"><button class="big alt" id="gpS">🔊 Read to me</button><button class="big" id="gpX">Close</button></div>`;
+ const G2=geoStage($('#geoPg .gst'),{view:geoAround(k),plane:false});const gp=gPath(k);if(gp){gp.classList.add('hl');gp.parentNode.appendChild(gp)}if(GX[k])G2.ring(k);
  $('#gpS').onclick=()=>{ac();say(t,true)};$('#gpX').onclick=()=>{SFX.tap();try{speechSynthesis.cancel()}catch(e){}$('#geoOv').classList.remove('on')}}
 
 /* Show me what you know: up to 16 flags, no wrong marks */
@@ -3477,15 +3663,16 @@ function startGeoCheck(){if(limitHit()){rest();return}show('geochk');const g=geo
 
 /* every line World can say, for tools/voice: run __game.geoLines().join('\n') in the browser console */
 function geoLines(){const K=GTR.slice(0,GMAX).flatMap(t=>t.c),L=[],C=gCap;
- K.forEach(k=>{const i=GI[k],t=gThe(k);L.push(`Find the flag of ${t}.`,`Where is ${t}?`,`Which continent is ${t} in?`,`${C(t)} is in ${GCT[i.ct][0]}.`,`${C(t)} is somewhere else.`,`${C(t)}.`,`The capital is ${i.cap}.`,i.fact,`What is the capital of ${t}?`,`${i.cap} is the capital of which country?`,`${i.cap} is the capital of ${t}.`,`Which landmark is in ${t}?`,`This landmark is not in ${t}.`,`I am not ${t}.`,`Paint the flag of ${t}.`,`I am in ${GCT[i.ct][0]}.`,`My capital is ${i.cap}.`,`My flag is ${i.flag}.`,GCL[k].at,GCL[k].has);
+ K.forEach(k=>{const i=GI[k],t=gThe(k);L.push(`Find the flag of ${t}.`,`Where is ${t}?`,`Which continent is ${t} in?`,geoIn(k),`${C(t)} is somewhere else.`,`${C(t)}.`,`The capital is ${i.cap}.`,i.fact,`What is the capital of ${t}?`,`${i.cap} is the capital of which country?`,`${i.cap} is the capital of ${t}.`,`Which landmark is in ${t}?`,`This landmark is not in ${t}.`,`I am not ${t}.`,`Paint the flag of ${t}.`,`I am in ${GCT[i.ct][0]}.`,`My capital is ${i.cap}.`,`My flag is ${i.flag}.`,GCL[k].at,GCL[k].has);
   if(GLM[k])L.push(gLmIn(k),GLM[k].fact,`${GLM[k].many?'Those are':'That is'} ${GLM[k].n}.`)});
+ Object.keys(GX).forEach(k=>{const i=GI[k],t=gThe(k);L.push(`Find the flag of ${t}.`,`That is the flag of ${t}.`,`That flag is not from ${t}.`,geoIn(k),`${C(t)}.`,i.fact);if(i.cap)L.push(`The capital is ${i.cap}.`);if(GFP[k])L.push(`Paint the flag of ${t}.`,`Which continent is ${t} in?`)});
  [...new Set([...K,...K.flatMap(k=>GSIM[k].split(' '))])].forEach(k=>L.push(`That is the flag of ${gThe(k)}.`,`That flag is not from ${gThe(k)}.`,`This is the flag of ${gThe(k)}.`));
  WORLD.land.forEach(l=>{if(l[3])L.push(`That is ${GN[l[0]]||gArtl(l[3])}.`)});Object.values(GCT).forEach(c=>L.push(`That is ${c[0]}.`));for(let n=1;n<=16;n++)L.push(`You knew ${n} flag${n>1?'s':''}!`);
- L.push('Which country has this flag?','Which country is pink on the map?','Which country is this landmark in?','Which country am I?','This is my flag.','That color does not go there.','Not there. Look again!','Let\'s go exploring!');MON.slice(GAB).forEach(m=>L.push(`${m.name}.`,m.fact,`Hi! I'm ${m.name}!`,`${m.name} is now Shiny!`,`${m.name} is now Golden!`,`${m.name} is your best friend!`));HOW.forEach(h=>L.push(h[1]));return[...new Set(L.map(gSpoken))]}
-function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-6*864e5)),q=Object.keys(g.q).filter(d=>d>=wk).reduce((a,d)=>a+g.q[d],0),all=GALL,T=['–','Stamped','Gold'],ms=k=>['f','m','c','l','q'].reduce((a,s)=>a+geoGet(k,s).m,0);
+ L.push('Which country has this flag?','Which country is pink on the map?','Which country is this landmark in?','Which country am I?','This is my flag.','That color does not go there.','Every color is wrong!','Not there. Look again!','Let\'s go exploring!');MON.slice(GAB).forEach(m=>L.push(`${m.name}.`,m.fact,`Hi! I'm ${m.name}!`,`${m.name} is now Shiny!`,`${m.name} is now Golden!`,`${m.name} is your best friend!`));HOW.forEach(h=>L.push(h[1]));return[...new Set(L.map(gSpoken))]}
+function geoParentHTML(){const g=geoS(),K=geoOpen(),wk=dkey(new Date(Date.now()-6*864e5)),q=Object.keys(g.q).filter(d=>d>=wk).reduce((a,d)=>a+g.q[d],0),all=GALL,T=['–','Stamped','Gold'],ms=k=>['f','m','c','l','q','n'].reduce((a,s)=>a+geoGet(k,s).m,0);
  const mi=K.map(k=>[k,ms(k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8),d=(mi[0]||[K.find(k=>!geoKnown(k))||K[new Date().getDate()%K.length]])[0];
- return `<h2>World</h2><p><b>${all.filter(geoKnown).length}</b> of ${all.length} countries known · trip ${Math.min(GMAX,g.t)} of ${GMAX} open · <b>${q}</b> questions this week</p>
- <p class="small">Each country has a flag, a map and a capital stamp, and 24 countries also have a landmark stamp. A stamp is earned with a right first try and turns gold after a right first try on 3 different days. A country is "known" once it has the flag and map stamps. The next trip opens when he knows 4 of the 8 countries. Missed countries come back the next day. A trip with every stamp gives 25 coins and a World traveler critter. The daily Adventure sometimes has World questions.</p>
+ return `<h2>World</h2><p><b>${all.filter(geoKnown).length}</b> of ${all.length} countries known · <b>${geoFound()}</b> of ${Object.keys(GI).length} flags known · trip ${Math.min(GMAX,g.t)} of ${GMAX} open · <b>${q}</b> questions this week</p>
+ <p class="small">Each country has a flag, a map and a capital stamp, and 24 countries also have a landmark stamp. A stamp is earned with a right first try and turns gold after a right first try on 3 different days. A country is "known" once it has the flag and map stamps. The next trip opens when he knows 4 of the 8 countries. Missed countries come back the next day. A trip with every stamp gives 25 coins and a World traveler critter. The flag games also use the flags of all the other countries, with more of them at higher levels. In Flag Painter he also says which continent each country is in; a miss there counts in the table but does not take away the flag stamp. The daily Adventure sometimes has World questions.</p>
  <h3>Ask him at dinner</h3><p>What is the capital of ${esc(gThe(d))}? <span class="small">(${esc(GI[d].cap)}.)</span></p><p>Which country's flag is ${esc(GI[d].flag)}? <span class="small">(${esc(gNm(d))}. ${esc(GI[d].fact)})</span></p>
  ${mi.length?`<h3>Countries he misses most</h3><p>${mi.map(x=>`${esc(gNm(x[0]))} (${x[1]})`).join(', ')}</p>`:''}
  <h3>By country</h3><div class="tscroll"><table><thead><tr><th>Country</th><th>Flag</th><th>Map</th><th>Capital</th><th>Landmark</th><th class="n">Misses</th></tr></thead><tbody>${GTR.slice(0,GMAX).map((t,i)=>`<tr><td colspan="6"><b>${i+1}. ${t.n}${i>=g.t?' 🔒':''}</b></td></tr>`+t.c.map(k=>`<tr><td>${esc(gNm(k))}</td>${['f','m','c','l'].map(s=>`<td>${s==='l'&&!GLM[k]?'':T[geoTier(k,s)]}</td>`).join('')}<td class="n">${ms(k)}</td></tr>`).join('')).join('')}</tbody></table></div>`}

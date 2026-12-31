@@ -8,7 +8,7 @@ const LANDS=[
  {k:'math',n:'Math',c:'#e8743b',g:'#86cf68',g2:'#a5de85',e:'#4a9150',path:'#c9a46a',order:'jump miss wp bal sym pat coin ten time eo tgt'},
  {k:'read',n:'Reading',c:'#4057c8',g:'#4fa67c',g2:'#6fbd8d',e:'#256b58',path:'#c9a46a',order:'spell story word sent match rid'},
  {k:'pt',n:'Português',c:'#2f9e44',g:'#f3d38c',g2:'#fbe5b3',e:'#c79a55',path:'#c98a55',order:'pt pl pm ps pe pn pb pk pc pf'},
- {k:'geo',n:'World',c:'#1d9bb0',g:'#a9cf6d',g2:'#c5e08e',e:'#d9bd78',path:'#c9a46a',order:'geo gf gw gc gl gu gp'}];
+ {k:'geo',n:'World',c:'#1d9bb0',g:'#a9cf6d',g2:'#c5e08e',e:'#d9bd78',path:'#c9a46a',order:'geo gf gw gc gl gu gp gd'}];
 /* hubs open the Português and World screens; games open straight away */
 const HUBS={pt:{key:'pt',name:'My Words',icon:'⭐',bg:'#2f9e44',hub:1},geo:{key:'geo',name:'My Trips',icon:'✈️',bg:'#7a55c9',hub:1}};
 /* "Fale Comigo" has no levels to master, so it fills up with phrases said */
@@ -56,6 +56,7 @@ Object.assign(PROP,{
  geo:`<path d="M-96-10H96" stroke="#5d6a86" stroke-width="14" stroke-linecap="round"/><path d="M-70-10H70" stroke="#fff" stroke-width="4" stroke-dasharray="14 12"/><path d="M-84-62q-12-34-22-46h20l30 30h84q40 0 54 20-10 16-54 16h-78q-28 0-34-20z" fill="#f4f6ff"/><path d="M-6-62 -44-8h22l54-54z" fill="#d94f70"/><path d="M-2-78-34-116h20l44 38z" fill="#e8743b"/><path d="M50-72h18l6 10H50z" fill="#4cc9f0"/>`});
 /* Country Clues: a footprint trail to a magnifying glass; Flag Painter: an easel */
 Object.assign(PROP,{
+ gd:`<path d="M-86 0v-84h110V0z" fill="#d9b98a"/><path d="M-96-82-31-128 34-82z" fill="#2b5f8a"/><path d="M-50 0v-46h34V0z" fill="#5d3b2a"/><path d="M-76-66h22v20h-22zM-10-66h22v20h-22z" fill="#ffe39a"/><circle cx="-31" cy="-98" r="10" fill="#ffc93c"/><path d="M76-34 104-4" stroke="#7a4a34" stroke-width="13" stroke-linecap="round"/><circle cx="58" cy="-58" r="34" fill="#ffc93c"/><circle cx="58" cy="-58" r="25" fill="#bfe8f8"/><g fill="#7a4a34"><ellipse cx="58" cy="-52" rx="9" ry="7"/><circle cx="46" cy="-62" r="4"/><circle cx="54" cy="-69" r="4"/><circle cx="64" cy="-69" r="4"/><circle cx="71" cy="-62" r="4"/></g>`,
  gu:`<path d="M34-52 74-8" stroke="#7a4a34" stroke-width="17" stroke-linecap="round"/><circle cy="-92" r="54" fill="#ffc93c"/><circle cy="-92" r="42" fill="#bfe8f8"/><path d="M-16-104a17 17 0 1 1 25 15q-9 5-9 15" stroke="#c25a12" stroke-width="11" fill="none" stroke-linecap="round"/><circle cy="-60" r="6.5" fill="#c25a12"/><g fill="#8a5a33"><ellipse cx="-88" cy="-10" rx="7" ry="11"/><ellipse cx="-68" cy="-26" rx="7" ry="11"/><ellipse cx="-92" cy="-48" rx="7" ry="11"/></g>`,
  gp:`<path d="M-42 0-14-140M42 0 14-140M0-20v-120" stroke="#7a4a34" stroke-width="10" stroke-linecap="round"/><path d="M-62-134H62v80H-62z" fill="#fffaf0"/><path d="M-54-126h36v64h-36z" fill="#2468b8"/><path d="M-18-126h36v64h-36z" fill="#fff"/><path d="M18-126h36v64H18z" fill="#e5484d"/><path d="M-70-54H70v11H-70z" fill="#a8683a"/><path d="M84-8v-54" stroke="#c98a55" stroke-width="8" stroke-linecap="round"/><path d="M76-62h16l-3-24-6-8-5 8z" fill="#ffc93c"/><path d="M-98-4v-26h28v26z" fill="#4cc9f0"/>`});
 const FALL=['gl','gc','gf','gw'];

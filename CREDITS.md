@@ -29,4 +29,5 @@ The `buzz` clip was made for this game.
 - Flags: [flag-icons](https://github.com/lipis/flag-icons), MIT license.
 - Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain) through [world-atlas](https://github.com/topojson/world-atlas), ISC license.
 - Country names and continents: [countries-list](https://github.com/annexare/Countries) and [i18n-iso-countries](https://github.com/michaelwittig/node-i18n-iso-countries), both MIT license.
+- `world-flags.js` (the flags of the other 147 countries, small) is made by `tools/build-world-flags.mjs` from flag-icons and Natural Earth. Capitals and continents were checked against [countries-list](https://github.com/annexare/Countries), MIT license.
 - Landmark pictures (`world-art.js`): drawn for this game.
